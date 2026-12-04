@@ -1,0 +1,41 @@
+{
+  "id": "lead",
+  "displayName": "TBD (main character)",
+  "status": "draft",
+  "notes": "Design not final. Files in reference/ are inspiration only. Only files in finalised/ should be used in published reels.",
+  "framing": "half-body (waist up) for animation; full body for reference only",
+  "palette": {
+    "hair": "#2B1A16",
+    "headband": "#C0393B",
+    "eyes": "#B3262B",
+    "skin": "#F6D9C6",
+    "blush": "#F2A3A0",
+    "hoodie": "#F5D6CB",
+    "hoodieShadow": "#E3B9AC",
+    "earrings": "#E0A82E",
+    "glassesFrame": "#2A1B17",
+    "lineArt": "#3A221C"
+  },
+  "traits": [
+    "long wavy dark-brown/black hair, past the waist",
+    "red headband",
+    "black rectangular glasses",
+    "red eyes",
+    "gold cone pendant earrings",
+    "oversized pale-pink hoodie with drawstrings and kangaroo pocket",
+    "soft blush on cheeks, thick warm-brown line art"
+  ],
+  "companion": {
+    "id": "red-panda",
+    "displayName": "TBD (red panda)",
+    "placement": "sits on her left shoulder (viewer's right), paws over the shoulder, tail hanging behind",
+    "behaviour": "mirrors her emotion in every reference"
+  },
+  "emotions": {
+    "determined": "reference/half-determined.png",
+    "teary": "reference/half-teary.png",
+    "surprised": "reference/half-surprised-shrug.png",
+    "smug": "reference/half-smug.png"
+  },
+  "fullBody": "reference/fullbody-front.png"
+}

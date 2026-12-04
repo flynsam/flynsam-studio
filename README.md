@@ -1,54 +1,30 @@
-# Remotion video
+# flynsam studio
 
-<p align="center">
-  <a href="https://github.com/remotion-dev/logo">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-dark.apng">
-      <img alt="Animated Remotion Logo" src="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-light.gif">
-    </picture>
-  </a>
-</p>
+2D animated reels (30 s to 2 min) built with React and Remotion. Characters are shared assets and must look the same in every reel.
 
-Welcome to your Remotion project!
+## Layout
+
+| Path | What lives there |
+| --- | --- |
+| `public/assets/characters/<id>/reference/` | Reference and draft art. Inspiration only. |
+| `public/assets/characters/<id>/finalised/` | Approved art used in published reels. |
+| `public/assets/characters/<id>/character.json` | Character spec: palette, traits, emotion map. |
+| `public/assets/backgrounds`, `props`, `audio/{music,sfx,voice}`, `fonts` | Other shared assets. |
+| `scripts/` | Reel scripts, one Markdown file per reel. |
+| `working/<reel>/` | Code for the reel in production, plus `renders/` for temporary output (not synced). |
+| `src/` | Shared code: compositions, character helpers, formats. |
+| `tools/` | Helper scripts (asset slicing and so on). |
+
+Assets live under `public/` so Remotion's `staticFile()` can load them.
 
 ## Commands
 
-**Install Dependencies**
-
-```console
-npm i --loglevel=error
+```
+npm i
+npm run dev          # open Remotion Studio
+npx remotion render CharacterSheet working/intro/renders/sheet.mp4
 ```
 
-**Start Preview**
+## Characters
 
-```console
-npm run dev
-```
-
-**Render video**
-
-```console
-npx remotion render
-```
-
-**Upgrade Remotion**
-
-```console
-npx remotion upgrade
-```
-
-## Docs
-
-Get started with Remotion by reading the [fundamentals page](https://www.remotion.dev/docs/the-fundamentals).
-
-## Help
-
-We provide help on our [Discord server](https://discord.gg/6VzzNDwUwV).
-
-## Issues
-
-Found an issue with Remotion? [File an issue here](https://github.com/remotion-dev/remotion/issues/new).
-
-## License
-
-Note that for some entities a company license is needed. [Read the terms here](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md).
+- `lead`: main character with a red panda companion on her shoulder. Design is **not final**. Animations use the half-body (waist up) framing.
