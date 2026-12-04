@@ -1,25 +1,53 @@
 import { staticFile } from "remotion";
+import metrics from "./lead-pose-metrics.json";
 
 /**
- * Emotion-to-asset map for the main character.
- * Every reel should pick poses from here instead of hard-coding file paths,
- * so swapping a reference for a finalised asset updates all reels at once.
+ * Emotion-to-asset map for Sam (the lead).
+ * Reels pick poses from here and never hard-code file paths, so swapping in
+ * finalised art updates every reel at once.
  */
 export const LEAD_EMOTIONS = {
-  determined: "half-determined.png",
-  teary: "half-teary.png",
-  surprised: "half-surprised-shrug.png",
-  smug: "half-smug.png",
+  determined: "half-determined",
+  teary: "half-teary",
+  surprised: "half-surprised-shrug",
+  smug: "half-smug",
+  pointSmile: "half-point-smile",
+  annoyed: "half-annoyed",
+  boxing: "half-boxing",
 } as const;
 
 export type LeadEmotion = keyof typeof LEAD_EMOTIONS;
 
-// Flip to "finalised" once the final art is dropped into the finalised/ folder
-// with the same file names.
-const SOURCE: "reference" | "finalised" = "reference";
+// Transparent cut-outs made with tools/cutout.py. Switch to "finalised" once
+// final art with the same file names is in the finalised/ folder.
+const SOURCE = "reference/cutout";
 
 export const leadPose = (emotion: LeadEmotion) =>
-  staticFile(`assets/characters/lead/${SOURCE}/${LEAD_EMOTIONS[emotion]}`);
+  staticFile(`assets/characters/lead/${SOURCE}/${LEAD_EMOTIONS[emotion]}.png`);
 
 export const leadFullBody = () =>
-  staticFile("assets/characters/lead/reference/fullbody-front.png");
+  staticFile(`assets/characters/lead/${SOURCE}/fullbody-front.png`);
+
+type Metric = { w: number; h: number; cx: number; top: number; bandW: number };
+
+/**
+ * Where to draw a pose so the head lands in the same spot in every pose.
+ * The headband is used as the anchor: its width becomes `headbandPx`, its centre
+ * sits at `anchorX` and its top edge at `anchorY`.
+ */
+export const leadPoseBox = (
+  emotion: LeadEmotion,
+  anchorX: number,
+  anchorY: number,
+  headbandPx: number,
+) => {
+  const m = (metrics as Record<string, Metric>)[LEAD_EMOTIONS[emotion]];
+  const width = headbandPx / m.bandW;
+  const height = (width * m.h) / m.w;
+  return {
+    left: anchorX - m.cx * width,
+    top: anchorY - m.top * height,
+    width,
+    height,
+  };
+};

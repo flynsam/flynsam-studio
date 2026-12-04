@@ -1,7 +1,7 @@
 # Channel intro: "Cute little princess"
 
-- **Status:** draft for Sam's approval
-- **Length:** about 40 s (with room for voice-over)
+- **Status:** first animated pass built (working/intro). Timings live in `working/intro/timeline.ts`.
+- **Length:** 42 s (with room for voice-over)
 - **Format:** vertical 9:16, 1080x1920, 30 fps
 - **Language:** Telugu written in English letters, kept as Sam wrote it
 - **Cast:**
@@ -10,7 +10,7 @@
   - **Spider:** a recurring pest. A gray fluff ball with big eyes, a wide mouth and 8 skinny legs. Cheeky, nasal, sing-song voice.
 - **Voice-over:** Sam records all lines later. Each line below has a target length; the animation leaves about 0.5 s of breathing room after every line so the VO can be slotted in. Lip movement is a simple open/close loop timed to these lengths and can be re-timed to the real VO.
 
-Pose names refer to `src/characters/lead.ts`: `smug`, `determined`, `teary`, `surprised`. Poses marked **NEW** don't exist yet (see the end of this file).
+Pose names refer to `src/characters/lead.ts`: `smug`, `determined`, `teary`, `surprised`, `pointSmile`, `annoyed`, `boxing`.
 
 ---
 
@@ -23,7 +23,7 @@ Pose names refer to `src/characters/lead.ts`: `smug`, `determined`, `teary`, `su
 | 1.1 | 0:00 | Fade from white. Sam pops up from the bottom of frame with a springy bounce. Sparkles twinkle around her head. | `smug` (proud smile) | | Light, playful music starts. Sparkle "ting". |
 | 1.2 | 0:01 | Little head tilt, sparkles keep twinkling. | `smug` | **SAM:** "Hello! Nenu oka Disney princess ni." (≈2.5 s) | |
 | 1.3 | 0:04 | Sam leans in toward camera, eyebrow raise. | `smug` | **SAM:** "Nijanga! Proof kavala?" (≈1.5 s) | |
-| 1.4 | 0:06 | Sam points at the panda on her shoulder. Camera does a quick push-in on the panda; a heart pops above it and the panda wiggles. | **NEW** `point-smile` | **SAM:** "Naa daggara side-kick cute animal undi, choodu!" (≈2.5 s) | Cute "boing" on the heart. |
+| 1.4 | 0:06 | Sam points at the panda on her shoulder. Camera does a quick push-in on the panda; a heart pops above it and the panda wiggles. | `pointSmile` | **SAM:** "Naa daggara side-kick cute animal undi, choodu!" (≈2.5 s) | Cute "boing" on the heart. |
 
 ## Scene 2: The spider drops in (0:09 to 0:15)
 
@@ -37,7 +37,7 @@ Pose names refer to `src/characters/lead.ts`: `smug`, `determined`, `teary`, `su
 
 | # | Time | Visual and animation | Pose | Line | Sound |
 |---|---|---|---|---|---|
-| 3.1 | 0:15 | Quick zoom onto Sam. A red anger mark (cross-vein) pops on her temple. She shoos the Spider with a flick. | `determined` (or **NEW** `annoyed`) | **SAM:** "Rey! Evadra ninnu raanichindi ikkadiki? Po ra, po!" (≈3 s) | Anger "pop". |
+| 3.1 | 0:15 | Quick zoom onto Sam. A red anger mark (cross-vein) pops on her temple. She shoos the Spider with a flick. | `annoyed` | **SAM:** "Rey! Evadra ninnu raanichindi ikkadiki? Po ra, po!" (≈3 s) | Anger "pop". |
 | 3.2 | 0:18 | The Spider swings out of frame like a pendulum. | | | Whoosh. |
 
 ## Scene 4: Back to princess mode (0:19 to 0:23)
@@ -52,7 +52,7 @@ Pose names refer to `src/characters/lead.ts`: `smug`, `determined`, `teary`, `su
 |---|---|---|---|---|---|
 | 5.1 | 0:23 | The Spider swings back in upside-down, flutters its eyelashes and sways side to side, mocking her. | Spider: `mock` | **SPIDER:** "Cute lill pinsess~" (≈1.5 s, squeaky and exaggerated) | Squeaky honk. |
 | 5.2 | 0:25 | Sam's face drops. Her lip wobbles and she tears up for a beat (comedy pause). | `teary` | | Sad trombone "wah". |
-| 5.3 | 0:26 | Snap to anger: the screen shakes and red flames flicker in the background. | `determined` | **SAM:** "Rey, nenu ala annana? Nee baadha enti? Po ikkadi nunchi!" (≈3 s) | Rumble. |
+| 5.3 | 0:26 | Snap to anger: the screen shakes and red flames flicker in the background. | `annoyed` | **SAM:** "Rey, nenu ala annana? Nee baadha enti? Po ikkadi nunchi!" (≈3 s) | Rumble. |
 
 ## Scene 6: The taunt (0:29 to 0:33)
 
@@ -65,24 +65,15 @@ Pose names refer to `src/characters/lead.ts`: `smug`, `determined`, `teary`, `su
 | # | Time | Visual and animation | Pose | Line | Sound |
 |---|---|---|---|---|---|
 | 7.1 | 0:33 | Sam cracks her knuckles and the panda gets into a boxing stance too. | `determined` | **SAM:** "Em chesthana? Ra ra, chooskundam da!" (≈2.5 s) | Knuckle crack. Music speeds up. |
-| 7.2 | 0:36 | Sam lunges and throws a flurry of punches: quick zoom-ins, speed lines and impact stars. A cartoon dust cloud swallows her and the Spider, with fists, legs and stars popping out of it. | **NEW** `boxing` (or `determined` with a punch shake) | | Punches "pow pow pow", spider squeaks. |
+| 7.2 | 0:36 | Sam lunges and throws a flurry of punches: quick zoom-ins, speed lines and impact stars. A cartoon dust cloud swallows her and the Spider, with fists, legs and stars popping out of it. | `boxing` alternating with `determined` | | Punches "pow pow pow", spider squeaks. |
 | 7.3 | 0:38 | A stray punch hits the camera. The frame tilts and spins, falls, and lands sideways with a crack across the "lens". The fight is now sideways and still going in the background. | | | Big thud, glass crack. Music stops. |
-| 7.4 | 0:39 | The cracked frame holds, then the channel name slides in. | | | Final "ding". |
-| | 0:40 | End. | | | |
+| 7.4 | 0:39 | The cracked, sideways frame holds while the fight thumps on, then fades to black. No channel name. | | | Muffled punches. |
+| | 0:42 | End. | | | |
 
 ---
 
-## What's needed before animation
+## Notes
 
-**Poses for Sam.** The script uses the four reference poses. These extra half-body poses would make it land better, ideally drawn in the same style, PNG with a transparent background:
-
-1. `point-smile`: happy, pointing at the panda (Scene 1.4).
-2. `annoyed`: frowning, shooing gesture (Scene 3). `determined` works as a fallback.
-3. `boxing`: fists up mid-punch (Scene 7). `determined` plus a shake works as a fallback.
-
-Without these I'll use the fallbacks and motion (shakes, zooms, effects) to sell the moments.
-
-**Other questions:**
-- **Channel name** for the end card (Scene 7.4).
-- **Voices:** will Sam voice the Spider too, or should it get its own voice?
-- **Background music and sound effects:** Sam can supply tracks, or I'll make simple placeholder sounds that can be swapped later.
+- Sam voices both Sam and the Spider.
+- Music and sound effects are placeholders made by `tools/make_placeholder_audio.py`. Replace any file in `public/assets/audio/` with the same name to swap it.
+- Captions are on by default (`showCaptions` prop) so the timing can be checked before the voice-over exists.

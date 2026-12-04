@@ -6,6 +6,7 @@ import {
 import { FPS, VERTICAL, seconds } from "./lib/formats";
 import { SpiderSheet } from "./compositions/SpiderSheet";
 import { IntroReel } from "../working/intro/Reel";
+import { INTRO_SECONDS } from "../working/intro/timeline";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -14,7 +15,8 @@ export const RemotionRoot: React.FC = () => {
         <Composition
           id="Intro"
           component={IntroReel}
-          durationInFrames={seconds(30)}
+          durationInFrames={seconds(INTRO_SECONDS)}
+          defaultProps={{ showCaptions: true }}
           fps={FPS}
           {...VERTICAL}
         />

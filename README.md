@@ -13,7 +13,7 @@
 | `scripts/` | Reel scripts, one Markdown file per reel. |
 | `working/<reel>/` | Code for the reel in production, plus `renders/` for temporary output (not synced). |
 | `src/` | Shared code: compositions, character helpers, formats. |
-| `tools/` | Helper scripts (asset slicing and so on). |
+| `tools/` | `cutout.py` removes white backgrounds from character art; `make_placeholder_audio.py` regenerates the stand-in music and SFX. |
 
 Assets live under `public/` so Remotion's `staticFile()` can load them.
 
@@ -22,9 +22,14 @@ Assets live under `public/` so Remotion's `staticFile()` can load them.
 ```
 npm i
 npm run dev          # open Remotion Studio
-npx remotion render CharacterSheet working/intro/renders/sheet.mp4
+npx remotion render Intro working/intro/renders/intro-preview.mp4
+python3 tools/cutout.py public/assets/characters/lead/reference/half-new.png \
+  --out public/assets/characters/lead/reference/cutout --metrics src/characters/lead-pose-metrics.json
 ```
+
+When adding a pose for Sam: drop the white-background PNG in `reference/` (name it `half-<emotion>.png`), run `cutout.py` with `--metrics` as above (this records where the headband is, so the head stays in the same spot across poses), then add it to `LEAD_EMOTIONS` in `src/characters/lead.ts`.
 
 ## Characters
 
-- `lead`: main character with a red panda companion on her shoulder. Design is **not final**. Animations use the half-body (waist up) framing.
+- `lead`: Sam, with a red panda sidekick on her shoulder. Design is **not final**. Animations use the half-body (waist up) framing.
+- `spider`: recurring pest, drawn in code (`src/characters/Spider.tsx`).

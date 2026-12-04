@@ -1,8 +1,8 @@
 {
   "id": "lead",
-  "displayName": "TBD (main character)",
+  "displayName": "Sam",
   "status": "draft",
-  "notes": "Design not final. Files in reference/ are inspiration only. Only files in finalised/ should be used in published reels.",
+  "notes": "Design not final. reference/ holds Sam's drafts; reference/cutout/ has transparent versions made with tools/cutout.py. Only finalised/ art should be used in published reels.",
   "framing": "half-body (waist up) for animation; full body for reference only",
   "palette": {
     "hair": "#2B1A16",
@@ -27,15 +27,18 @@
   ],
   "companion": {
     "id": "red-panda",
-    "displayName": "TBD (red panda)",
+    "displayName": "Panda (name TBD)",
     "placement": "sits on her left shoulder (viewer's right), paws over the shoulder, tail hanging behind",
     "behaviour": "mirrors her emotion in every reference"
   },
   "emotions": {
-    "determined": "reference/half-determined.png",
-    "teary": "reference/half-teary.png",
-    "surprised": "reference/half-surprised-shrug.png",
-    "smug": "reference/half-smug.png"
+    "determined": "reference/cutout/half-determined.png",
+    "teary": "reference/cutout/half-teary.png",
+    "surprised": "reference/cutout/half-surprised-shrug.png",
+    "smug": "reference/cutout/half-smug.png",
+    "pointSmile": "reference/cutout/half-point-smile.png",
+    "annoyed": "reference/cutout/half-annoyed.png",
+    "boxing": "reference/cutout/half-boxing.png"
   },
   "fullBody": "reference/fullbody-front.png"
 }
