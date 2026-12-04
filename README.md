@@ -13,7 +13,7 @@
 | `scripts/` | Reel scripts, one Markdown file per reel. |
 | `working/<reel>/` | Code for the reel in production, plus `renders/` for temporary output (not synced). |
 | `src/` | Shared code: compositions, character helpers, formats. |
-| `tools/` | `rig.py` splits each pose into head and body layers using `src/characters/lead-rig.json` (mouth, eyes, neck seam per pose); `cutout.py` removes white backgrounds from character art; `make_placeholder_audio.py` regenerates the stand-in music and SFX. |
+| `tools/` | `build_lead.sh` rebuilds all of Sam's derived art (cut-outs, sleeve clean-up, rig layers). `make_srt.py` writes subtitles from a reel's timeline. `erase_strokes.py` paints out small texture strokes. `rig.py` splits each pose into head and body layers using `src/characters/lead-rig.json` (mouth, eyes, neck seam per pose); `cutout.py` removes white backgrounds from character art; `make_placeholder_audio.py` regenerates the stand-in music and SFX. |
 
 Assets live under `public/` so Remotion's `staticFile()` can load them.
 
@@ -22,12 +22,15 @@ Assets live under `public/` so Remotion's `staticFile()` can load them.
 ```
 npm i
 npm run dev          # open Remotion Studio
-npx remotion render Intro working/intro/renders/intro-preview.mp4
+npx remotion render Intro working/intro/renders/intro.mp4
+# subtitles as a separate transparent layer + .srt, for your video editor
+npx remotion render IntroCaptions working/intro/renders/subtitles.mov --codec=prores --prores-profile=4444 --pixel-format=yuva444p10le --image-format=png
+python3 tools/make_srt.py working/intro/timeline.ts scripts/intro.srt
 python3 tools/cutout.py public/assets/characters/lead/reference/half-new.png \
   --out public/assets/characters/lead/reference/cutout --metrics src/characters/lead-pose-metrics.json
 ```
 
-When adding a pose for Sam: drop the white-background PNG in `reference/` (name it `half-<emotion>.png`), run `cutout.py` with `--metrics` as above (this records where the headband is, so the head stays in the same spot across poses), then add it to `LEAD_EMOTIONS` in `src/characters/lead.ts`, add its landmarks to `src/characters/lead-rig.json`, and run `python3 tools/rig.py`.
+When adding a pose for Sam: drop the white-background PNG in `reference/` (name it `half-<emotion>.png`), add it to `LEAD_EMOTIONS` in `src/characters/lead.ts` and its landmarks to `src/characters/lead-rig.json`, then run `bash tools/build_lead.sh`.
 
 ## Characters
 

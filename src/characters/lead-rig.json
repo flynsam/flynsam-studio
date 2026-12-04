@@ -1,5 +1,5 @@
 {
- "_comment": "Hand-placed landmarks per pose, in pixels of the cut-out PNG. seamY: where the head layer fades into the body (just under the chin). panda: top-left corner of the box that always stays with the body. mouth: centre, width and style of the drawn talking mouth. eyes: [cx, cy, rx, ry] for blinks. Run tools/rig.py after editing.",
+ "_comment": "Hand-placed landmarks per pose, in pixels of the cut-out PNG. seamY: where the head layer fades into the body (just under the chin). panda: top-left corner of the box that always stays with the body. mouth: centre, width, style (smile, flat, o) and optional cover [rx, ry] that hides the drawn-in mouth while talking. eyes: [cx, cy, rx, ry] for blinks. Run tools/rig.py after editing.",
  "half-determined": {
   "seamY": 690,
   "panda": [
@@ -66,7 +66,11 @@
    "x": 590,
    "y": 585,
    "w": 76,
-   "style": "open"
+   "style": "smile",
+   "cover": [
+    58,
+    42
+   ]
   },
   "eyes": [
    [
@@ -94,7 +98,7 @@
    "x": 582,
    "y": 590,
    "w": 48,
-   "style": "frown"
+   "style": "flat"
   },
   "eyes": [
    [
@@ -119,10 +123,14 @@
    580
   ],
   "mouth": {
-   "x": 578,
+   "x": 585,
    "y": 562,
-   "w": 58,
-   "style": "smile"
+   "w": 56,
+   "style": "smile",
+   "cover": [
+    50,
+    30
+   ]
   },
   "eyes": [
    [

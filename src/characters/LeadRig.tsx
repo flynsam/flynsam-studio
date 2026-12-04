@@ -10,7 +10,14 @@ import { LEAD_EMOTIONS, LeadEmotion, leadPoseBox } from "./lead";
  * Layers come from tools/rig.py; landmarks live in lead-rig.json.
  */
 
-type Mouth = { x: number; y: number; w: number; style: "smile" | "frown" | "open" | "o" };
+type Mouth = {
+  x: number;
+  y: number;
+  w: number;
+  style: "smile" | "flat" | "o";
+  /** Size of the skin patch that hides the drawn-in mouth while talking. */
+  cover?: [number, number];
+};
 type RigPose = {
   seamY: number;
   panda: [number, number];
@@ -40,14 +47,14 @@ const TalkingMouth: React.FC<{ m: Mouth; skin: string; open: number; id: string 
   id,
 }) => {
   const hw = m.w / 2;
-  const coverRy = m.style === "open" ? 38 : m.style === "o" ? 30 : 22;
-  const coverRx = hw + 20;
-  const corner = m.style === "smile" || m.style === "open" ? -5 : m.style === "frown" ? 5 : 0;
+  const [coverRx, coverRy] = m.cover ?? [hw + 20, m.style === "o" ? 30 : 24];
+  // a plain, friendly smile: corners lifted a little, nothing lopsided
+  const corner = m.style === "smile" ? -4 : 0;
   const isO = m.style === "o";
   const w = isO ? m.w * (0.8 + open * 0.3) : m.w;
   const half = w / 2;
   const depth = 6 + open * (isO ? m.w * 0.9 : m.w * 0.55);
-  const topBow = m.style === "frown" ? -4 : 2;
+  const topBow = 2;
   const shape = isO
     ? `M${-half},0 Q${-half},${-depth * 0.55} 0,${-depth * 0.55} Q${half},${-depth * 0.55} ${half},0 Q${half},${depth * 0.55} 0,${depth * 0.55} Q${-half},${depth * 0.55} ${-half},0 Z`
     : `M${-half},${corner} Q0,${topBow} ${half},${corner} Q${half * 0.7},${depth} 0,${depth} Q${-half * 0.7},${depth} ${-half},${corner} Z`;
@@ -65,7 +72,7 @@ const TalkingMouth: React.FC<{ m: Mouth; skin: string; open: number; id: string 
       <ellipse cx={0} cy={4} rx={coverRx} ry={coverRy} fill={`url(#cover-${id})`} />
       {open < 0.08 && !isO ? (
         <path
-          d={`M${-half},${corner} Q0,${m.style === "frown" ? -6 : 10} ${half},${corner}`}
+          d={`M${-half},${corner} Q0,${m.style === "smile" ? 9 : 2} ${half},${corner}`}
           fill="none"
           stroke={LINE}
           strokeWidth={5}

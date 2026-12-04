@@ -86,8 +86,6 @@ const Sam: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
   const { fps } = useVideoConfig();
   const pose = at(samPoses, t);
   const poseAge = since(samPoses, t);
-  const current = samPoses.filter(([from]) => t >= from).length - 1;
-  const prevPose = samPoses[Math.max(0, current - 1)][1];
   const talking = lineAt(t)?.who === "SAM";
 
   // --- whole body ---
@@ -96,7 +94,7 @@ const Sam: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
   let x = 0;
   let rot = 0;
   // soft settle on every pose change
-  let scale = 1 + 0.025 * Math.exp(-poseAge * 10) * Math.cos(poseAge * 30);
+  let scale = 1 + 0.035 * Math.exp(-poseAge * 10) * Math.cos(poseAge * 30);
   // 1.3: lean in to camera
   scale *= interpolate(t, [4.0, 4.4, 5.6, 6.0], [1, 1.07, 1.07, 1], clamp);
   // 3.1: shoo flick
@@ -150,7 +148,6 @@ const Sam: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
   const bf = frame % 100;
   const blink = flurry ? 0 : bf < 6 ? Math.sin((bf / 6) * Math.PI) : 0;
   const breath = 0.5 + 0.5 * Math.sin(t * 2.2);
-  const fade = flurry ? 1 : Math.min(1, poseAge / 0.17);
 
   return (
     <div
@@ -163,8 +160,6 @@ const Sam: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
     >
       <LeadRig
         pose={shownPose}
-        fromPose={flurry ? undefined : prevPose}
-        fade={fade}
         anchorX={HEAD.x}
         anchorY={HEAD.y}
         headbandPx={HEAD.band}
@@ -355,9 +350,9 @@ const World: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
   );
 };
 
-const Captions: React.FC<{ t: number }> = ({ t }) => {
+export const Captions: React.FC<{ t: number }> = ({ t }) => {
   const line = lineAt(t);
-  if (!line) return null;
+  if (!line || t >= 38.5) return null;
   const pop = interpolate(t - line.from, [0, 0.12], [0.85, 1], clamp);
   const isSam = line.who === "SAM";
   return (
@@ -440,10 +435,17 @@ export const IntroReel: React.FC<IntroProps> = ({ showCaptions }) => {
       {t >= 36 && t < 37 && <SpeedLines f={frame} opacity={0.8} />}
       {t >= 15 && t < 15.4 && <SpeedLines f={frame} cx={560} cy={1080} opacity={interpolate(t, [15, 15.4], [1, 0])} />}
       {t >= 39 && <LensCrack f={frame - 39 * fps} x={380} y={760} />}
-      {showCaptions && t < 38.5 && <Captions t={t} />}
+      {showCaptions && <Captions t={t} />}
       <Sound />
       <AbsoluteFill style={{ backgroundColor: "white", opacity: fadeIn }} />
       <AbsoluteFill style={{ backgroundColor: "black", opacity: fadeOut }} />
     </AbsoluteFill>
   );
+};
+
+/** Subtitles alone on a transparent background, for overlaying in an editor. */
+export const IntroCaptions: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  return <Captions t={frame / fps} />;
 };
