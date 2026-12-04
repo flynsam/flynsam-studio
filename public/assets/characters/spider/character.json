@@ -1,0 +1,9 @@
+{
+  "id": "spider",
+  "displayName": "Spider (name TBD)",
+  "status": "draft",
+  "role": "recurring pest and comic foil",
+  "design": "gray fluff ball, big eyes, mouth, 8 skinny legs. Drawn in code: src/characters/Spider.tsx",
+  "expressions": ["neutral", "smirk", "mock", "laugh", "shocked", "dizzy"],
+  "voice": "cheeky, nasal, sing-song"
+}

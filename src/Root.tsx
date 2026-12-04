@@ -4,6 +4,7 @@ import {
   CHARACTER_SHEET_DURATION,
 } from "./compositions/CharacterSheet";
 import { FPS, VERTICAL, seconds } from "./lib/formats";
+import { SpiderSheet } from "./compositions/SpiderSheet";
 import { IntroReel } from "../working/intro/Reel";
 
 export const RemotionRoot: React.FC = () => {
@@ -25,6 +26,14 @@ export const RemotionRoot: React.FC = () => {
           durationInFrames={CHARACTER_SHEET_DURATION}
           fps={FPS}
           {...VERTICAL}
+        />
+        <Composition
+          id="SpiderSheet"
+          component={SpiderSheet}
+          durationInFrames={seconds(4)}
+          fps={FPS}
+          width={1080}
+          height={1920}
         />
       </Folder>
     </>
