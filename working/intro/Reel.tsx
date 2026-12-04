@@ -161,7 +161,8 @@ const Sam: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
 /** The Spider on its silk thread: drops in, dangles, swings away and back. */
 const SpiderOnThread: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
   const { fps } = useVideoConfig();
-  if (t < 9 || t >= 37) return null;
+  // off screen before the drop, after swinging away (3.2) and once the brawl starts
+  if (t < 9 || (t >= 19.3 && t < 23) || t >= 37) return null;
   const expr = at(spiderExpressions, t);
   const talking = lineAt(t)?.who === "SPIDER";
 
