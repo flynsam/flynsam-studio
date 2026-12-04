@@ -12,7 +12,8 @@ import {
   useVideoConfig,
 } from "remotion";
 import { Room } from "../../src/backgrounds/Room";
-import { leadPose, leadPoseBox, LEAD_EMOTIONS, LeadEmotion } from "../../src/characters/lead";
+import { leadPose, LeadEmotion } from "../../src/characters/lead";
+import { LeadRig, talkOpen } from "../../src/characters/LeadRig";
 import { Spider } from "../../src/characters/Spider";
 import {
   AngerMark,
@@ -85,32 +86,24 @@ const Sam: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
   const { fps } = useVideoConfig();
   const pose = at(samPoses, t);
   const poseAge = since(samPoses, t);
+  const current = samPoses.filter(([from]) => t >= from).length - 1;
+  const prevPose = samPoses[Math.max(0, current - 1)][1];
   const talking = lineAt(t)?.who === "SAM";
 
-  // entrance: springs up from below
+  // --- whole body ---
   const enter = spring({ frame, fps, config: { damping: 11 } });
   let y = (1 - enter) * 1300;
   let x = 0;
   let rot = 0;
-  // little squash pop on every pose change
-  let scale = 1 + 0.05 * Math.exp(-poseAge * 14) * Math.cos(poseAge * 40);
-  if (talking) {
-    y -= Math.abs(Math.sin(frame * 0.45)) * 8;
-    scale *= 1 + Math.abs(Math.sin(frame * 0.45)) * 0.006;
-  }
-  // 1.2: head tilt
-  rot += interpolate(t, [1.2, 1.6, 3.2, 3.6], [0, -3, -3, 0], clamp);
+  // soft settle on every pose change
+  let scale = 1 + 0.025 * Math.exp(-poseAge * 10) * Math.cos(poseAge * 30);
   // 1.3: lean in to camera
   scale *= interpolate(t, [4.0, 4.4, 5.6, 6.0], [1, 1.07, 1.07, 1], clamp);
   // 3.1: shoo flick
-  rot += interpolate(t, [17.4, 17.55, 17.9], [0, 6, 0], clamp);
-  // 4.1: hair fix / composure tilt
-  rot += interpolate(t, [19.5, 19.8, 20.4, 20.8], [0, 4, 4, 0], clamp);
-  // 5.2: lip wobble
-  if (pose === "teary") x += Math.sin(frame * 3) * 3;
-  // 5.3 and 7.1: furious trembling
+  rot += interpolate(t, [17.4, 17.55, 17.9], [0, 4, 0], clamp);
+  // 5.3: furious trembling
   if (t >= 26.2 && t < 29.5) {
-    const s = shake(frame, 5);
+    const s = shake(frame, 4);
     x += s.x;
     y += s.y;
   }
@@ -118,14 +111,46 @@ const Sam: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
   for (const k of [33.0, 33.12, 33.2]) {
     y += interpolate(t, [k, k + 0.04, k + 0.12], [0, 10, 0], clamp);
   }
-  // 7.2: punch flurry, alternate punch and guard every 4 frames
+  // 7.2: punch flurry, alternate punch and guard every 4 frames (hard cuts on purpose)
   let shownPose: LeadEmotion = pose;
-  if (t >= 36 && t < 37) {
+  const flurry = t >= 36 && t < 37;
+  if (flurry) {
     const beat = Math.floor((t - 36) * 30) % 8;
     shownPose = beat < 4 ? "boxing" : "determined";
-    scale *= beat < 4 ? 1.12 : 1;
+    scale *= beat < 4 ? 1.1 : 1;
     x += beat < 4 ? -30 : 0;
   }
+
+  // --- head, moving on its own ---
+  // The head layer only nods and tilts a little (big tilts would show the seam);
+  // larger sways are done on the whole body.
+  const calm = pose === "smug" ? 0.4 : 1; // hand under the chin: keep the head steadier
+  let headRot = Math.sin(t * 1.4) * 0.5 * calm;
+  let headY = Math.sin(t * 2.1) * 2;
+  let headX = 0;
+  rot += Math.sin(t * 0.9) * 0.6; // idle sway
+  const open = talking ? talkOpen(frame) : undefined;
+  if (talking) {
+    headRot += Math.sin(frame * 0.28) * 0.5 * calm;
+    headY -= (open ?? 0) * 4;
+    rot += Math.sin(frame * 0.17) * 0.8;
+  }
+  // 1.2: tilt while saying hello
+  rot += interpolate(t, [1.2, 1.6, 3.2, 3.6], [0, -2.5, -2.5, 0], { ...clamp, easing: ease });
+  // 2.1: startled jerk back when the spider drops
+  headY -= 14 * Math.exp(-Math.max(0, t - 9) * 6) * (t >= 9 ? 1 : 0);
+  // 4.1: composure tilt, hair flick
+  rot += interpolate(t, [19.5, 19.8, 20.4, 20.8], [0, 3, 3, 0], { ...clamp, easing: ease });
+  // 5.2: lip wobble
+  if (pose === "teary") headX += Math.sin(frame * 2.6) * 2;
+  // 6.1 and 7.1: glaring, head pushed forward
+  if (t >= 29.5 && t < 36) headY += 5;
+
+  // blink every ~3.3 s, 6 frames, never mid-punch
+  const bf = frame % 100;
+  const blink = flurry ? 0 : bf < 6 ? Math.sin((bf / 6) * Math.PI) : 0;
+  const breath = 0.5 + 0.5 * Math.sin(t * 2.2);
+  const fade = flurry ? 1 : Math.min(1, poseAge / 0.17);
 
   return (
     <div
@@ -136,24 +161,20 @@ const Sam: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
         transformOrigin: "540px 1900px",
       }}
     >
-      {/* Preload every pose so swaps never flash */}
-      {(Object.keys(LEAD_EMOTIONS) as LeadEmotion[]).map((e) => {
-        const b = leadPoseBox(e, HEAD.x, HEAD.y, HEAD.band);
-        return (
-          <Img
-            key={e}
-            src={leadPose(e)}
-            style={{
-              position: "absolute",
-              left: b.left,
-              top: b.top,
-              width: b.width,
-              height: b.height,
-              opacity: e === shownPose ? 1 : 0,
-            }}
-          />
-        );
-      })}
+      <LeadRig
+        pose={shownPose}
+        fromPose={flurry ? undefined : prevPose}
+        fade={fade}
+        anchorX={HEAD.x}
+        anchorY={HEAD.y}
+        headbandPx={HEAD.band}
+        headRot={headRot}
+        headX={headX}
+        headY={headY}
+        breath={breath}
+        talk={open}
+        blink={blink}
+      />
     </div>
   );
 };

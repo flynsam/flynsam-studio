@@ -2,20 +2,21 @@ import React from "react";
 import { AbsoluteFill } from "remotion";
 
 /**
- * Sam's cosy room: pastel pink wall, a window with daylight, fairy lights,
+ * Sam's cosy room: deep teal wall, a window with daylight, fairy lights,
  * a shelf and a poster. Drawn for 1080x1920 (vertical).
  */
 export const ROOM_PALETTE = {
-  wall: "#F7D9D6",
-  wallStripe: "#F3CDCA",
-  floorTrim: "#E8B9B4",
-  sky: "#CDE8F6",
-  skyLow: "#EAF6FB",
+  // deep teal so Sam's pinks and the red panda pop
+  wall: "#1E5A57",
+  wallStripe: "#1B5250",
+  floorTrim: "#143F3D",
+  sky: "#BFE3F2",
+  skyLow: "#E4F4FA",
   cloud: "#FFFFFF",
-  frame: "#FFF4EC",
+  frame: "#F4E9D8",
   line: "#3A221C",
-  curtain: "#F2A7A3",
-  shelf: "#C99A7E",
+  curtain: "#E9C46A",
+  shelf: "#B8875F",
   bulb: ["#FFE08A", "#FFB3C1", "#B9E4FF", "#C9F2C7"],
 };
 
@@ -90,7 +91,7 @@ export const Room: React.FC<{ frame: number }> = ({ frame }) => {
         <path
           d={`M0,110 ${bulbs.map((b) => `L${b.x},${b.y}`).join(" ")} L1080,110`}
           fill="none"
-          stroke="#6E5A50"
+          stroke="#0F2E2C"
           strokeWidth={3}
         />
         {bulbs.map((b, i) => (

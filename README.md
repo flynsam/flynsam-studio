@@ -13,7 +13,7 @@
 | `scripts/` | Reel scripts, one Markdown file per reel. |
 | `working/<reel>/` | Code for the reel in production, plus `renders/` for temporary output (not synced). |
 | `src/` | Shared code: compositions, character helpers, formats. |
-| `tools/` | `cutout.py` removes white backgrounds from character art; `make_placeholder_audio.py` regenerates the stand-in music and SFX. |
+| `tools/` | `rig.py` splits each pose into head and body layers using `src/characters/lead-rig.json` (mouth, eyes, neck seam per pose); `cutout.py` removes white backgrounds from character art; `make_placeholder_audio.py` regenerates the stand-in music and SFX. |
 
 Assets live under `public/` so Remotion's `staticFile()` can load them.
 
@@ -27,7 +27,7 @@ python3 tools/cutout.py public/assets/characters/lead/reference/half-new.png \
   --out public/assets/characters/lead/reference/cutout --metrics src/characters/lead-pose-metrics.json
 ```
 
-When adding a pose for Sam: drop the white-background PNG in `reference/` (name it `half-<emotion>.png`), run `cutout.py` with `--metrics` as above (this records where the headband is, so the head stays in the same spot across poses), then add it to `LEAD_EMOTIONS` in `src/characters/lead.ts`.
+When adding a pose for Sam: drop the white-background PNG in `reference/` (name it `half-<emotion>.png`), run `cutout.py` with `--metrics` as above (this records where the headband is, so the head stays in the same spot across poses), then add it to `LEAD_EMOTIONS` in `src/characters/lead.ts`, add its landmarks to `src/characters/lead-rig.json`, and run `python3 tools/rig.py`.
 
 ## Characters
 

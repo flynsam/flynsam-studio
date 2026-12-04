@@ -16,7 +16,8 @@ from PIL import Image
 from scipy import ndimage
 
 WHITE_MIN = 232  # a pixel counts as background if every channel is above this
-EDGE_LOW = 180   # in the edge band, pixels this dark become fully opaque
+EDGE_LOW = 180
+GAP_MIN_AREA = 400  # enclosed white areas this big (px) are holes, not highlights   # in the edge band, pixels this dark become fully opaque
 
 
 def cutout(path: str) -> Image.Image:
@@ -31,6 +32,11 @@ def cutout(path: str) -> Image.Image:
     )
     border = border[border != 0]
     bg = np.isin(labels, border)
+    # Enclosed white gaps (e.g. between strands of hair) are background too.
+    # Small enclosed whites are eye highlights and stay.
+    sizes = ndimage.sum(near_white, labels, range(1, labels.max() + 1))
+    gaps = np.nonzero(sizes >= GAP_MIN_AREA)[0] + 1
+    bg |= np.isin(labels, gaps)
 
     alpha = np.where(bg, 0.0, 1.0)
     # soft edge: pixels within 2px of the background fade by how white they are

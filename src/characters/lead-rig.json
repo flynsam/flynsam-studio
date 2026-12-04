@@ -1,0 +1,199 @@
+{
+ "_comment": "Hand-placed landmarks per pose, in pixels of the cut-out PNG. seamY: where the head layer fades into the body (just under the chin). panda: top-left corner of the box that always stays with the body. mouth: centre, width and style of the drawn talking mouth. eyes: [cx, cy, rx, ry] for blinks. Run tools/rig.py after editing.",
+ "half-determined": {
+  "seamY": 690,
+  "panda": [
+   790,
+   540
+  ],
+  "mouth": {
+   "x": 592,
+   "y": 576,
+   "w": 70,
+   "style": "smile"
+  },
+  "eyes": [
+   [
+    462,
+    492,
+    50,
+    40
+   ],
+   [
+    660,
+    472,
+    50,
+    40
+   ]
+  ],
+  "skin": "#FECDB3"
+ },
+ "half-boxing": {
+  "seamY": 690,
+  "panda": [
+   790,
+   540
+  ],
+  "mouth": {
+   "x": 594,
+   "y": 590,
+   "w": 70,
+   "style": "smile"
+  },
+  "eyes": [
+   [
+    466,
+    492,
+    50,
+    40
+   ],
+   [
+    656,
+    478,
+    50,
+    40
+   ]
+  ],
+  "skin": "#FDCDB4"
+ },
+ "half-point-smile": {
+  "seamY": 690,
+  "panda": [
+   790,
+   540
+  ],
+  "mouth": {
+   "x": 590,
+   "y": 585,
+   "w": 76,
+   "style": "open"
+  },
+  "eyes": [
+   [
+    460,
+    482,
+    50,
+    40
+   ],
+   [
+    664,
+    470,
+    50,
+    40
+   ]
+  ],
+  "skin": "#FECDB5"
+ },
+ "half-annoyed": {
+  "seamY": 690,
+  "panda": [
+   790,
+   540
+  ],
+  "mouth": {
+   "x": 582,
+   "y": 590,
+   "w": 48,
+   "style": "frown"
+  },
+  "eyes": [
+   [
+    466,
+    490,
+    48,
+    28
+   ],
+   [
+    664,
+    468,
+    48,
+    30
+   ]
+  ],
+  "skin": "#FECCB2"
+ },
+ "half-smug": {
+  "seamY": 640,
+  "panda": [
+   770,
+   580
+  ],
+  "mouth": {
+   "x": 578,
+   "y": 562,
+   "w": 58,
+   "style": "smile"
+  },
+  "eyes": [
+   [
+    470,
+    497,
+    46,
+    26
+   ],
+   [
+    700,
+    437,
+    50,
+    28
+   ]
+  ],
+  "skin": "#FED2BA"
+ },
+ "half-surprised-shrug": {
+  "seamY": 650,
+  "panda": [
+   740,
+   520
+  ],
+  "mouth": {
+   "x": 590,
+   "y": 536,
+   "w": 30,
+   "style": "o"
+  },
+  "eyes": [
+   [
+    452,
+    432,
+    58,
+    62
+   ],
+   [
+    690,
+    392,
+    56,
+    60
+   ]
+  ],
+  "skin": "#FED3BC"
+ },
+ "half-teary": {
+  "seamY": 700,
+  "panda": [
+   770,
+   560
+  ],
+  "mouth": {
+   "x": 621,
+   "y": 592,
+   "w": 30,
+   "style": "o"
+  },
+  "eyes": [
+   [
+    482,
+    492,
+    60,
+    58
+   ],
+   [
+    700,
+    457,
+    56,
+    56
+   ]
+  ],
+  "skin": "#FED7C2"
+ }
+}
