@@ -560,15 +560,15 @@ const BladeECU: React.FC<{ t: number }> = ({ t }) => {
 };
 
 // Sam's chibi art (785x1296 cut-out) drawn at 0.764x, feet near the bottom
-const CHIBI = { left: 240, top: 720, w: 600, h: 990, lens: [469, 1196] as const };
+const CHIBI = { left: 240, top: 720, w: 600, h: 990, lens: [469, 1196] as const, hands: [522, 1338] as const };
 
-/** Shot 9: chibi gag. Sam's dusty chibi art; a dust bunny drifts down onto her glasses. */
+/** Shot 9: chibi gag. Sam's dusty chibi art; a dust bunny drifts down and lands on her hands. */
 const ChibiGag: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
   const pop = interpolate(t, [0, 0.18], [0.6, 1], { ...clamp, easing: Easing.out(Easing.back(2)) });
   const fall = interpolate(t, [1.0, 1.9], [0, 1], { ...clamp, easing: Easing.in(Easing.quad) });
   const landed = t >= 1.9;
-  const bunnyY = landed ? CHIBI.lens[1] + Math.sin((t - 1.9) * 30) * Math.exp(-(t - 1.9) * 6) * 8 : -120 + fall * (CHIBI.lens[1] + 120);
-  const bunnyX = CHIBI.lens[0] + Math.sin(t * 5) * (landed ? 0 : 40) * (1 - fall);
+  const bunnyY = landed ? CHIBI.hands[1] + Math.sin((t - 1.9) * 30) * Math.exp(-(t - 1.9) * 6) * 8 : -120 + fall * (CHIBI.hands[1] + 120);
+  const bunnyX = CHIBI.hands[0] + Math.sin(t * 5) * (landed ? 0 : 40) * (1 - fall);
   return (
     <AbsoluteFill style={{ background: "#F9E3E1", overflow: "hidden" }}>
       <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
@@ -604,7 +604,7 @@ const ChibiGag: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
         <DustBunny x={bunnyX} y={bunnyY} r={30} rot={Math.sin(t * 3) * 14} t={t} />
         {landed && t < 2.3 && (
           <g opacity={interpolate(t, [1.9, 2.3], [1, 0], clamp)}>
-            {/* soft puff of fine dust off the glasses */}
+            {/* soft puff of fine dust off her hands */}
             {Array.from({ length: 14 }, (_, i) => {
               const k = t - 1.9;
               const a = -Math.PI * (0.1 + (i / 13) * 0.8);
@@ -817,7 +817,7 @@ const Disclaimer: React.FC = () => (
         lineHeight: 1.3,
       }}
     >
-      *This is definitely not inspired by real life
+      *Definitely not inspired by true events 😛
     </div>
   </AbsoluteFill>
 );

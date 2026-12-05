@@ -11,8 +11,9 @@ export type Line = { from: number; to: number; who: "SAM" | "PANDA"; text: strin
 // starts at 0 s). Line times come from the pauses in the recording; the English
 // wording of lines 4 to 6 is a best guess, edit it here (and re-run make_srt.py) if it differs.
 export const VOICE = "voice/water-breathing/sam-vo.wav";
-// Sam's panda voice, trimmed so the words start 0.11 s into the file.
-export const PANDA_VOICE: [number, string] = [21.64, "voice/water-breathing/panda-vo.wav"];
+// Sam's panda voice pitched up 1.25x for comedy (tools/pitch_up.py on panda-vo.wav);
+// words run 0.09 to 1.69 s into the file.
+export const PANDA_VOICE: [number, string] = [21.64, "voice/water-breathing/panda-vo-high.wav"];
 
 export const lines: Line[] = [
   { from: 2.46, to: 3.76, who: "SAM", text: "Mizu no kokyū…" },
@@ -21,7 +22,7 @@ export const lines: Line[] = [
   { from: 10.19, to: 10.82, who: "SAM", text: "Water Breathing…" },
   { from: 11.73, to: 12.35, who: "SAM", text: "Third Form…" },
   { from: 13.15, to: 15.36, who: "SAM", text: "Flowing Sword Dance!" },
-  { from: 21.75, to: 23.75, who: "PANDA", text: "Evdra eme ki ee katana ichindi." },
+  { from: 21.73, to: 23.45, who: "PANDA", text: "Evdra eme ki ee katana ichindi." },
 ];
 
 /** Shot boundaries (start times). Shot n runs until shot n+1 starts. */
