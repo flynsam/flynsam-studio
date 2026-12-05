@@ -766,7 +766,7 @@ const WorldShots: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
 
 export const WaterBreathingReel: React.FC<WaterProps> = ({ showCaptions }) => {
   const frame = useCurrentFrame();
-  const { fps, durationInFrames } = useVideoConfig();
+  const { fps } = useVideoConfig();
   const t = frame / fps;
 
   const fadeOut = interpolate(t, [MOMENTS.fadeOut, WATER_SECONDS], [0, 1], clamp);
@@ -798,29 +798,10 @@ export const WaterBreathingReel: React.FC<WaterProps> = ({ showCaptions }) => {
       {showCaptions && <Captions t={t} />}
       <Sound />
       <AbsoluteFill style={{ backgroundColor: "black", opacity: fadeOut }} />
-      {frame === durationInFrames - 1 && <Disclaimer />}
     </AbsoluteFill>
   );
 };
 
-/** The single black frame at the very end (the composition is one frame longer than WATER_SECONDS for it). */
-const Disclaimer: React.FC = () => (
-  <AbsoluteFill style={{ backgroundColor: "black", alignItems: "center", justifyContent: "center", padding: 90 }}>
-    <div
-      style={{
-        color: "white",
-        fontFamily: "'Arial Rounded MT Bold', 'Nunito', sans-serif",
-        fontSize: 52,
-        fontWeight: 700,
-        fontStyle: "italic",
-        textAlign: "center",
-        lineHeight: 1.3,
-      }}
-    >
-      *Definitely not inspired by true events 😛
-    </div>
-  </AbsoluteFill>
-);
 
 // ---------------------------------------------------------------- captions + sound
 
