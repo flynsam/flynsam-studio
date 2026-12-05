@@ -11,6 +11,8 @@ export type Line = { from: number; to: number; who: "SAM" | "PANDA"; text: strin
 // starts at 0 s). Line times come from the pauses in the recording; the English
 // wording of lines 4 to 6 is a best guess, edit it here (and re-run make_srt.py) if it differs.
 export const VOICE = "voice/water-breathing/sam-vo.wav";
+// Sam's panda voice, trimmed so the words start 0.11 s into the file.
+export const PANDA_VOICE: [number, string] = [21.64, "voice/water-breathing/panda-vo.wav"];
 
 export const lines: Line[] = [
   { from: 2.46, to: 3.76, who: "SAM", text: "Mizu no kokyū…" },
@@ -38,6 +40,7 @@ export const SHOTS = {
 // Key moments inside the action
 export const MOMENTS = {
   pullBack: 7.0,
+  punchIn: 10.0, // quick zoom in on Sam's face for "Water Breathing", then back out wide
   whip1: 9.25, // ready -> sweep
   whip2: 12.6, // sweep -> raised
   tiltStop: 14.9,

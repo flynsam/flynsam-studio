@@ -11,7 +11,7 @@ import {
   useVideoConfig,
 } from "remotion";
 import { Blade, FullKatana } from "../../src/props/Katana";
-import { MOMENTS, SHOTS, VOICE, WATER_SECONDS, lineAt, lines, music, sfx } from "./timeline";
+import { MOMENTS, PANDA_VOICE, SHOTS, VOICE, WATER_SECONDS, lineAt, lines, music, sfx } from "./timeline";
 
 /**
  * Water Breathing reel. Direction: scripts/water-breathing.md. Timings: ./timeline.ts.
@@ -595,7 +595,12 @@ const camAt = (t: number): Cam => {
   if (t < SHOTS.flourish) {
     // wide: the whole katana and the fan above; track left with the blade
     const fx = lerp(t, MOMENTS.whip1, SHOTS.flourish, 400, 330, Easing.bezier(0.2, 0.6, 0.4, 1));
-    return { s: 0.6, fx, fy: 90 };
+    // punch in on her face for "Water Breathing", then ease back out to the wide
+    const zIn = lerp(t, MOMENTS.punchIn, MOMENTS.punchIn + 0.25, 0, 1, Easing.out(Easing.cubic));
+    const zOut = lerp(t, MOMENTS.punchIn + 0.95, MOMENTS.punchIn + 1.55, 0, 1);
+    const z = zIn * (1 - zOut);
+    const faceX = 860 + lerp(t, MOMENTS.whip1, SHOTS.flourish, 0, -60, Easing.bezier(0.2, 0.6, 0.4, 1));
+    return { s: 0.6 + z * (1.6 - 0.6), fx: fx + z * (faceX - 40 - fx), fy: 90 + z * (960 - 90) };
   }
   if (t < SHOTS.wide) {
     // tilt up following the tip, stop before the fan comes into view
@@ -803,6 +808,9 @@ const Sound: React.FC = () => {
         </Sequence>
       ))}
       <Audio src={staticFile(`assets/audio/${VOICE}`)} />
+      <Sequence from={Math.round(PANDA_VOICE[0] * fps)} layout="none">
+        <Audio src={staticFile(`assets/audio/${PANDA_VOICE[1]}`)} />
+      </Sequence>
       {sfx.map(([time, file, vol], i) => (
         <Sequence key={`s${i}`} from={Math.round(time * fps)} layout="none">
           <Audio src={staticFile(`assets/audio/sfx/${file}.wav`)} volume={vol ?? 1} />
