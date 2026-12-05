@@ -452,71 +452,6 @@ const GlassesGlint: React.FC<{ p: number }> = ({ p }) => {
   );
 };
 
-/**
- * The panda's face in the last shot, drawn in the same style as its art (dark half-moon
- * eyes under a flat lid, no whites) so its eyes never change design.
- * `look` 0..1 slides the eyes toward Sam (side-eye). `sigh` 0..1 closes them into
- * tired arcs and opens a small "o" mouth for the exhale.
- */
-const PandaFace: React.FC<{ look: number; sigh: number }> = ({ look, sigh }) => {
-  const FUR = "#FDDFC7";
-  const EYE = "#3C1F17";
-  const eyes: [number, number, number][] = [
-    [638, 836, 20],
-    [711, 846, 21],
-  ];
-  return (
-    <g>
-      {eyes.map(([cx, cy, r], i) => {
-        const shift = -look * r * 0.55;
-        const lid = cy - r * 0.45;
-        return (
-          <g key={i}>
-            {/* paint over the drawn eye */}
-            <ellipse cx={cx} cy={cy + 2} rx={r + 9} ry={r * 0.7 + 8} fill={FUR} />
-            {sigh < 0.5 ? (
-              <>
-                {/* half-moon eye shifted toward Sam, lid stays flat */}
-                <path d={`M${cx - r + shift},${lid} L${cx + r + shift},${lid} A${r} ${r * 0.85} 0 0 1 ${cx - r + shift},${lid} Z`} fill={EYE} />
-                <circle cx={cx + shift - r * 0.45} cy={lid + r * 0.3} r={r * 0.16} fill="white" opacity={0.85} />
-                <line x1={cx - r - 4} y1={lid - 1} x2={cx + r + 4} y2={lid - 1} stroke={EYE} strokeWidth={6} strokeLinecap="round" />
-              </>
-            ) : (
-              <path d={`M${cx - r},${lid + 2} Q${cx},${lid + r * 0.6} ${cx + r},${lid + 2}`} fill="none" stroke={EYE} strokeWidth={6} strokeLinecap="round" />
-            )}
-          </g>
-        );
-      })}
-      {sigh > 0 && (
-        <g>
-          <ellipse cx={668} cy={872} rx={16} ry={11} fill={FUR} />
-          <ellipse cx={668} cy={873} rx={4 + sigh * 4} ry={3 + sigh * 5} fill="#5A2A22" />
-        </g>
-      )}
-    </g>
-  );
-};
-
-/** The exhale puff 😮💨: a little cloud with swoosh lines drifting out from the panda's mouth. */
-const SighPuff: React.FC<{ t: number }> = ({ t }) => {
-  if (t <= 0 || t > 1.1) return null;
-  const p = Math.min(1, t / 0.6);
-  const x = 650 - p * 110;
-  const y = 882 + p * 18;
-  const o = interpolate(t, [0, 0.1, 0.8, 1.1], [0, 1, 1, 0], clamp);
-  const sc = 0.5 + p * 0.7;
-  return (
-    <g opacity={o} transform={`translate(${x},${y}) scale(${sc})`}>
-      {[[-20, 0, 22], [8, -10, 26], [34, 2, 20], [10, 12, 22]].map(([dx, dy, r], i) => (
-        <circle key={i} cx={-dx} cy={dy} r={r} fill="white" stroke="#CFC9C0" strokeWidth={3} />
-      ))}
-      {[-14, 2, 18].map((dy, i) => (
-        <path key={i} d={`M${30 + i * 4},${dy} Q60,${dy - 6} 92,${dy}`} fill="none" stroke="#CFC9C0" strokeWidth={5} strokeLinecap="round" />
-      ))}
-    </g>
-  );
-};
-
 // ---------------------------------------------------------------- camera
 
 type Cam = { s: number; fx: number; fy: number };
@@ -667,15 +602,10 @@ const camAt = (t: number): Cam => {
     const fy = lerp(t, MOMENTS.whip2 + 0.15, MOMENTS.tiltStop, 700, 120);
     return { s: 0.85, fx: 560, fy };
   }
-  if (t < SHOTS.chibi) {
-    // impact: wide room shot with the fan, then push back in on Sam
-    const k = lerp(t, MOMENTS.zoomIn, SHOTS.chibi, 0, 1);
-    const drift = lerp(t, SHOTS.wide, MOMENTS.zoomIn, 0, 1, Easing.linear);
-    return { s: 0.5 + drift * 0.02 + k * (0.9 - 0.52), fx: 560, fy: -40 + k * (650 + 40) };
-  }
-  // panda close-up: slow creep in
-  const s = lerp(t, SHOTS.panda, WATER_SECONDS, 2.5, 2.8, Easing.linear);
-  return { s, fx: 820, fy: 1170 };
+  // impact: wide room shot with the fan, then push back in on Sam and hold on her deadpan face
+  const k = lerp(t, MOMENTS.zoomIn, MOMENTS.zoomIn + 1.1, 0, 1);
+  const drift = lerp(t, SHOTS.wide, MOMENTS.zoomIn, 0, 1, Easing.linear);
+  return { s: 0.5 + drift * 0.02 + k * (0.9 - 0.52), fx: 560, fy: -40 + k * (650 + 40) };
 };
 
 const WorldShots: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
@@ -749,12 +679,9 @@ const WorldShots: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
     );
   } else {
     const dust = lerp(t, SHOTS.dust - 0.1, SHOTS.dust + 0.6, 0.3, 1, Easing.out(Easing.quad));
-    const look = lerp(t, MOMENTS.sideEye, MOMENTS.sideEye + 0.9, 0, 1, Easing.bezier(0.5, 0, 0.3, 1));
     layers = (
       <Pose pose="deadpan" x={ANCHOR.x} y={930}>
-        <DustCoat a={t >= SHOTS.panda ? 1 : dust} />
-        {t >= SHOTS.panda && <PandaFace look={t >= MOMENTS.sigh + 1.0 ? 1 : look} sigh={t >= MOMENTS.sigh + 1.0 ? 0 : lerp(t, MOMENTS.sigh, MOMENTS.sigh + 0.25, 0, 1, Easing.out(Easing.quad))} />}
-        {t >= SHOTS.panda && <SighPuff t={t - MOMENTS.sigh - 0.1} />}
+        <DustCoat a={dust} />
       </Pose>
     );
   }
@@ -795,7 +722,7 @@ export const WaterBreathingReel: React.FC<WaterProps> = ({ showCaptions }) => {
     <AbsoluteFill style={{ backgroundColor: "#2C1220", overflow: "hidden" }}>
       {t < SHOTS.eyesECU ? (
         <BladeECU t={t} />
-      ) : t >= SHOTS.chibi && t < SHOTS.panda ? (
+      ) : t >= SHOTS.chibi ? (
         <ChibiGag t={t - SHOTS.chibi} frame={frame} />
       ) : (
         <WorldShots t={t} frame={frame} />
@@ -804,7 +731,6 @@ export const WaterBreathingReel: React.FC<WaterProps> = ({ showCaptions }) => {
         <AmbientWater t={t} opacity={interpolate(t, [SHOTS.eyesECU, SHOTS.eyesECU + 0.6, SHOTS.faceCU + 1.6, SHOTS.faceCU + 2], [0, 1, 1, 0], clamp)} />
       )}
       {t >= MOMENTS.zoomIn && t < SHOTS.chibi && <FallingDust t={t - MOMENTS.zoomIn} amount={interpolate(t, [MOMENTS.zoomIn, SHOTS.chibi], [0, 0.5], clamp)} />}
-      {t >= SHOTS.panda && <FallingDust t={t - SHOTS.panda} amount={0.25} />}
       <AbsoluteFill
         style={{
           background: "radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, rgba(20,0,15,1) 100%)",

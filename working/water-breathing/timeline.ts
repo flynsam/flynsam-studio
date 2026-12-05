@@ -3,7 +3,7 @@
  * Direction: scripts/water-breathing.md. Re-time to the real voice-over by
  * editing `lines`; captions and the talking mouth follow it.
  */
-export const WATER_SECONDS = 26.5;
+export const WATER_SECONDS = 23.6;
 
 export type Line = { from: number; to: number; who: "SAM" | "PANDA"; text: string };
 
@@ -12,7 +12,7 @@ export const lines: Line[] = [
   { from: 0.4, to: 2.3, who: "SAM", text: "Mizu no kokyū… (Water Breathing)" },
   { from: 2.8, to: 4.7, who: "SAM", text: "San no kata… (Third Form)" },
   { from: 5.2, to: 6.9, who: "SAM", text: "Ryūryū Mai! (Flowing Dance)" },
-  { from: 23.7, to: 25.7, who: "PANDA", text: "Evdra eme ki ee katana ichindi." },
+  { from: 20.8, to: 22.8, who: "PANDA", text: "Evdra eme ki ee katana ichindi." },
 ];
 
 /** Shot boundaries (start times). Shot n runs until shot n+1 starts. */
@@ -25,8 +25,7 @@ export const SHOTS = {
   hit: 14.5,
   wide: 14.55, // cut to a wide room shot on the impact: fan wobbles, dust pours off it
   dust: 15.9, // Sam's face goes deadpan as the dust lands
-  chibi: 17.3,
-  panda: 20.5,
+  chibi: 18.3, // chibi gag to the end; the panda's line plays over it
 } as const;
 
 // Key moments inside the action
@@ -38,11 +37,7 @@ export const MOMENTS = {
   dustPour: 14.75, // dust starts falling off the fan blades
   zoomIn: 16.2, // camera pushes back in on Sam
   hit: 14.55,
-  dustBunny: 19.2,
-  chibiBlink: 18.4,
-  sideEye: 21.4,
-  sigh: 22.6, // panda closes its eyes and exhales 😮💨
-  fadeOut: 25.9,
+  fadeOut: 23.0,
 };
 
 export const sfx: [number, string, number?][] = [
@@ -60,9 +55,7 @@ export const sfx: [number, string, number?][] = [
   [14.8, "dust-fall", 0.9],
   [15.9, "dust-puff", 0.8],
   [17.0, "cricket", 0.8],
-  [19.2, "dust-puff"],
-  [21.4, "cricket", 0.6],
-  [22.7, "sigh"],
+  [20.2, "dust-puff"],
 ];
 
 /** Background music: [from, to, file]. Cuts dead on the fan hit. */
