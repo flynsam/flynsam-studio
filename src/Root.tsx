@@ -32,7 +32,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition
           id="WaterBreathing"
           component={WaterBreathingReel}
-          durationInFrames={seconds(WATER_SECONDS)}
+          durationInFrames={seconds(WATER_SECONDS) + 1 /* + the one-frame disclaimer */}
           defaultProps={{ showCaptions: false }}
           fps={FPS}
           {...VERTICAL}

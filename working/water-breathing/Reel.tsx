@@ -418,17 +418,62 @@ const FallingDust: React.FC<{ t: number; amount: number }> = ({ t, amount }) => 
   );
 };
 
-/** A fluffy dust bunny: grey fuzz ball. */
-const DustBunny: React.FC<{ x: number; y: number; r: number; rot: number }> = ({ x, y, r, rot }) => (
-  <g transform={`translate(${x},${y}) rotate(${rot})`}>
-    {Array.from({ length: 14 }, (_, i) => {
-      const a = (i / 14) * Math.PI * 2;
-      return <line key={i} x1={0} y1={0} x2={Math.cos(a) * r * 1.3} y2={Math.sin(a) * r * 1.3} stroke="#8D877F" strokeWidth={r * 0.18} strokeLinecap="round" />;
-    })}
-    <circle r={r} fill="#A39D95" />
-    <circle cx={-r * 0.3} cy={-r * 0.3} r={r * 0.35} fill="#C4BEB6" />
-  </g>
-);
+/**
+ * A dust bunny: a soft, lumpy clump of grey fluff with a few loose wisps and
+ * fine motes drifting off it. No spikes or round "cell" body, so it reads as
+ * household dust, not a germ. `t` drives the slow wobble and the motes.
+ */
+const DustBunny: React.FC<{ x: number; y: number; r: number; rot: number; t: number }> = ({ x, y, r, rot, t }) => {
+  // irregular lumps that overlap into one fuzzy clump
+  const lumps: [number, number, number, number, string][] = [
+    [0, 0, 1.0, 0.72, "#A7A199"],
+    [-0.55, 0.12, 0.62, 0.5, "#9A948C"],
+    [0.6, 0.08, 0.58, 0.46, "#A39D95"],
+    [0.15, -0.35, 0.55, 0.42, "#B5AFA7"],
+    [-0.2, 0.38, 0.6, 0.36, "#938D85"],
+    [0.75, -0.28, 0.32, 0.28, "#ADA79F"],
+  ];
+  // loose fibres: thin, curly, uneven
+  const wisps = Array.from({ length: 9 }, (_, i) => {
+    const a = i * 2.39 + 0.4;
+    const len = r * (0.9 + ((i * 37) % 7) / 10);
+    const sx = Math.cos(a) * r * 0.7;
+    const sy = Math.sin(a) * r * 0.5;
+    const ex = Math.cos(a) * (r * 0.7 + len);
+    const ey = Math.sin(a) * (r * 0.5 + len * 0.6);
+    const bend = (i % 2 ? 1 : -1) * r * 0.35 + Math.sin(t * 3 + i) * r * 0.08;
+    return `M${sx},${sy} Q${(sx + ex) / 2 - Math.sin(a) * bend},${(sy + ey) / 2 + Math.cos(a) * bend} ${ex},${ey}`;
+  });
+  // fine motes trailing above and around it
+  const motes = Array.from({ length: 12 }, (_, i) => {
+    const ph = i * 1.7;
+    const mx = Math.sin(t * 1.3 + ph) * r * (1.4 + (i % 3) * 0.5);
+    const my = -r * 0.4 - ((t * 25 + i * 23) % (r * 3.2)) + Math.cos(t * 2 + ph) * 6;
+    return { mx, my, mr: 1.4 + (i % 3) * 0.9, o: 0.35 + (i % 4) * 0.12 };
+  });
+  return (
+    <g transform={`translate(${x},${y})`}>
+      <defs>
+        <filter id="bunnysoft" x="-80%" y="-80%" width="260%" height="260%">
+          <feGaussianBlur stdDeviation={r * 0.09} />
+        </filter>
+      </defs>
+      {motes.map((m, i) => (
+        <circle key={i} cx={m.mx} cy={m.my} r={m.mr} fill="#BDB7AF" opacity={m.o} />
+      ))}
+      <g transform={`rotate(${rot})`}>
+        <g filter="url(#bunnysoft)">
+          {wisps.map((d, i) => (
+            <path key={i} d={d} stroke="#9A948C" strokeWidth={r * 0.06} fill="none" strokeLinecap="round" opacity={0.7} />
+          ))}
+          {lumps.map(([lx, ly, rx, ry, c], i) => (
+            <ellipse key={i} cx={lx * r} cy={ly * r} rx={rx * r} ry={ry * r} fill={c} opacity={0.92} />
+          ))}
+        </g>
+      </g>
+    </g>
+  );
+};
 
 // ---------------------------------------------------------------- faces
 
@@ -556,12 +601,18 @@ const ChibiGag: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
         />
       </div>
       <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
-        <DustBunny x={bunnyX} y={bunnyY} r={26} rot={t * 120} />
+        <DustBunny x={bunnyX} y={bunnyY} r={30} rot={Math.sin(t * 3) * 14} t={t} />
         {landed && t < 2.3 && (
           <g opacity={interpolate(t, [1.9, 2.3], [1, 0], clamp)}>
-            {[0, 1, 2, 3, 4].map((i) => (
-              <circle key={i} cx={bunnyX + (i - 2) * 30 * (1 + (t - 1.9) * 4)} cy={bunnyY - 10 - (t - 1.9) * 80} r={14} fill={DUST} />
-            ))}
+            {/* soft puff of fine dust off the glasses */}
+            {Array.from({ length: 14 }, (_, i) => {
+              const k = t - 1.9;
+              const a = -Math.PI * (0.1 + (i / 13) * 0.8);
+              const d = (40 + (i % 4) * 18) * (0.3 + k * 4);
+              return (
+                <circle key={i} cx={bunnyX + Math.cos(a) * d} cy={bunnyY - 6 + Math.sin(a) * d * 0.7} r={2 + (i % 3) * 1.5} fill={i % 2 ? DUST : "#C9C3BA"} />
+              );
+            })}
           </g>
         )}
       </svg>
@@ -715,7 +766,7 @@ const WorldShots: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
 
 export const WaterBreathingReel: React.FC<WaterProps> = ({ showCaptions }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, durationInFrames } = useVideoConfig();
   const t = frame / fps;
 
   const fadeOut = interpolate(t, [MOMENTS.fadeOut, WATER_SECONDS], [0, 1], clamp);
@@ -747,9 +798,29 @@ export const WaterBreathingReel: React.FC<WaterProps> = ({ showCaptions }) => {
       {showCaptions && <Captions t={t} />}
       <Sound />
       <AbsoluteFill style={{ backgroundColor: "black", opacity: fadeOut }} />
+      {frame === durationInFrames - 1 && <Disclaimer />}
     </AbsoluteFill>
   );
 };
+
+/** The single black frame at the very end (the composition is one frame longer than WATER_SECONDS for it). */
+const Disclaimer: React.FC = () => (
+  <AbsoluteFill style={{ backgroundColor: "black", alignItems: "center", justifyContent: "center", padding: 90 }}>
+    <div
+      style={{
+        color: "white",
+        fontFamily: "'Arial Rounded MT Bold', 'Nunito', sans-serif",
+        fontSize: 52,
+        fontWeight: 700,
+        fontStyle: "italic",
+        textAlign: "center",
+        lineHeight: 1.3,
+      }}
+    >
+      *This is definitely not inspired by real life
+    </div>
+  </AbsoluteFill>
+);
 
 // ---------------------------------------------------------------- captions + sound
 
