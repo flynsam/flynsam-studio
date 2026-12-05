@@ -30,6 +30,15 @@ python3 tools/cutout.py public/assets/characters/lead/reference/half-new.png \
   --out public/assets/characters/lead/reference/cutout --metrics src/characters/lead-pose-metrics.json
 ```
 
+## Working locally on Windows
+
+The main working copy lives at `E:\flynsam` on Sam's PC. Reel work there runs as Remote Control sessions and is pushed to GitHub (`main`) at the end of each session.
+
+- Node.js LTS from winget (`C:\Program Files\nodejs`), public npm registry. Install with `npm ci`.
+- Python tools run from a local venv: `.venv\Scripts\python.exe tools\make_srt.py ...` (use that instead of `python3`). Set it up with `python -m venv .venv` then `.venv\Scripts\python.exe -m pip install pillow scipy numpy`.
+- The C: drive is nearly full, so point temp files at E: before heavy work: `$env:TEMP='E:\tmp'; $env:TMP='E:\tmp'; $env:PIP_CACHE_DIR='E:\cache\pip'`.
+- `tools/build_lead.sh` needs Git Bash (`bash tools/build_lead.sh`, after editing `python3` to the venv path or aliasing it). `tools/espeak_tts.py` needs eSpeak NG installed; it is not installed here yet.
+
 When adding a pose for Sam: drop the white-background PNG in `reference/` (name it `half-<emotion>.png`), add it to `LEAD_EMOTIONS` in `src/characters/lead.ts` and its landmarks to `src/characters/lead-rig.json`, then run `bash tools/build_lead.sh`.
 
 ## Characters

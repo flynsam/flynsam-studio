@@ -9,3 +9,6 @@ out
 # Temporary renders for the reel in progress
 working/*/renders/*
 !working/*/renders/.gitkeep
+
+# Local Python venv (Windows working copy)
+.venv
