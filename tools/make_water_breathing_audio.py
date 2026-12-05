@@ -26,7 +26,7 @@ def taiko(dur=0.9, f0=70):
     return body + 0.35 * skin
 
 
-def battle_music(total=14.55):
+def battle_music(total=15.5):
     """Serious build: drone, koto-like plucks on a Japanese scale, taiko that speeds up."""
     n = int(SR * (total + 0.5))
     out = np.zeros(n)
@@ -53,7 +53,7 @@ def battle_music(total=14.55):
     b = 9.0
     while b < total - 0.1:
         hits.append(b)
-        b += 0.375 if b < 12 else 0.1875
+        b += 0.375 if b < 12.6 else 0.1875
     for h in hits:
         add(taiko(), h, 0.9)
     out[int(total * SR):] = 0  # dead stop on the fan hit

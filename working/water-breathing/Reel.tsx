@@ -11,7 +11,7 @@ import {
   useVideoConfig,
 } from "remotion";
 import { Blade, FullKatana } from "../../src/props/Katana";
-import { MOMENTS, SHOTS, WATER_SECONDS, lineAt, lines, music, sfx } from "./timeline";
+import { MOMENTS, SHOTS, VOICE, WATER_SECONDS, lineAt, lines, music, sfx } from "./timeline";
 
 /**
  * Water Breathing reel. Direction: scripts/water-breathing.md. Timings: ./timeline.ts.
@@ -674,7 +674,7 @@ const WorldShots: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
         {t < MOMENTS.whip2 + 0.13 && (
           <Pose pose="sweep" x={860 - 60} y={880} k={0.7} squashX={0.965} opacity={1 - whip2} blur={interpolate(t, [MOMENTS.whip2 - 0.1, MOMENTS.whip2], [0, 6], clamp)} />
         )}
-        <Pose pose="raised" x={ANCHOR.x} y={900 + rise + hitDrop * 70} opacity={whip2} blur={smear2} sheen={interpolate(t, [12.4, 13.2], [0.1, 0.95], clamp)} />
+        <Pose pose="raised" x={ANCHOR.x} y={900 + rise + hitDrop * 70} opacity={whip2} blur={smear2} sheen={interpolate(t, [MOMENTS.whip2 + 0.4, MOMENTS.whip2 + 1.2], [0.1, 0.95], clamp)} />
       </>
     );
   } else {
@@ -802,6 +802,7 @@ const Sound: React.FC = () => {
           />
         </Sequence>
       ))}
+      <Audio src={staticFile(`assets/audio/${VOICE}`)} />
       {sfx.map(([time, file, vol], i) => (
         <Sequence key={`s${i}`} from={Math.round(time * fps)} layout="none">
           <Audio src={staticFile(`assets/audio/sfx/${file}.wav`)} volume={vol ?? 1} />
