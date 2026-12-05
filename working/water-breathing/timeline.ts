@@ -22,7 +22,8 @@ export const SHOTS = {
   sweep: 9.0,
   flourish: 12.0,
   hit: 14.5,
-  dust: 15.2,
+  wide: 14.55, // cut to a wide room shot on the impact: fan wobbles, dust pours off it
+  dust: 15.9, // Sam's face goes deadpan as the dust lands
   chibi: 17.3,
   panda: 20.5,
 } as const;
@@ -33,6 +34,8 @@ export const MOMENTS = {
   whip1: 9.25, // ready -> sweep
   whip2: 12.0, // sweep -> raised
   tiltStop: 14.0,
+  dustPour: 14.75, // dust starts falling off the fan blades
+  zoomIn: 16.2, // camera pushes back in on Sam
   hit: 14.55,
   dustBunny: 19.2,
   chibiBlink: 18.4,
@@ -53,7 +56,8 @@ export const sfx: [number, string, number?][] = [
   [12.4, "glint", 0.5],
   [14.55, "plastic-tonk"],
   [14.6, "fan-wobble", 0.8],
-  [15.3, "dust-fall", 0.9],
+  [14.8, "dust-fall", 0.9],
+  [15.9, "dust-puff", 0.8],
   [17.0, "cricket", 0.8],
   [19.2, "dust-puff"],
   [21.4, "cricket", 0.6],

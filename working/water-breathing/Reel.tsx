@@ -10,7 +10,6 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { talkOpen } from "../../src/characters/LeadRig";
 import { Blade, FullKatana } from "../../src/props/Katana";
 import { MOMENTS, SHOTS, lineAt, lines, music, sfx } from "./timeline";
 
@@ -142,13 +141,16 @@ const Wall: React.FC<{ fanWobble: number; showFanShadow: boolean }> = ({ fanWobb
   const stripes = Array.from({ length: 30 }, (_, i) => -900 + i * 110);
   return (
     <svg
-      viewBox="-1200 -1600 3480 4000"
-      style={{ position: "absolute", left: -1200, top: -1600, width: 3480, height: 4000 }}
+      viewBox="-1200 -2600 3480 5000"
+      style={{ position: "absolute", left: -1200, top: -2600, width: 3480, height: 5000 }}
     >
-      <rect x={-1200} y={-1600} width={3480} height={4000} fill="#F7D9D6" />
+      <rect x={-1200} y={-2600} width={3480} height={5000} fill="#F7D9D6" />
       {stripes.map((x) => (
-        <rect key={x} x={x} y={-1600} width={46} height={4000} fill="#F3CDCA" />
+        <rect key={x} x={x} y={CEILING} width={46} height={4000} fill="#F3CDCA" />
       ))}
+      {/* ceiling and cornice */}
+      <rect x={-1200} y={-2600} width={3480} height={2600 + CEILING} fill="#FBEAE7" />
+      <rect x={-1200} y={CEILING - 10} width={3480} height={34} fill="#EFC7C2" stroke={LINE} strokeWidth={5} />
       {/* soft light from a window off to the left */}
       <defs>
         <radialGradient id="wb-light" cx="0.25" cy="0.45" r="0.6">
@@ -156,7 +158,7 @@ const Wall: React.FC<{ fanWobble: number; showFanShadow: boolean }> = ({ fanWobb
           <stop offset="1" stopColor="#FFF4EF" stopOpacity={0} />
         </radialGradient>
       </defs>
-      <rect x={-1200} y={-1600} width={3480} height={4000} fill="url(#wb-light)" />
+      <rect x={-1200} y={CEILING} width={3480} height={4000} fill="url(#wb-light)" />
       {/* a shelf with a plant and books, left */}
       <g transform="translate(-140,520)">
         <rect x={0} y={0} width={320} height={22} rx={6} fill="#C99A7E" stroke={LINE} strokeWidth={5} />
@@ -168,13 +170,96 @@ const Wall: React.FC<{ fanWobble: number; showFanShadow: boolean }> = ({ fanWobb
       </g>
       {/* the fan's shadow on the wall (the fan itself is never shown) */}
       {showFanShadow && (
-        <g transform={`translate(900,-520) rotate(${-12 + fanWobble}) scale(1,0.55)`} opacity={0.16}>
+        <g transform={`translate(${900 + fanWobble * 6},-520) rotate(${-12 + fanWobble}) scale(1,0.55)`} opacity={0.16}>
           {[0, 120, 240].map((a) => (
             <ellipse key={a} cx={0} cy={-230} rx={70} ry={230} fill="#5A2F3A" transform={`rotate(${a})`} />
           ))}
           <circle r={60} fill="#5A2F3A" />
         </g>
       )}
+      <CeilingFan wobble={fanWobble} />
+    </svg>
+  );
+};
+
+const CEILING = -1500; // world y of the ceiling
+const FAN = { x: 560, hubY: -1250, span: 700 }; // switched off, never spinning
+
+/** A plain ceiling fan, switched off. Dusty grey tops on the blades. `wobble` swings it on its rod. */
+const CeilingFan: React.FC<{ wobble: number }> = ({ wobble }) => {
+  const blade = (dir: 1 | -1) => (
+    <g>
+      <path
+        d={`M${dir * 60},-8 C${dir * 220},-40 ${dir * (FAN.span - 40)},-46 ${dir * FAN.span},-18 C${dir * (FAN.span + 10)},6 ${dir * (FAN.span - 60)},26 ${dir * 220},22 C${dir * 140},20 ${dir * 80},14 ${dir * 60},8 Z`}
+        fill="#F4E9DD"
+        stroke={LINE}
+        strokeWidth={6}
+        strokeLinejoin="round"
+      />
+      {/* dust layer on top of the blade */}
+      <path
+        d={`M${dir * 80},-12 C${dir * 220},-42 ${dir * (FAN.span - 40)},-48 ${dir * (FAN.span - 10)},-24 L${dir * (FAN.span - 30)},-12 C${dir * 400},-26 ${dir * 220},-20 ${dir * 90},-2 Z`}
+        fill={DUST}
+        opacity={0.9}
+      />
+    </g>
+  );
+  return (
+    <g transform={`translate(${FAN.x},${CEILING}) rotate(${wobble * 0.5})`}>
+      <rect x={-46} y={0} width={92} height={22} rx={8} fill="#EDE2D6" stroke={LINE} strokeWidth={5} />
+      <rect x={-12} y={20} width={24} height={FAN.hubY - CEILING - 20} fill="#D9CCBF" stroke={LINE} strokeWidth={5} />
+      <g transform={`translate(0,${FAN.hubY - CEILING}) rotate(${wobble * 0.8})`}>
+        {/* blade pointing away (short, foreshortened) */}
+        <ellipse cx={0} cy={-30} rx={70} ry={26} fill="#E9DCCD" stroke={LINE} strokeWidth={5} />
+        {blade(-1)}
+        {blade(1)}
+        <ellipse cx={0} cy={0} rx={96} ry={44} fill="#EDE2D6" stroke={LINE} strokeWidth={6} />
+        <ellipse cx={0} cy={-8} rx={70} ry={18} fill="#CFC6BC" opacity={0.8} />
+        <path d="M-60,30 Q0,62 60,30" fill="#E2D5C7" stroke={LINE} strokeWidth={5} />
+        {/* blade pointing toward us */}
+        <path d="M-50,30 C-70,120 -40,170 0,178 C40,170 70,120 50,30 Z" fill="#F4E9DD" stroke={LINE} strokeWidth={6} />
+        <path d="M-40,40 C-50,100 -30,140 0,146 C30,140 50,100 40,40 Z" fill={DUST} opacity={0.75} />
+      </g>
+    </g>
+  );
+};
+
+/** Dust pouring off the fan blades onto Sam (world space). `t` = seconds since it started. */
+const FanDust: React.FC<{ t: number; targetY: number }> = ({ t, targetY }) => {
+  if (t <= 0) return null;
+  const n = 150;
+  return (
+    <svg viewBox="-1200 -2600 3480 5000" style={{ position: "absolute", left: -1200, top: -2600, width: 3480, height: 5000, pointerEvents: "none" }}>
+      <defs>
+        <filter id="fandust">
+          <feGaussianBlur stdDeviation="26" />
+        </filter>
+      </defs>
+      {/* soft clouds sliding off the blades and sinking */}
+      <g filter="url(#fandust)">
+        {Array.from({ length: 10 }, (_, i) => {
+          const start = (i % 5) * 0.12;
+          const tt = t - start;
+          if (tt <= 0) return null;
+          const x0 = FAN.x + (i - 4.5) * 130;
+          const y = FAN.hubY + 10 + Math.min(tt, 1.6) ** 1.6 * 900;
+          const x = x0 + (FAN.x - x0) * Math.min(1, tt * 0.5) * 0.35;
+          const fade = interpolate(tt, [0, 0.3, 1.5, 2.2], [0, 0.45, 0.35, 0], clamp);
+          return <ellipse key={i} cx={x} cy={Math.min(y, targetY)} rx={170 + tt * 90} ry={120 + tt * 50} fill="#B3ADA5" opacity={fade} />;
+        })}
+      </g>
+      {/* falling specks */}
+      {Array.from({ length: n }, (_, i) => {
+        const start = ((i * 37) % 100) / 100 * 1.4;
+        const tt = t - start;
+        if (tt <= 0) return null;
+        const x0 = FAN.x + (((i * 53) % 100) / 100 - 0.5) * FAN.span * 2;
+        const g = 900 + (i % 5) * 120;
+        const y = FAN.hubY + 5 + 0.5 * g * tt * tt;
+        if (y > targetY + 60) return null;
+        const x = x0 + (FAN.x - x0) * Math.min(1, tt * 0.7) * 0.6 + Math.sin(tt * 6 + i) * 12;
+        return <circle key={i} cx={x} cy={y} r={5 + (i % 4) * 3} fill={i % 3 ? DUST : "#C9C3BA"} />;
+      })}
     </svg>
   );
 };
@@ -346,29 +431,6 @@ const DustBunny: React.FC<{ x: number; y: number; r: number; rot: number }> = ({
 );
 
 // ---------------------------------------------------------------- faces
-
-/** Shouting mouth over the ready pose (pose pixels), plain shape, opens with `open`. */
-const ShoutMouth: React.FC<{ open: number }> = ({ open }) => {
-  const x = 622;
-  const y = 626;
-  const half = 24;
-  const depth = 8 + open * 34;
-  const shape = `M${-half},0 Q0,2 ${half},0 Q${half * 0.75},${depth} 0,${depth} Q${-half * 0.75},${depth} ${-half},0 Z`;
-  return (
-    <g transform={`translate(${x},${y})`}>
-      <defs>
-        <radialGradient id="wb-cover">
-          <stop offset="0.7" stopColor="#FDC9AC" stopOpacity={1} />
-          <stop offset="1" stopColor="#FDC9AC" stopOpacity={0} />
-        </radialGradient>
-      </defs>
-      <ellipse cx={0} cy={4} rx={42} ry={22} fill="url(#wb-cover)" />
-      <path d={shape} fill="#7A2E2E" />
-      <ellipse cx={0} cy={depth * 0.85} rx={half * 0.55} ry={depth * 0.32} fill="#E58A8F" />
-      <path d={shape} fill="none" stroke={LINE} strokeWidth={5} strokeLinejoin="round" />
-    </g>
-  );
-};
 
 /** Flash sliding across Sam's glasses in the ready pose (pose pixels). */
 const GlassesGlint: React.FC<{ p: number }> = ({ p }) => {
@@ -565,18 +627,20 @@ const camAt = (t: number): Cam => {
     return { s: 0.75, fx: 420, fy: 660 };
   }
   if (t < SHOTS.flourish) {
-    // track left with the blade
-    const fx = lerp(t, MOMENTS.whip1, SHOTS.flourish, 720, 430, Easing.bezier(0.2, 0.6, 0.4, 1));
-    return { s: 1, fx, fy: 960 };
+    // wide: the whole katana and the fan above; track left with the blade
+    const fx = lerp(t, MOMENTS.whip1, SHOTS.flourish, 400, 330, Easing.bezier(0.2, 0.6, 0.4, 1));
+    return { s: 0.6, fx, fy: 90 };
   }
-  if (t < SHOTS.dust) {
-    // tilt up following the tip, stop before the ceiling
+  if (t < SHOTS.wide) {
+    // tilt up following the tip, stop before the fan comes into view
     const fy = lerp(t, MOMENTS.whip2 + 0.15, MOMENTS.tiltStop, 700, 120);
     return { s: 0.85, fx: 560, fy };
   }
   if (t < SHOTS.chibi) {
-    const s = lerp(t, SHOTS.dust, SHOTS.chibi, 0.85, 0.9, Easing.linear);
-    return { s, fx: 560, fy: 650 };
+    // impact: wide room shot with the fan, then push back in on Sam
+    const k = lerp(t, MOMENTS.zoomIn, SHOTS.chibi, 0, 1);
+    const drift = lerp(t, SHOTS.wide, MOMENTS.zoomIn, 0, 1, Easing.linear);
+    return { s: 0.5 + drift * 0.02 + k * (0.9 - 0.52), fx: 560, fy: -40 + k * (650 + 40) };
   }
   // panda close-up: slow creep in
   const s = lerp(t, SHOTS.panda, 24, 2.5, 2.75, Easing.linear);
@@ -598,15 +662,13 @@ const WorldShots: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
     
   const sink = lerp(t, MOMENTS.pullBack + 0.4, MOMENTS.pullBack + 1.6, 0, 18);
   const windUp = lerp(t, 8.8, MOMENTS.whip1, 0, -3, Easing.in(Easing.quad));
-  const sweepSlide = lerp(t, MOMENTS.whip1, SHOTS.flourish, 0, -90, Easing.bezier(0.2, 0.6, 0.4, 1));
+  const sweepSlide = lerp(t, MOMENTS.whip1, SHOTS.flourish, 0, -60, Easing.bezier(0.2, 0.6, 0.4, 1));
   const sweepTurn = lerp(t, MOMENTS.whip1, SHOTS.flourish, 1, 0.965);
   const rise = lerp(t, MOMENTS.whip2, MOMENTS.whip2 + 0.5, 30, 0, ease);
 
-  const talking = lineAt(t);
-  const mouthOpen = talking && t >= SHOTS.faceCU ? talkOpen(frame) : 0;
 
   // water ribbons in the world
-  const sweepArc = arcPath(380, 1380, 900, 150, -0.15, Math.PI + 0.25, 10);
+  const sweepArc = arcPath(330, 1190, 820, 130, -0.15, Math.PI + 0.25, 10);
   const sweepHead = lerp(t, MOMENTS.whip1 - 0.05, MOMENTS.whip1 + 0.45, 0, 1, Easing.out(Easing.quad));
   const sweepTail = lerp(t, MOMENTS.whip1 + 0.6, SHOTS.flourish + 0.2, 0, 1, Easing.in(Easing.quad));
   const spiral = spiralPath(560, 1500);
@@ -622,7 +684,6 @@ const WorldShots: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
       <Pose pose="ready" x={ANCHOR.x} y={ANCHOR.y + sink} k={1 + breathe} rotate={windUp} opacity={readyOpacity}>
         <GlassesGlint p={interpolate(t, [3.2, 3.9], [0, 1], clamp)} />
         <GlassesGlint p={interpolate(t, [5.15, 5.6], [0, 1], clamp)} />
-        {mouthOpen > 0.05 && <ShoutMouth open={mouthOpen} />}
       </Pose>
     );
   } else if (t < SHOTS.flourish) {
@@ -635,8 +696,8 @@ const WorldShots: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
           <Pose
             pose="sweep"
             x={860 + sweepSlide}
-            y={1045}
-            k={0.8}
+            y={880}
+            k={0.7}
             squashX={sweepTurn}
             rotate={-1.5 * (1 - sweepTurn) / 0.035}
             opacity={whip1}
@@ -646,19 +707,20 @@ const WorldShots: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
       </>
     );
   } else if (t < SHOTS.dust) {
+    const hitDrop = t >= SHOTS.wide ? 1 : 0;
     layers = (
       <>
         {t < MOMENTS.whip2 + 0.13 && (
-          <Pose pose="sweep" x={860 - 90} y={1045} k={0.8} squashX={0.965} opacity={1 - whip2} blur={interpolate(t, [MOMENTS.whip2 - 0.1, MOMENTS.whip2], [0, 6], clamp)} />
+          <Pose pose="sweep" x={860 - 60} y={880} k={0.7} squashX={0.965} opacity={1 - whip2} blur={interpolate(t, [MOMENTS.whip2 - 0.1, MOMENTS.whip2], [0, 6], clamp)} />
         )}
-        <Pose pose="raised" x={ANCHOR.x} y={900 + rise} opacity={whip2} blur={smear2} sheen={interpolate(t, [12.4, 13.2], [0.1, 0.95], clamp)} />
+        <Pose pose="raised" x={ANCHOR.x} y={900 + rise + hitDrop * 70} opacity={whip2} blur={smear2} sheen={interpolate(t, [12.4, 13.2], [0.1, 0.95], clamp)} />
       </>
     );
   } else {
-    const dust = lerp(t, SHOTS.dust + 0.2, SHOTS.dust + 1.8, 0, 1, Easing.out(Easing.quad));
+    const dust = lerp(t, SHOTS.dust - 0.1, SHOTS.dust + 0.6, 0.3, 1, Easing.out(Easing.quad));
     const look = lerp(t, MOMENTS.sideEye, MOMENTS.sideEye + 0.9, 0, 1, Easing.bezier(0.5, 0, 0.3, 1));
     layers = (
-      <Pose pose="deadpan" x={ANCHOR.x} y={900}>
+      <Pose pose="deadpan" x={ANCHOR.x} y={930}>
         <DustCoat a={t >= SHOTS.panda ? 1 : dust} />
         {t >= SHOTS.panda && <PandaSideEye look={look} dust={1} />}
         {t >= MOMENTS.pandaPuff && t < MOMENTS.pandaPuff + 0.5 && (
@@ -676,6 +738,7 @@ const WorldShots: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
   return (
     <World cam={cam} shake={shake}>
       <Wall fanWobble={fanWobble} showFanShadow={t >= SHOTS.flourish && t < SHOTS.chibi} />
+      <FanDust t={t - MOMENTS.dustPour} targetY={t < SHOTS.dust ? 560 : 520} />
       {/* stance: water starts coiling behind her */}
       {t >= MOMENTS.pullBack && t < MOMENTS.whip1 + 0.3 && (
         <svg viewBox="-1200 -1600 3480 4000" style={{ position: "absolute", left: -1200, top: -1600, width: 3480, height: 4000 }}>
@@ -701,7 +764,7 @@ export const WaterBreathingReel: React.FC<WaterProps> = ({ showCaptions }) => {
   const fadeOut = interpolate(t, [MOMENTS.fadeOut, 24], [0, 1], clamp);
   // brief white flash on the first whip, dark vignette during the serious part
   const flash = interpolate(t, [MOMENTS.whip1, MOMENTS.whip1 + 0.05, MOMENTS.whip1 + 0.2], [0, 0.2, 0], clamp);
-  const vignette = t < SHOTS.hit ? 0.55 : interpolate(t, [SHOTS.hit, SHOTS.hit + 0.3], [0.55, 0], clamp);
+  const vignette = t < SHOTS.wide ? 0.55 : 0;
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#2C1220", overflow: "hidden" }}>
@@ -715,8 +778,8 @@ export const WaterBreathingReel: React.FC<WaterProps> = ({ showCaptions }) => {
       {t >= SHOTS.eyesECU && t < SHOTS.faceCU + 2 && (
         <AmbientWater t={t} opacity={interpolate(t, [SHOTS.eyesECU, SHOTS.eyesECU + 0.6, SHOTS.faceCU + 1.6, SHOTS.faceCU + 2], [0, 1, 1, 0], clamp)} />
       )}
-      {t >= SHOTS.dust && t < SHOTS.chibi && <FallingDust t={t - SHOTS.dust} amount={interpolate(t, [SHOTS.dust, SHOTS.dust + 0.3, SHOTS.chibi - 0.3, SHOTS.chibi], [0, 1, 1, 0.4], clamp)} />}
-      {t >= MOMENTS.hit && t < SHOTS.dust && <FallingDust t={(t - MOMENTS.hit) * 0.5} amount={interpolate(t, [MOMENTS.hit + 0.2, SHOTS.dust], [0, 0.5], clamp)} />}
+      {t >= MOMENTS.zoomIn && t < SHOTS.chibi && <FallingDust t={t - MOMENTS.zoomIn} amount={interpolate(t, [MOMENTS.zoomIn, SHOTS.chibi], [0, 0.5], clamp)} />}
+      {t >= SHOTS.panda && <FallingDust t={t - SHOTS.panda} amount={0.25} />}
       <AbsoluteFill
         style={{
           background: "radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, rgba(20,0,15,1) 100%)",
