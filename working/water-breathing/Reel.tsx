@@ -486,13 +486,16 @@ const BladeECU: React.FC<{ t: number }> = ({ t }) => {
   );
 };
 
-/** Shot 9: chibi gag. Stand-in until Sam's chibi art arrives (drop it in and swap the Img). */
+// Sam's chibi art (785x1296 cut-out) drawn at 0.764x, feet near the bottom
+const CHIBI = { left: 240, top: 720, w: 600, h: 990, lens: [469, 1196] as const };
+
+/** Shot 9: chibi gag. Sam's dusty chibi art; a dust bunny drifts down onto her glasses. */
 const ChibiGag: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
   const pop = interpolate(t, [0, 0.18], [0.6, 1], { ...clamp, easing: Easing.out(Easing.back(2)) });
   const fall = interpolate(t, [1.0, 1.9], [0, 1], { ...clamp, easing: Easing.in(Easing.quad) });
   const landed = t >= 1.9;
-  const bunnyY = landed ? 820 + Math.sin((t - 1.9) * 30) * Math.exp(-(t - 1.9) * 6) * 8 : -120 + fall * 940;
-  const bunnyX = 470 + Math.sin(t * 5) * (landed ? 0 : 40);
+  const bunnyY = landed ? CHIBI.lens[1] + Math.sin((t - 1.9) * 30) * Math.exp(-(t - 1.9) * 6) * 8 : -120 + fall * (CHIBI.lens[1] + 120);
+  const bunnyX = CHIBI.lens[0] + Math.sin(t * 5) * (landed ? 0 : 40) * (1 - fall);
   return (
     <AbsoluteFill style={{ background: "#F9E3E1", overflow: "hidden" }}>
       <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
@@ -511,24 +514,18 @@ const ChibiGag: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
       <div
         style={{
           position: "absolute",
-          left: 540 - 300,
-          top: 620,
-          width: 600,
-          height: 790,
-          transform: `scale(${pop}) scaleY(${0.86})`,
+          left: CHIBI.left,
+          top: CHIBI.top,
+          width: CHIBI.w,
+          height: CHIBI.h,
+          transform: `scale(${pop}) rotate(${Math.sin(t * 2.4) * 1.2}deg)`,
           transformOrigin: "50% 100%",
         }}
       >
-        <div style={{ position: "absolute", inset: 0 }}>
-          <Img
-            src={staticFile("assets/characters/lead/reference/cutout/half-katana-deadpan.png")}
-            style={{ width: "100%", height: "100%" }}
-          />
-          <svg viewBox="0 0 994 1312" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", overflow: "visible" }}>
-            <Blade {...POSES.deadpan.blade} length={1.32 * POSES.deadpan.head - 10} id="b-chibi" />
-            <DustCoat a={1} />
-          </svg>
-        </div>
+        <Img
+          src={staticFile("assets/characters/lead/reference/cutout/half-katana-chibi.png")}
+          style={{ width: "100%", height: "100%" }}
+        />
       </div>
       <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
         <DustBunny x={bunnyX} y={bunnyY} r={26} rot={t * 120} />
@@ -540,21 +537,6 @@ const ChibiGag: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
           </g>
         )}
       </svg>
-      <div
-        style={{
-          position: "absolute",
-          left: 20,
-          top: 20,
-          padding: "6px 14px",
-          background: "rgba(0,0,0,0.55)",
-          color: "white",
-          fontFamily: "sans-serif",
-          fontSize: 26,
-          borderRadius: 10,
-        }}
-      >
-        stand-in: chibi art coming
-      </div>
     </AbsoluteFill>
   );
 };
@@ -579,6 +561,9 @@ const camAt = (t: number): Cam => {
       fy: 1000 + (660 - 1000) * back,
     };
   }
+  if (t < MOMENTS.whip1) {
+    return { s: 0.75, fx: 420, fy: 660 };
+  }
   if (t < SHOTS.flourish) {
     // track left with the blade
     const fx = lerp(t, MOMENTS.whip1, SHOTS.flourish, 720, 430, Easing.bezier(0.2, 0.6, 0.4, 1));
@@ -595,7 +580,7 @@ const camAt = (t: number): Cam => {
   }
   // panda close-up: slow creep in
   const s = lerp(t, SHOTS.panda, 24, 2.5, 2.75, Easing.linear);
-  return { s, fx: 800, fy: 1130 };
+  return { s, fx: 820, fy: 1170 };
 };
 
 const WorldShots: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
@@ -606,11 +591,11 @@ const WorldShots: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
   const breathe = Math.sin(t * 2.2) * 0.004;
 
   // which pose, and the quick cross-dissolves on the whips
-  const whip1 = interpolate(t, [MOMENTS.whip1, MOMENTS.whip1 + 0.13], [0, 1], clamp);
-  const whip2 = interpolate(t, [MOMENTS.whip2, MOMENTS.whip2 + 0.13], [0, 1], clamp);
-  const inWhip1 = t >= MOMENTS.whip1 - 0.05 && t < MOMENTS.whip1 + 0.2;
-  const inWhip2 = t >= MOMENTS.whip2 - 0.05 && t < MOMENTS.whip2 + 0.2;
-
+  const whip1 = t >= MOMENTS.whip1 ? 1 : 0; // hard cuts on the whips, hidden by motion blur
+  const whip2 = t >= MOMENTS.whip2 ? 1 : 0;
+  const smear1 = interpolate(t, [MOMENTS.whip1, MOMENTS.whip1 + 0.15], [10, 0], clamp);
+  const smear2 = interpolate(t, [MOMENTS.whip2, MOMENTS.whip2 + 0.15], [10, 0], clamp);
+    
   const sink = lerp(t, MOMENTS.pullBack + 0.4, MOMENTS.pullBack + 1.6, 0, 18);
   const windUp = lerp(t, 8.8, MOMENTS.whip1, 0, -3, Easing.in(Easing.quad));
   const sweepSlide = lerp(t, MOMENTS.whip1, SHOTS.flourish, 0, -90, Easing.bezier(0.2, 0.6, 0.4, 1));
@@ -621,7 +606,7 @@ const WorldShots: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
   const mouthOpen = talking && t >= SHOTS.faceCU ? talkOpen(frame) : 0;
 
   // water ribbons in the world
-  const sweepArc = arcPath(400, 1660, 900, 170, -0.15, Math.PI + 0.25, 10);
+  const sweepArc = arcPath(380, 1380, 900, 150, -0.15, Math.PI + 0.25, 10);
   const sweepHead = lerp(t, MOMENTS.whip1 - 0.05, MOMENTS.whip1 + 0.45, 0, 1, Easing.out(Easing.quad));
   const sweepTail = lerp(t, MOMENTS.whip1 + 0.6, SHOTS.flourish + 0.2, 0, 1, Easing.in(Easing.quad));
   const spiral = spiralPath(560, 1500);
@@ -644,7 +629,7 @@ const WorldShots: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
     layers = (
       <>
         {t < MOMENTS.whip1 + 0.13 && (
-          <Pose pose="ready" x={ANCHOR.x} y={ANCHOR.y + sink} rotate={windUp - whip1 * 6} opacity={1 - whip1} blur={inWhip1 ? 6 : 0} />
+          <Pose pose="ready" x={ANCHOR.x} y={ANCHOR.y + sink} rotate={windUp - whip1 * 6} opacity={1 - whip1} blur={interpolate(t, [MOMENTS.whip1 - 0.1, MOMENTS.whip1], [0, 6], clamp)} />
         )}
         {t >= MOMENTS.whip1 && (
           <Pose
@@ -655,7 +640,7 @@ const WorldShots: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
             squashX={sweepTurn}
             rotate={-1.5 * (1 - sweepTurn) / 0.035}
             opacity={whip1}
-            blur={inWhip1 ? 6 : 0}
+            blur={smear1}
           />
         )}
       </>
@@ -664,9 +649,9 @@ const WorldShots: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
     layers = (
       <>
         {t < MOMENTS.whip2 + 0.13 && (
-          <Pose pose="sweep" x={860 - 90} y={1045} k={0.8} squashX={0.965} opacity={1 - whip2} blur={inWhip2 ? 6 : 0} />
+          <Pose pose="sweep" x={860 - 90} y={1045} k={0.8} squashX={0.965} opacity={1 - whip2} blur={interpolate(t, [MOMENTS.whip2 - 0.1, MOMENTS.whip2], [0, 6], clamp)} />
         )}
-        <Pose pose="raised" x={ANCHOR.x} y={900 + rise} opacity={whip2} blur={inWhip2 ? 6 : 0} sheen={interpolate(t, [12.4, 13.2], [0.1, 0.95], clamp)} />
+        <Pose pose="raised" x={ANCHOR.x} y={900 + rise} opacity={whip2} blur={smear2} sheen={interpolate(t, [12.4, 13.2], [0.1, 0.95], clamp)} />
       </>
     );
   } else {
@@ -715,7 +700,7 @@ export const WaterBreathingReel: React.FC<WaterProps> = ({ showCaptions }) => {
 
   const fadeOut = interpolate(t, [MOMENTS.fadeOut, 24], [0, 1], clamp);
   // brief white flash on the first whip, dark vignette during the serious part
-  const flash = interpolate(t, [MOMENTS.whip1, MOMENTS.whip1 + 0.05, MOMENTS.whip1 + 0.2], [0, 0.35, 0], clamp);
+  const flash = interpolate(t, [MOMENTS.whip1, MOMENTS.whip1 + 0.05, MOMENTS.whip1 + 0.2], [0, 0.2, 0], clamp);
   const vignette = t < SHOTS.hit ? 0.55 : interpolate(t, [SHOTS.hit, SHOTS.hit + 0.3], [0.55, 0], clamp);
 
   return (

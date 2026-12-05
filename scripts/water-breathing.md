@@ -1,6 +1,6 @@
 # Water Breathing: "Ryūryū Mai" (direction draft v1)
 
-- **Status:** direction approved 2026-12-05; first animated pass in working/water-breathing (composition `WaterBreathing`). Chibi shot uses a stand-in until Sam's chibi art arrives.
+- **Status:** direction approved 2026-12-05; first animated pass in working/water-breathing (composition `WaterBreathing`). Preview v1 rendered 2026-12-05.
 - **Length:** about 24 s. Serious anime battle for 0:00 to 0:15 (about two thirds), awkward comedy for 0:15 to 0:24.
 - **Format:** vertical 9:16, 1080x1920, 30 fps. Pastel pink room from the intro.
 - **Cast:** Sam (half body, same art as the intro) and the red panda, which stays on Sam's left shoulder (the right side of the screen) in every shot.
@@ -47,7 +47,7 @@ Times are approximate and get re-timed to the real voice-over.
 ## Changes from Sam (2026-12-05)
 
 - The katana is Sam's **black plastic** katana (reference: public/assets/props/katana/reference.png), drawn in code over the blade in each pose.
-- Shot 9 is a **chibi gag**: Sam small, round and dumb-faced like the comedy cutaways in anime, on a flat gag background. Needs chibi art (`half-katana-chibi.png`).
+- Shot 9 is a **chibi gag**: Sam small, round and dumb-faced like the comedy cutaways in anime, on a flat gag background. Uses Sam's dusty chibi art (`half-katana-chibi.png`).
 - Shot 8 is a medium shot (no top-down art), with the dust sifting down from above.
 - The 4 katana poses were supplied by Sam: half-katana-ready/sweep/raised/deadpan.
 
