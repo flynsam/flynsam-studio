@@ -3,15 +3,16 @@
  * Direction: scripts/water-breathing.md. Re-time to the real voice-over by
  * editing `lines`; captions and the talking mouth follow it.
  */
-export const WATER_SECONDS = 24;
+export const WATER_SECONDS = 26.5;
 
-export type Line = { from: number; to: number; who: "SAM"; text: string };
+export type Line = { from: number; to: number; who: "SAM" | "PANDA"; text: string };
 
 // Text in brackets is the English meaning, shown smaller in the captions.
 export const lines: Line[] = [
   { from: 0.4, to: 2.3, who: "SAM", text: "Mizu no kokyū… (Water Breathing)" },
   { from: 2.8, to: 4.7, who: "SAM", text: "San no kata… (Third Form)" },
   { from: 5.2, to: 6.9, who: "SAM", text: "Ryūryū Mai! (Flowing Dance)" },
+  { from: 23.7, to: 25.7, who: "PANDA", text: "Evdra eme ki ee katana ichindi." },
 ];
 
 /** Shot boundaries (start times). Shot n runs until shot n+1 starts. */
@@ -41,7 +42,7 @@ export const MOMENTS = {
   chibiBlink: 18.4,
   sideEye: 21.4,
   sigh: 22.6, // panda closes its eyes and exhales 😮💨
-  fadeOut: 23.5,
+  fadeOut: 25.9,
 };
 
 export const sfx: [number, string, number?][] = [

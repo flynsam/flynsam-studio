@@ -11,7 +11,7 @@ import {
   useVideoConfig,
 } from "remotion";
 import { Blade, FullKatana } from "../../src/props/Katana";
-import { MOMENTS, SHOTS, lineAt, lines, music, sfx } from "./timeline";
+import { MOMENTS, SHOTS, WATER_SECONDS, lineAt, lines, music, sfx } from "./timeline";
 
 /**
  * Water Breathing reel. Direction: scripts/water-breathing.md. Timings: ./timeline.ts.
@@ -674,7 +674,7 @@ const camAt = (t: number): Cam => {
     return { s: 0.5 + drift * 0.02 + k * (0.9 - 0.52), fx: 560, fy: -40 + k * (650 + 40) };
   }
   // panda close-up: slow creep in
-  const s = lerp(t, SHOTS.panda, 24, 2.5, 2.75, Easing.linear);
+  const s = lerp(t, SHOTS.panda, WATER_SECONDS, 2.5, 2.8, Easing.linear);
   return { s, fx: 820, fy: 1170 };
 };
 
@@ -753,7 +753,7 @@ const WorldShots: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
     layers = (
       <Pose pose="deadpan" x={ANCHOR.x} y={930}>
         <DustCoat a={t >= SHOTS.panda ? 1 : dust} />
-        {t >= SHOTS.panda && <PandaFace look={look} sigh={lerp(t, MOMENTS.sigh, MOMENTS.sigh + 0.25, 0, 1, Easing.out(Easing.quad))} />}
+        {t >= SHOTS.panda && <PandaFace look={t >= MOMENTS.sigh + 1.0 ? 1 : look} sigh={t >= MOMENTS.sigh + 1.0 ? 0 : lerp(t, MOMENTS.sigh, MOMENTS.sigh + 0.25, 0, 1, Easing.out(Easing.quad))} />}
         {t >= SHOTS.panda && <SighPuff t={t - MOMENTS.sigh - 0.1} />}
       </Pose>
     );
@@ -786,7 +786,7 @@ export const WaterBreathingReel: React.FC<WaterProps> = ({ showCaptions }) => {
   const { fps } = useVideoConfig();
   const t = frame / fps;
 
-  const fadeOut = interpolate(t, [MOMENTS.fadeOut, 24], [0, 1], clamp);
+  const fadeOut = interpolate(t, [MOMENTS.fadeOut, WATER_SECONDS], [0, 1], clamp);
   // brief white flash on the first whip, dark vignette during the serious part
   const flash = interpolate(t, [MOMENTS.whip1, MOMENTS.whip1 + 0.05, MOMENTS.whip1 + 0.2], [0, 0.2, 0], clamp);
   const vignette = t < SHOTS.wide ? 0.55 : 0;
@@ -829,6 +829,7 @@ export const Captions: React.FC<{ t: number }> = ({ t }) => {
   const m = line.text.match(/^(.*?)\s*\((.*)\)$/);
   const main = m ? m[1] : line.text;
   const meaning = m ? m[2] : null;
+  const color = line.who === "PANDA" ? "#C8613F" : "#C0393B";
   return (
     <AbsoluteFill style={{ alignItems: "center", justifyContent: "flex-start", paddingTop: 170 }}>
       <div
@@ -838,13 +839,13 @@ export const Captions: React.FC<{ t: number }> = ({ t }) => {
           padding: "22px 34px",
           borderRadius: 34,
           background: "rgba(255,247,242,0.94)",
-          border: "6px solid #C0393B",
+          border: `6px solid ${color}`,
           fontFamily: "'Arial Rounded MT Bold', 'Nunito', sans-serif",
           color: "#3A221C",
           textAlign: "center",
         }}
       >
-        <div style={{ fontSize: 34, fontWeight: 800, color: "#C0393B", letterSpacing: 2 }}>SAM</div>
+        <div style={{ fontSize: 34, fontWeight: 800, color, letterSpacing: 2 }}>{line.who}</div>
         <div style={{ fontSize: 58, fontWeight: 800, lineHeight: 1.2 }}>{main}</div>
         {meaning && <div style={{ fontSize: 34, fontWeight: 700, opacity: 0.7, marginTop: 6 }}>{meaning}</div>}
       </div>
