@@ -26,6 +26,22 @@ npx remotion render Intro working/intro/renders/intro.mp4
 # subtitles as a separate transparent layer + .srt, for your video editor
 npx remotion render IntroCaptions working/intro/renders/subtitles.mov --codec=prores --prores-profile=4444 --pixel-format=yuva444p10le --image-format=png
 python3 tools/make_srt.py working/intro/timeline.ts scripts/intro.srt
+```
+
+### Delivering a reel as editing layers (default for every reel)
+
+Each reel is handed over as separate layers, all full length from 0:00, in `working/<reel>/renders/layers-vN/`:
+`01-video-clean.mp4` (no subtitles), `02-voice.wav`, `02-voice-lines/` (one WAV per voice line), `02-sfx.wav`, `02-bgm.wav`,
+`03-subtitles.mov` (transparent ProRes 4444) and `03-subtitles.srt`, plus a short `README.txt`.
+The reel component takes a `stem` prop (`mix` | `voice` | `sfx` | `music` | `none`) to render one audio layer. Example for Water Breathing:
+
+```
+D=working/water-breathing/renders/layers-v10
+npx remotion render WaterBreathing $D/01-video-clean.mp4 --props='{"showCaptions":false,"stem":"mix"}'
+npx remotion render WaterBreathing $D/02-voice.wav --codec=wav --props='{"showCaptions":false,"stem":"voice"}'   # also sfx, music (-> 02-bgm.wav)
+npx remotion render WaterBreathingCaptions $D/03-subtitles.mov --codec=prores --prores-profile=4444 --pixel-format=yuva444p10le --image-format=png
+python3 tools/make_srt.py working/water-breathing/timeline.ts $D/03-subtitles.srt
+python3 tools/split_voice_lines.py working/water-breathing/timeline.ts $D/02-voice.wav $D/02-voice-lines
 python3 tools/cutout.py public/assets/characters/lead/reference/half-new.png \
   --out public/assets/characters/lead/reference/cutout --metrics src/characters/lead-pose-metrics.json
 ```

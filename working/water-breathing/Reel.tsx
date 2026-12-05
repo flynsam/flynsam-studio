@@ -19,7 +19,9 @@ import { MOMENTS, PANDA_VOICE, SHOTS, VOICE, WATER_SECONDS, lineAt, lines, music
  * camera moves over, so the room, the fan shadow and Sam never jump between shots.
  */
 
-export type WaterProps = { showCaptions: boolean };
+/** Which audio plays: the full mix, or one stem for editing (voice, sfx, music) or none. */
+export type Stem = "mix" | "voice" | "sfx" | "music" | "none";
+export type WaterProps = { showCaptions: boolean; stem?: Stem };
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const ease = Easing.bezier(0.33, 1, 0.68, 1);
@@ -764,7 +766,7 @@ const WorldShots: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
   );
 };
 
-export const WaterBreathingReel: React.FC<WaterProps> = ({ showCaptions }) => {
+export const WaterBreathingReel: React.FC<WaterProps> = ({ showCaptions, stem = "mix" }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
@@ -796,7 +798,7 @@ export const WaterBreathingReel: React.FC<WaterProps> = ({ showCaptions }) => {
       />
       <AbsoluteFill style={{ backgroundColor: "white", opacity: flash }} />
       {showCaptions && <Captions t={t} />}
-      <Sound />
+      <Sound stem={stem} />
       <AbsoluteFill style={{ backgroundColor: "black", opacity: fadeOut }} />
     </AbsoluteFill>
   );
@@ -843,11 +845,12 @@ export const WaterBreathingCaptions: React.FC = () => {
   return <Captions t={frame / fps} />;
 };
 
-const Sound: React.FC = () => {
+const Sound: React.FC<{ stem: Stem }> = ({ stem }) => {
   const { fps } = useVideoConfig();
   return (
     <>
-      {music.map(([from, to, file], i) => (
+      {(stem === "mix" || stem === "music") &&
+        music.map(([from, to, file], i) => (
         <Sequence key={`m${i}`} from={Math.round(from * fps)} durationInFrames={Math.round((to - from) * fps)} layout="none">
           <Audio
             src={staticFile(`assets/audio/music/${file}.wav`)}
@@ -859,11 +862,16 @@ const Sound: React.FC = () => {
           />
         </Sequence>
       ))}
-      <Audio src={staticFile(`assets/audio/${VOICE}`)} />
-      <Sequence from={Math.round(PANDA_VOICE[0] * fps)} layout="none">
-        <Audio src={staticFile(`assets/audio/${PANDA_VOICE[1]}`)} />
-      </Sequence>
-      {sfx.map(([time, file, vol], i) => (
+      {(stem === "mix" || stem === "voice") && (
+        <>
+          <Audio src={staticFile(`assets/audio/${VOICE}`)} />
+          <Sequence from={Math.round(PANDA_VOICE[0] * fps)} layout="none">
+            <Audio src={staticFile(`assets/audio/${PANDA_VOICE[1]}`)} />
+          </Sequence>
+        </>
+      )}
+      {(stem === "mix" || stem === "sfx") &&
+        sfx.map(([time, file, vol], i) => (
         <Sequence key={`s${i}`} from={Math.round(time * fps)} layout="none">
           <Audio src={staticFile(`assets/audio/sfx/${file}.wav`)} volume={vol ?? 1} />
         </Sequence>
