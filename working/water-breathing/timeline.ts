@@ -40,8 +40,8 @@ export const MOMENTS = {
   dustBunny: 19.2,
   chibiBlink: 18.4,
   sideEye: 21.4,
-  pandaPuff: 22.8,
-  fadeOut: 23.3,
+  sigh: 22.6, // panda closes its eyes and exhales 😮💨
+  fadeOut: 23.5,
 };
 
 export const sfx: [number, string, number?][] = [
@@ -61,7 +61,7 @@ export const sfx: [number, string, number?][] = [
   [17.0, "cricket", 0.8],
   [19.2, "dust-puff"],
   [21.4, "cricket", 0.6],
-  [22.8, "dust-puff", 0.6],
+  [22.7, "sigh"],
 ];
 
 /** Background music: [from, to, file]. Cuts dead on the fan hit. */

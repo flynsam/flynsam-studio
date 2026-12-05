@@ -122,6 +122,13 @@ def main():
     puff = lowpass(rng.uniform(-1, 1, len(tt)), 10) * env(len(tt), 0.005, 0.07)
     save(f"{s}/dust-puff.wav", puff, 0.5)
 
+    # tired exhale for the panda: breathy noise that falls in pitch
+    tt = t(0.9)
+    breath = lowpass(rng.uniform(-1, 1, len(tt)), 5)
+    tone = np.sin(2 * np.pi * np.cumsum(420 - 180 * tt / tt[-1]) / SR) * 0.15
+    shape = np.sin(np.pi * np.clip(tt / 0.85, 0, 1)) ** 0.7
+    save(f"{s}/sigh.wav", (breath + tone) * shape, 0.45)
+
 
 if __name__ == "__main__":
     main()

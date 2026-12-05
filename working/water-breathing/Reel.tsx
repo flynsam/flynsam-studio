@@ -452,36 +452,67 @@ const GlassesGlint: React.FC<{ p: number }> = ({ p }) => {
   );
 };
 
-/** The panda's slow, unimpressed side-eye (deadpan pose pixels). `look` 0..1 slides the pupils toward Sam. */
-const PandaSideEye: React.FC<{ look: number; dust: number }> = ({ look, dust }) => {
+/**
+ * The panda's face in the last shot, drawn in the same style as its art (dark half-moon
+ * eyes under a flat lid, no whites) so its eyes never change design.
+ * `look` 0..1 slides the eyes toward Sam (side-eye). `sigh` 0..1 closes them into
+ * tired arcs and opens a small "o" mouth for the exhale.
+ */
+const PandaFace: React.FC<{ look: number; sigh: number }> = ({ look, sigh }) => {
+  const FUR = "#FDDFC7";
+  const EYE = "#3C1F17";
   const eyes: [number, number, number][] = [
-    [639, 836, 24],
-    [711, 846, 26],
+    [638, 836, 20],
+    [711, 846, 21],
   ];
   return (
     <g>
       {eyes.map(([cx, cy, r], i) => {
-        const px = cx + 6 - look * r * 0.75;
-        const lid = cy - 2; // flat, heavy lid across the middle
+        const shift = -look * r * 0.55;
+        const lid = cy - r * 0.45;
         return (
           <g key={i}>
-            <defs>
-              <clipPath id={`pe-${i}`}>
-                <ellipse cx={cx} cy={cy + 3} rx={r} ry={r * 0.62} />
-              </clipPath>
-            </defs>
-            <ellipse cx={cx} cy={cy + 1} rx={r + 7} ry={r * 0.75 + 4} fill="#FEDFC7" />
-            <ellipse cx={cx} cy={cy + 3} rx={r} ry={r * 0.62} fill="#FFFBF5" stroke={LINE} strokeWidth={3.5} />
-            <g clipPath={`url(#pe-${i})`}>
-              <circle cx={px} cy={cy + 6} r={r * 0.42} fill="#2A1712" />
-              <circle cx={px - 3} cy={cy + 2} r={r * 0.12} fill="white" />
-              <rect x={cx - r - 2} y={cy - r} width={2 * r + 4} height={lid - (cy - r)} fill="#FEDFC7" />
-            </g>
-            <line x1={cx - r - 3} y1={lid} x2={cx + r + 3} y2={lid} stroke={LINE} strokeWidth={5} strokeLinecap="round" />
-            {dust > 0 && <ellipse cx={cx} cy={cy - r * 0.5} rx={r} ry={6} fill={DUST} opacity={0.5 * dust} />}
+            {/* paint over the drawn eye */}
+            <ellipse cx={cx} cy={cy + 2} rx={r + 9} ry={r * 0.7 + 8} fill={FUR} />
+            {sigh < 0.5 ? (
+              <>
+                {/* half-moon eye shifted toward Sam, lid stays flat */}
+                <path d={`M${cx - r + shift},${lid} L${cx + r + shift},${lid} A${r} ${r * 0.85} 0 0 1 ${cx - r + shift},${lid} Z`} fill={EYE} />
+                <circle cx={cx + shift - r * 0.45} cy={lid + r * 0.3} r={r * 0.16} fill="white" opacity={0.85} />
+                <line x1={cx - r - 4} y1={lid - 1} x2={cx + r + 4} y2={lid - 1} stroke={EYE} strokeWidth={6} strokeLinecap="round" />
+              </>
+            ) : (
+              <path d={`M${cx - r},${lid + 2} Q${cx},${lid + r * 0.6} ${cx + r},${lid + 2}`} fill="none" stroke={EYE} strokeWidth={6} strokeLinecap="round" />
+            )}
           </g>
         );
       })}
+      {sigh > 0 && (
+        <g>
+          <ellipse cx={668} cy={872} rx={16} ry={11} fill={FUR} />
+          <ellipse cx={668} cy={873} rx={4 + sigh * 4} ry={3 + sigh * 5} fill="#5A2A22" />
+        </g>
+      )}
+    </g>
+  );
+};
+
+/** The exhale puff 😮💨: a little cloud with swoosh lines drifting out from the panda's mouth. */
+const SighPuff: React.FC<{ t: number }> = ({ t }) => {
+  if (t <= 0 || t > 1.1) return null;
+  const p = Math.min(1, t / 0.6);
+  const x = 650 - p * 110;
+  const y = 882 + p * 18;
+  const o = interpolate(t, [0, 0.1, 0.8, 1.1], [0, 1, 1, 0], clamp);
+  const sc = 0.5 + p * 0.7;
+  return (
+    <g opacity={o} transform={`translate(${x},${y}) scale(${sc})`}>
+      {[[-20, 0, 22], [8, -10, 26], [34, 2, 20], [10, 12, 22]].map(([dx, dy, r], i) => (
+        <circle key={i} cx={-dx} cy={dy} r={r} fill="white" stroke="#CFC9C0" strokeWidth={3} />
+      ))}
+      {[-14, 2, 18].map((dy, i) => (
+        <path key={i} d={`M${30 + i * 4},${dy} Q60,${dy - 6} 92,${dy}`} fill="none" stroke="#CFC9C0" strokeWidth={5} strokeLinecap="round" />
+      ))}
     </g>
   );
 };
@@ -722,14 +753,8 @@ const WorldShots: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
     layers = (
       <Pose pose="deadpan" x={ANCHOR.x} y={930}>
         <DustCoat a={t >= SHOTS.panda ? 1 : dust} />
-        {t >= SHOTS.panda && <PandaSideEye look={look} dust={1} />}
-        {t >= MOMENTS.pandaPuff && t < MOMENTS.pandaPuff + 0.5 && (
-          <g opacity={interpolate(t, [MOMENTS.pandaPuff, MOMENTS.pandaPuff + 0.5], [1, 0], clamp)}>
-            {[0, 1, 2].map((i) => (
-              <circle key={i} cx={790 + i * 14} cy={760 - (t - MOMENTS.pandaPuff) * 120 - i * 12} r={10 + i * 3} fill={DUST} />
-            ))}
-          </g>
-        )}
+        {t >= SHOTS.panda && <PandaFace look={look} sigh={lerp(t, MOMENTS.sigh, MOMENTS.sigh + 0.25, 0, 1, Easing.out(Easing.quad))} />}
+        {t >= SHOTS.panda && <SighPuff t={t - MOMENTS.sigh - 0.1} />}
       </Pose>
     );
   }
