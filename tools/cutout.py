@@ -17,6 +17,7 @@ from scipy import ndimage
 
 WHITE_MIN = 232  # a pixel counts as background if every channel is above this
 EDGE_LOW = 180
+SLIVER_MIN_AREA = 30  # enclosed whites ringed by dark hair, this big or more, are gaps
 GAP_MIN_AREA = 400  # enclosed white areas this big (px) are holes, not highlights   # in the edge band, pixels this dark become fully opaque
 
 
@@ -37,6 +38,18 @@ def cutout(path: str) -> Image.Image:
     sizes = ndimage.sum(near_white, labels, range(1, labels.max() + 1))
     gaps = np.nonzero(sizes >= GAP_MIN_AREA)[0] + 1
     bg |= np.isin(labels, gaps)
+    # Smaller enclosed whites surrounded by dark hair are slivers of
+    # background between strands, not highlights (highlights sit on lighter
+    # colours such as eyes, skin or the blade).
+    for lab, sl in enumerate(ndimage.find_objects(labels), start=1):
+        if sl is None or bg[sl][labels[sl] == lab].any():
+            continue
+        comp = labels == lab
+        if comp[sl].sum() < SLIVER_MIN_AREA:
+            continue
+        ring = ndimage.binary_dilation(comp, iterations=4) & ~comp
+        if rgb[ring].mean() < 110:
+            bg |= comp
 
     alpha = np.where(bg, 0.0, 1.0)
     # soft edge: pixels within 2px of the background fade by how white they are

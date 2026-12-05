@@ -7,6 +7,8 @@ import { FPS, VERTICAL, seconds } from "./lib/formats";
 import { SpiderSheet } from "./compositions/SpiderSheet";
 import { IntroCaptions, IntroReel } from "../working/intro/Reel";
 import { INTRO_SECONDS } from "../working/intro/timeline";
+import { WaterBreathingCaptions, WaterBreathingReel } from "../working/water-breathing/Reel";
+import { WATER_SECONDS } from "../working/water-breathing/timeline";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -24,6 +26,21 @@ export const RemotionRoot: React.FC = () => {
           id="IntroCaptions"
           component={IntroCaptions}
           durationInFrames={seconds(INTRO_SECONDS)}
+          fps={FPS}
+          {...VERTICAL}
+        />
+        <Composition
+          id="WaterBreathing"
+          component={WaterBreathingReel}
+          durationInFrames={seconds(WATER_SECONDS)}
+          defaultProps={{ showCaptions: false }}
+          fps={FPS}
+          {...VERTICAL}
+        />
+        <Composition
+          id="WaterBreathingCaptions"
+          component={WaterBreathingCaptions}
+          durationInFrames={seconds(WATER_SECONDS)}
           fps={FPS}
           {...VERTICAL}
         />
