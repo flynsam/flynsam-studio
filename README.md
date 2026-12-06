@@ -9,11 +9,12 @@
 | `public/assets/characters/<id>/reference/` | Reference and draft art. Inspiration only. |
 | `public/assets/characters/<id>/finalised/` | Approved art used in published reels. |
 | `public/assets/characters/<id>/character.json` | Character spec: palette, traits, emotion map. |
-| `public/assets/backgrounds`, `props`, `audio/{music,sfx,voice}`, `fonts` | Other shared assets. |
+| `public/assets/audio/sfx-library/<pack>/` | **The shared SFX library** (Special SFX and Meme SFX packs). Every new reel takes its sound effects from here; see "Sound effects" below. |
+| `public/assets/backgrounds`, `props`, `audio/{music,sfx,voice}`, `fonts` | Other shared assets. `audio/sfx/` holds the older code-generated SFX, kept only for the Intro and Water Breathing reels. |
 | `scripts/` | Reel scripts, one Markdown file per reel. |
 | `working/<reel>/` | Code for the reel in production, plus `renders/` for temporary output (not synced). |
 | `src/` | Shared code: compositions, character helpers, formats. |
-| `tools/` | `build_lead.sh` rebuilds all of Sam's derived art (cut-outs, sleeve clean-up, rig layers). `make_srt.py` writes subtitles from a reel's timeline. `erase_strokes.py` paints out small texture strokes. `rig.py` splits each pose into head and body layers using `src/characters/lead-rig.json` (mouth, eyes, neck seam per pose); `cutout.py` removes white backgrounds from character art; `make_placeholder_audio.py` regenerates the stand-in music and SFX. |
+| `tools/` | `build_lead.sh` rebuilds all of Sam's derived art (cut-outs, sleeve clean-up, rig layers). `make_srt.py` writes subtitles from a reel's timeline. `erase_strokes.py` paints out small texture strokes. `rig.py` splits each pose into head and body layers using `src/characters/lead-rig.json` (mouth, eyes, neck seam per pose); `cutout.py` removes white backgrounds from character art; `make_placeholder_audio.py` regenerates the stand-in music and old SFX. `import_sfx.py` adds an SFX pack (zip) to the library. `export_layers.py` renders a reel's delivery layers. |
 
 Assets live under `public/` so Remotion's `staticFile()` can load them.
 
@@ -30,20 +31,48 @@ python3 tools/make_srt.py working/intro/timeline.ts scripts/intro.srt
 
 ### Delivering a reel as editing layers (default for every reel)
 
-Each reel is handed over as separate layers, all full length from 0:00, in `working/<reel>/renders/layers-vN/`:
-`01-video-clean.mp4` (no subtitles), `02-voice.wav`, `02-voice-lines/` (one WAV per voice line), `02-sfx.wav`, `02-bgm.wav`,
-`03-subtitles.mov` (transparent ProRes 4444) and `03-subtitles.srt`, plus a short `README.txt`.
-The reel component takes a `stem` prop (`mix` | `voice` | `sfx` | `music` | `none`) to render one audio layer. Example for Water Breathing:
+Every reel is handed over as a clean video plus **exactly four layers**, all full length from 0:00, in `working/<reel>/renders/layers-vN/`:
+
+| File | Layer |
+| --- | --- |
+| `01-video-clean.mp4` | The picture: no subtitles, no sound. |
+| `02-voice.wav` | Voice: every line on one track. |
+| `03-bgm.wav` | Background music. |
+| `04-sfx.wav` | Sound effects. |
+| `05-subtitles.mov` + `05-subtitles.srt` | Subtitles: transparent ProRes 4444, plus the same text as .srt. |
+
+One command renders all of it (about 2 minutes for a 24 s reel):
 
 ```
-D=working/water-breathing/renders/layers-v10
-npx remotion render WaterBreathing $D/01-video-clean.mp4 --props='{"showCaptions":false,"stem":"mix"}'
-npx remotion render WaterBreathing $D/02-voice.wav --codec=wav --props='{"showCaptions":false,"stem":"voice"}'   # also sfx, music (-> 02-bgm.wav)
-npx remotion render WaterBreathingCaptions $D/03-subtitles.mov --codec=prores --prores-profile=4444 --pixel-format=yuva444p10le --image-format=png
-python3 tools/make_srt.py working/water-breathing/timeline.ts $D/03-subtitles.srt
-python3 tools/split_voice_lines.py working/water-breathing/timeline.ts $D/02-voice.wav $D/02-voice-lines
-python3 tools/cutout.py public/assets/characters/lead/reference/half-new.png \
-  --out public/assets/characters/lead/reference/cutout --metrics src/characters/lead-pose-metrics.json
+.venv\Scripts\python.exe tools/export_layers.py water-breathing WaterBreathing v11
+```
+
+For this to work, a reel needs:
+- a component that takes `LayerProps` from `src/lib/layers.ts` (`showCaptions` and `stem`: `mix` | `voice` | `sfx` | `music` | `none`) and plays each sound only when `plays(stem, kind)` is true;
+- a `<Composition>Captions` composition that draws only the subtitles;
+- `working/<reel>/timeline.ts` with the `lines` table (used for the .srt).
+
+Per-line voice files are no longer part of the delivery. `tools/split_voice_lines.py` still works if one reel needs them.
+
+### Sound effects
+
+New reels use the shared library only, not code-generated sounds:
+
+```tsx
+import { sfx } from "../../src/lib/sfx-library";
+<Audio src={sfx("meme/vine-boom")} />
+```
+
+IDs are `<pack>/<name>` and are type-checked; `public/assets/audio/sfx-library/catalog.json` lists every sound with its original file name. Packs: `special` (77 anime and cinematic hits, whooshes, risers, shines) and `meme` (174 meme and cartoon sounds). To add a pack:
+
+```
+.venv\Scripts\python.exe -I tools/import_sfx.py newpack="path/to/New Pack.zip"
+```
+
+Other one-off commands:
+
+```
+python3 tools/cutout.py public/assets/characters/lead/reference/half-new.png   --out public/assets/characters/lead/reference/cutout --metrics src/characters/lead-pose-metrics.json
 ```
 
 ## Working locally on Windows
