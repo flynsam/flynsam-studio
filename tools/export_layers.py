@@ -1,7 +1,7 @@
 """Export a finished reel as editing layers: clean video + exactly four layers.
 
 Usage:
-  .venv\\Scripts\\python.exe tools/export_layers.py REEL_FOLDER COMPOSITION VERSION
+  .venv\\Scripts\\python.exe tools/export_layers.py REEL_FOLDER COMPOSITION VERSION [--subs en,te]
 
 Example:
   .venv\\Scripts\\python.exe tools/export_layers.py water-breathing WaterBreathing v11
@@ -17,6 +17,11 @@ Writes working/<REEL_FOLDER>/renders/layers-<VERSION>/:
   README.txt
 
 Every file is full reel length and starts at 0:00, so they line up when stacked.
+
+--subs picks subtitle languages for reels whose captions take a `lang` prop
+(en = English translation, te = Tenglish, what is said). The first is the
+subtitle layer (05-subtitles.*); each other one is an optional extra,
+05-subtitles-<lang>.mov/.srt. Without --subs the captions render as they are.
 
 The reel needs:
   - a composition COMPOSITION whose props include showCaptions and stem
@@ -58,13 +63,16 @@ Drop every file on its own track at 0:00. All are full length and line up.
 """
 
 
+LANGS = {"en": "English", "te": "Tenglish (Telugu in Roman script)"}
+
+
 def render(args: list[str]) -> None:
     cmd = ["node", str(CLI), "render", *args]
     print(">", " ".join(cmd[2:]), flush=True)
     subprocess.run(cmd, cwd=ROOT, check=True)
 
 
-def main(folder: str, comp: str, version: str) -> None:
+def main(folder: str, comp: str, version: str, subs: list[str] | None = None) -> None:
     reel = ROOT / "working" / folder
     timeline = reel / "timeline.ts"
     if not timeline.exists():
@@ -81,16 +89,34 @@ def main(folder: str, comp: str, version: str) -> None:
         render([comp, str(out / "01-video-clean.mp4"), props("none"), "--muted"])
         for name, stem in AUDIO_LAYERS:
             render([comp, str(out / name), props(stem), "--codec=wav"])
-        render([f"{comp}Captions", str(out / "05-subtitles.mov"), *PRORES])
+        for k, lang in enumerate(subs or [None]):
+            name = "05-subtitles" if k == 0 else f"05-subtitles-{lang}"
+            extra = []
+            if lang:
+                lp = Path(tmp) / f"sub-{lang}.json"
+                lp.write_text(json.dumps({"lang": lang}), encoding="utf-8")
+                extra = [f"--props={lp}"]
+            render([f"{comp}Captions", str(out / f"{name}.mov"), *PRORES, *extra])
+            make_srt.main(str(timeline), str(out / f"{name}.srt"), lang or "te")
 
-    make_srt.main(str(timeline), str(out / "05-subtitles.srt"))
+    readme = README.format(title=comp, version=version)
+    for lang in (subs or [])[1:]:
+        readme += f"  05-subtitles-{lang}.mov/.srt   optional extra subtitles ({LANGS.get(lang, lang)})\n"
+    if subs:
+        readme += f"\n05-subtitles is in {LANGS.get(subs[0], subs[0])}.\n"
     (out / "README.txt").write_text(
-        README.format(title=comp, version=version), encoding="utf-8", newline="\r\n" if os.name == "nt" else "\n"
+        readme, encoding="utf-8", newline="\r\n" if os.name == "nt" else "\n"
     )
     print("done:", out)
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 4:
+    argv = sys.argv[1:]
+    subs = None
+    if "--subs" in argv:
+        k = argv.index("--subs")
+        subs = argv[k + 1].split(",")
+        del argv[k : k + 2]
+    if len(argv) != 3:
         sys.exit(__doc__)
-    main(*sys.argv[1:])
+    main(*argv, subs=subs)

@@ -52,6 +52,8 @@ For this to work, a reel needs:
 - a `<Composition>Captions` composition that draws only the subtitles;
 - `working/<reel>/timeline.ts` with the `lines` table (used for the .srt).
 
+**Subtitle language:** Sam speaks Telugu, subtitles are English so more people can follow. Give each line an `en` field next to `text` in `timeline.ts`, give the captions composition a `lang` prop, and export with `--subs en,te`: English becomes the subtitle layer and Tenglish comes as an optional extra `05-subtitles-te.mov/.srt`.
+
 Per-line voice files are no longer part of the delivery. `tools/split_voice_lines.py` still works if one reel needs them.
 
 ### Sound effects
@@ -89,4 +91,5 @@ When adding a pose for Sam: drop the white-background PNG in `reference/` (name 
 ## Characters
 
 - `lead`: Sam, with a red panda sidekick on her shoulder. Design is **not final**. Animations use the half-body (waist up) framing.
+- New pose `blank` (half-blank-stare): empty eyes, slack mouth, one palm forward (holding a fridge door). Used in Fridge Secrets.
 - `spider`: recurring pest, drawn in code (`src/characters/Spider.tsx`).

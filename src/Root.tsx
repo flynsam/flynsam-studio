@@ -9,6 +9,8 @@ import { IntroCaptions, IntroReel } from "../working/intro/Reel";
 import { INTRO_SECONDS } from "../working/intro/timeline";
 import { WaterBreathingCaptions, WaterBreathingReel } from "../working/water-breathing/Reel";
 import { WATER_SECONDS } from "../working/water-breathing/timeline";
+import { FridgeSecretsCaptions, FridgeSecretsReel } from "../working/fridge-secrets/Reel";
+import { FRIDGE_SECONDS } from "../working/fridge-secrets/timeline";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -41,6 +43,22 @@ export const RemotionRoot: React.FC = () => {
           id="WaterBreathingCaptions"
           component={WaterBreathingCaptions}
           durationInFrames={seconds(WATER_SECONDS)}
+          fps={FPS}
+          {...VERTICAL}
+        />
+        <Composition
+          id="FridgeSecrets"
+          component={FridgeSecretsReel}
+          durationInFrames={seconds(FRIDGE_SECONDS)}
+          defaultProps={{ showCaptions: false, stem: "mix" as const }}
+          fps={FPS}
+          {...VERTICAL}
+        />
+        <Composition
+          id="FridgeSecretsCaptions"
+          component={FridgeSecretsCaptions}
+          defaultProps={{ lang: "en" as const }}
+          durationInFrames={seconds(FRIDGE_SECONDS)}
           fps={FPS}
           {...VERTICAL}
         />

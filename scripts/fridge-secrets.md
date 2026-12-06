@@ -1,6 +1,7 @@
 # Fridge Secrets (script options, draft v1)
 
-- **Status:** options for Sam to pick from. Nothing is animated yet.
+- **Status:** Sam picked **option 1, Secret Vault** (2026-12-06). First animated pass in working/fridge-secrets (composition `FridgeSecrets`), preview v1 and layers-v1 rendered 2026-12-06. Voice-over not recorded yet: line timings are guides.
+- **Subtitles:** English is the main subtitle layer (natural, not word for word); a Tenglish layer is exported as an optional extra. The friend's whisper bubbles show English big with Tenglish small under it.
 - **Meme:** "People are worried I'll tell their secrets / Me in front of the fridge wondering why I'm standing here."
 - **Format:** vertical 9:16, 1080x1920, 30 fps, pink background, about 20 to 30 s.
 - **Cast:** Sam (half body) with the red panda on her shoulder; the gray fluff spider where it helps.
