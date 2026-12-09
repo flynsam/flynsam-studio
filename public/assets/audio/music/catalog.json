@@ -1,0 +1,13 @@
+[
+  {"id": "stinger-punchy-stop-start-129bpm-10s", "file": "assets/audio/music/stinger-punchy-stop-start-129bpm-10s.wav", "original": "intro.wav", "source": "sam", "seconds": 10.0, "bpm": 129, "key": "F major", "lufs": -18.3, "mood": ["punchy", "stop-start", "sting"], "loop": false},
+  {"id": "playful-pluck-intro-83bpm-14s", "file": "assets/audio/music/playful-pluck-intro-83bpm-14s.mp3", "original": "doorintro.mp3", "source": "sam", "seconds": 14.0, "bpm": 83, "key": "C major", "lufs": -17.5, "mood": ["playful", "cheeky", "intro"], "loop": false},
+  {"id": "bright-bouncy-game-160bpm-37s", "file": "assets/audio/music/bright-bouncy-game-160bpm-37s.mp3", "original": "gamejamdoordashintro.mp3", "source": "sam", "seconds": 36.57, "bpm": 160, "key": "C major", "lufs": -15.0, "mood": ["bright", "fast", "hype", "game"], "loop": false},
+  {"id": "chill-warm-mellow-118bpm-50s", "file": "assets/audio/music/chill-warm-mellow-118bpm-50s.mp3", "original": "Time pass.mp3", "source": "sam", "seconds": 49.89, "bpm": 118, "key": "D major", "lufs": -11.6, "mood": ["chill", "warm", "mellow"], "loop": false},
+  {"id": "bouncy-happy-groove-118bpm-2m40s", "file": "assets/audio/music/bouncy-happy-groove-118bpm-2m40s.mp3", "original": "doordaah1.mp3", "source": "sam", "seconds": 160.19, "bpm": 118, "key": "C major", "lufs": -14.9, "mood": ["bouncy", "happy", "upbeat"], "loop": false},
+  {"id": "driving-minor-groove-123bpm-2m55s", "file": "assets/audio/music/driving-minor-groove-123bpm-2m55s.mp3", "original": "maindoordash.mp3", "source": "sam", "seconds": 174.71, "bpm": 123, "key": "D minor", "lufs": -14.0, "mood": ["driving", "tense", "scheming"], "loop": false},
+  {"id": "dark-bass-epic-build-152bpm-2m56s", "file": "assets/audio/music/dark-bass-epic-build-152bpm-2m56s.mp3", "original": "tower.mp3", "source": "sam", "seconds": 175.83, "bpm": 152, "key": "C major", "lufs": -12.3, "mood": ["dark", "bass-heavy", "epic", "build"], "loop": false},
+  {"id": "fight-loop", "file": "assets/audio/music/fight-loop.wav", "source": "placeholder", "loop": true},
+  {"id": "playful-loop", "file": "assets/audio/music/playful-loop.wav", "source": "placeholder", "loop": true},
+  {"id": "spy-vault", "file": "assets/audio/music/spy-vault.wav", "source": "placeholder", "loop": true},
+  {"id": "water-battle", "file": "assets/audio/music/water-battle.wav", "source": "placeholder", "loop": true}
+]

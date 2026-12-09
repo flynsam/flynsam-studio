@@ -10,7 +10,8 @@
 | `public/assets/characters/<id>/finalised/` | Approved art used in published reels. |
 | `public/assets/characters/<id>/character.json` | Character spec: palette, traits, emotion map. |
 | `public/assets/audio/sfx-library/<pack>/` | **The shared SFX library** (Special SFX and Meme SFX packs). Every new reel takes its sound effects from here; see "Sound effects" below. |
-| `public/assets/backgrounds`, `props`, `audio/{music,sfx,voice}`, `fonts` | Other shared assets. `audio/sfx/` holds the older code-generated SFX, kept only for the Intro and Water Breathing reels. |
+| `public/assets/audio/music/` | **The shared BGM library**: Sam's tracks plus the old stand-in loops. `README.md` there lists each track's mood, tempo, key and length (`catalog.json` has the same for tools). |
+| `public/assets/backgrounds`, `props`, `audio/{sfx,voice}`, `fonts` | Other shared assets. `audio/sfx/` holds the older code-generated SFX, kept only for the Intro and Water Breathing reels. |
 | `scripts/` | Reel scripts, one Markdown file per reel. |
 | `working/<reel>/` | Code for the reel in production, plus `renders/` for temporary output (not synced). |
 | `src/` | Shared code: compositions, character helpers, formats. |
