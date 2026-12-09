@@ -10,6 +10,8 @@ import { INTRO_SECONDS } from "../working/intro/timeline";
 import { WaterBreathingCaptions, WaterBreathingReel } from "../working/water-breathing/Reel";
 import { WATER_SECONDS } from "../working/water-breathing/timeline";
 import { FridgeSecretsCaptions, FridgeSecretsReel } from "../working/fridge-secrets/Reel";
+import { CheekRetirementCaptions, CheekRetirementReel } from "../working/cheek-retirement/Reel";
+import { REEL_SECONDS as CHEEK_SECONDS } from "../working/cheek-retirement/timeline";
 import { FRIDGE_SECONDS } from "../working/fridge-secrets/timeline";
 
 export const RemotionRoot: React.FC = () => {
@@ -59,6 +61,22 @@ export const RemotionRoot: React.FC = () => {
           component={FridgeSecretsCaptions}
           defaultProps={{ lang: "en" as const }}
           durationInFrames={seconds(FRIDGE_SECONDS)}
+          fps={FPS}
+          {...VERTICAL}
+        />
+        <Composition
+          id="CheekRetirement"
+          component={CheekRetirementReel}
+          durationInFrames={seconds(CHEEK_SECONDS)}
+          defaultProps={{ showCaptions: false, stem: "mix" as const }}
+          fps={FPS}
+          {...VERTICAL}
+        />
+        <Composition
+          id="CheekRetirementCaptions"
+          component={CheekRetirementCaptions}
+          defaultProps={{ lang: "en" as const }}
+          durationInFrames={seconds(CHEEK_SECONDS)}
           fps={FPS}
           {...VERTICAL}
         />
