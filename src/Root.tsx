@@ -13,6 +13,8 @@ import { FridgeSecretsCaptions, FridgeSecretsReel } from "../working/fridge-secr
 import { FRIDGE_SECONDS } from "../working/fridge-secrets/timeline";
 import { WorkFocusCaptions, WorkFocusReel } from "../working/work-focus/Reel";
 import { REEL_SECONDS as WORK_FOCUS_SECONDS } from "../working/work-focus/timeline";
+import { IntroRemakeCaptions, IntroRemakeReel } from "../working/intro-remake/Reel";
+import { REEL_SECONDS as INTRO_REMAKE_SECONDS } from "../working/intro-remake/timeline";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -77,6 +79,22 @@ export const RemotionRoot: React.FC = () => {
           component={WorkFocusCaptions}
           defaultProps={{ lang: "en" as const }}
           durationInFrames={seconds(WORK_FOCUS_SECONDS)}
+          fps={FPS}
+          {...VERTICAL}
+        />
+        <Composition
+          id="IntroRemake"
+          component={IntroRemakeReel}
+          durationInFrames={seconds(INTRO_REMAKE_SECONDS)}
+          defaultProps={{ showCaptions: false, stem: "mix" as const }}
+          fps={FPS}
+          {...VERTICAL}
+        />
+        <Composition
+          id="IntroRemakeCaptions"
+          component={IntroRemakeCaptions}
+          defaultProps={{ lang: "en" as const }}
+          durationInFrames={seconds(INTRO_REMAKE_SECONDS)}
           fps={FPS}
           {...VERTICAL}
         />

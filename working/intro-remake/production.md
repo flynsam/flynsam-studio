@@ -15,7 +15,7 @@
 | Script | `scripts/intro-remake.md` (v1, **approved** by Sam 2026-12-10) |
 | Reference | Old intro (`working/intro/`, v3 render). Reference only; nothing is copied blindly. |
 | Composition | `IntroRemake` (+ `IntroRemakeCaptions`) |
-| Status | Re-timed to Sam's recording (voice-cut-v1). Preview v2 (720p) ready for review. Layers next. |
+| Status | **Approved** by Sam 2026-12-11 ("this is good, export to layers"). Layers v1 exported to `renders/layers-v1/`. Not on main yet: push only when Sam says "push it". |
 
 ## B/C. Characters and assets
 
@@ -118,22 +118,23 @@ Times are reel seconds (target timings until Sam's voice is recorded); volume re
 
 | Shot | Script | Direction | Audio | Animation | Approval |
 |---|---|---|---|---|---|
-| 01 | Approved | Approved | Ready for Review | Ready for Review | Pending |
-| 02 | Approved | Approved | Ready for Review | Ready for Review | Pending |
-| 03 | Approved | Approved | Ready for Review | Ready for Review | Pending |
-| 04 | Approved | Approved | Ready for Review | Ready for Review | Pending |
-| 05 | Approved | Approved | Ready for Review | Ready for Review | Pending |
-| 06 | Approved | Approved | Ready for Review | Ready for Review | Pending |
-| 07 | Approved | Approved | Ready for Review | Ready for Review | Pending |
-| 08 | Approved | Approved | Ready for Review | Ready for Review | Pending |
-| 09 | Approved | Approved | Ready for Review | Ready for Review | Pending |
-| 10 | Approved | Approved | Ready for Review | Ready for Review | Pending |
-| 11 | Approved | Approved | Ready for Review | Ready for Review | Pending |
+| 01 | Approved | Approved | Approved | Approved | Assembled |
+| 02 | Approved | Approved | Approved | Approved | Assembled |
+| 03 | Approved | Approved | Approved | Approved | Assembled |
+| 04 | Approved | Approved | Approved | Approved | Assembled |
+| 05 | Approved | Approved | Approved | Approved | Assembled |
+| 06 | Approved | Approved | Approved | Approved | Assembled |
+| 07 | Approved | Approved | Approved | Approved | Assembled |
+| 08 | Approved | Approved | Approved | Approved | Assembled |
+| 09 | Approved | Approved | Approved | Approved | Assembled |
+| 10 | Approved | Approved | Approved | Approved | Assembled |
+| 11 | Approved | Approved | Approved | Approved | Assembled |
 
 ## G. Revision log
 
 | Date | Asked for | Shot | Change |
 |---|---|---|---|
+| 2026-12-11 | "Yeah this is good, export to layers." | all | Approved. Registered `IntroRemake` / `IntroRemakeCaptions` in `src/Root.tsx`; layers-v1 exported (`--subs en,te`): clean video 42 s 1080x1920 30 fps, voice, BGM, SFX, subtitles .mov + .srt in English and Tenglish. Spider taunt subtitle kept as my best guess. |
 | 2026-12-11 | "At the end just punching SFX like dishoom SFX, nothing else." | 09 to 11 | From "Ra ra" to the end the only sounds are punch hits: `special/low-impact` and `special/hit-impact` alternating, cut to 0.45 s each so they land like dishoom punches; the biggest pair on the lens hit; quieter ones in the sideways frame. Knuckle crack, bass boom, bamboo and bonk sounds removed. The library has no true "dishoom". Preview v5. |
 | 2026-12-11 | "Also remove princess mode off animation." | 09 | PrincessSwitch removed from the reel (the shared prop stays in `src/props/` for later reels), with its pop-up, power-off and riser sounds. Shot 09 keeps the determined push-in, flash, flames, knuckle crack and fairy lights going dark on "Ra". Preview v4. |
 | 2026-12-11 | "Last just use punching and fighting SFX, no other SFX or music there." | 10, 11 | Fight music removed (no music from "Ra ra" to the end). Ending SFX are now punch hits only (`special/hit-impact`, `meme/bamboo-hit`, `special/low-hit`, `meme/funny-bonk`, `special/low-impact` on the lens); whooshes, squeaks, glass smash and landing thud removed. Switch sounds on "Ra" kept. Preview v3. |
