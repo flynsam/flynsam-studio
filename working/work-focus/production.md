@@ -20,7 +20,7 @@
 
 **Characters**
 - `lead`: Sam + red panda on their left shoulder (viewer's right). Existing poses only: `determined`, `pointSmile`, `annoyed`, `blank`. No new poses.
-- `spider` (optional button only, shot 07).
+- `spider`: not used (the optional button was cut in revision 1).
 - **Panda note:** the panda is part of each pose's art, so it moves with Sam and can't dance on its own. The "panda keeps vibing" idea from the script would need new panda art, so the music notes do that job instead (shot 03).
 
 **New shared assets (drawn in code, added to the shared folders so later reels can reuse them)**
@@ -28,7 +28,7 @@
 - `src/effects/` `MusicNote`: round, chunky pastel notes that bob on a beat and can "pop".
 - `src/effects/` `FocusMeter`: a little battery-style meter labelled FOCUS, top-left, that fills and drains. It's the running visual gag.
 
-**Existing shared assets**: `Room` background, `LeadRig` (still face, no mouth or eye animation per Sam's standing preference), effects `Sparkles`, `AngerMark`, `SpeedLines`, `Impact`, `Spider`.
+**Existing shared assets**: `Room` background, `LeadRig` (still face, no mouth or eye animation per Sam's standing preference), effects `Sparkles`, `AngerMark`, `SpeedLines`, `Impact`.
 
 ## Shot list
 
@@ -62,7 +62,7 @@ Times are reel seconds (= raw recording seconds; the reel starts at 0.00 of `raw
 - **FOCUS meter:** top-left, screen-space (it does **not** scale with the camera). Levels: 01 full → 02 nearly empty → 03 unchanged → 04 +1 block per "focus" (about 60%) → 05 leaks to about 30% → 06 empty.
 - **Music notes:** come out of the laptop in 02; in 05 they come from the frame edges (they're "sneaking back").
 - **Background:** pink `Room` in every shot. Lighting flat daylight, warm party tint in 02 and a faint return in 05, vignette in 04 to 06.
-- **Shot endings and openings:** 01 ends determined; 02 opens on the same framing. 02 to 05 are one continuous medium shot (pose swaps and camera steps only). 05 ends at a tight medium close-up; 06 opens on that framing exactly. 07 opens on 06's last frame.
+- **Shot endings and openings:** 01 ends determined; 02 opens on the same framing. 02 to 05 are one continuous medium shot (pose swaps and camera steps only). 05 ends at a tight medium close-up; 06 opens on that framing exactly.
 
 ## E. Audio cue sheet
 
