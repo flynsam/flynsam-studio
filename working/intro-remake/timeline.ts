@@ -115,10 +115,7 @@ export const sfx: [number, SfxId, number, number?][] = [
   [25.62, "special/flare-burn", 0.35, 1.8],
   // 08 taunt
   [28.7, "meme/cartoon-laugh", 0.28, 0.6],
-  // 09 princess mode off
-  [32.25, "special/riser-flange", 0.3, 0.9],
-  [32.4, "special/game-menu-select", 0.5],
-  [33.14, "special/charge-down-power-off-descend", 0.6, 1.2],
+  // 09 "Ra ra": knuckle crack, flames blast (rev 2: the switch and its sounds removed)
   [33.18, "meme/bone-crack", 0.55],
   [33.24, "special/bass-boom-sub-very-low-long-revererbant-tail", 0.45, 1.5],
   // 10-11 the fight and the camera fall (rev 1, Sam): punch and fight hits only, no music

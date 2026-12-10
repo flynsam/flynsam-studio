@@ -18,7 +18,6 @@ import { Spider } from "../../src/characters/Spider";
 import { AngerMark, DustCloud, Flames, Heart, Impact, LensCrack, Sparkles, SpeedLines, Star4 } from "../../src/effects";
 import { LayerProps, Stem, plays } from "../../src/lib/layers";
 import { sfx as sfxFile } from "../../src/lib/sfx-library";
-import { PrincessSwitch } from "../../src/props/PrincessSwitch";
 import {
   MOMENTS as M,
   REEL_SECONDS,
@@ -60,8 +59,6 @@ const PANDA_TOP = { x: 930, y: 1010 };
 const TEMPLE = { x: 330, y: 900 };
 /** The Spider's spot: viewer's left of Sam's head. */
 const SPIDER_HOME = { x: 230, y: 640, size: 300 };
-/** The PrincessSwitch: viewer's left, low. */
-const SWITCH = { x: 215, y: 1330 };
 
 // ---------------------------------------------------------------- camera
 
@@ -371,21 +368,6 @@ const World: React.FC<{ t: number; frame: number; fps: number }> = ({ t, frame, 
   );
 };
 
-/** 09: the PrincessSwitch pops up on "Princess mode..." and flips OFF. */
-const SwitchLayer: React.FC<{ t: number }> = ({ t }) => {
-  if (t < M.switchUp || t >= M.lunge + 0.2) return null;
-  const pop = interpolate(t, [M.switchUp, M.switchUp + 0.12, M.switchUp + 0.22], [0, 1.15, 1], clamp);
-  const on = 1 - lerp(t, M.off, M.off + 0.08, 0, 1, Easing.linear);
-  const smoke = t >= M.off + 0.05 ? (t - M.off - 0.05) / 0.9 : 0;
-  // knocked away by the lunge
-  const gone = lerp(t, M.lunge, M.lunge + 0.2, 0, 1, Easing.in(Easing.quad));
-  return (
-    <Svg>
-      <PrincessSwitch x={SWITCH.x - gone * 400} y={SWITCH.y + gone * 200} size={300} on={on} pop={pop} smoke={smoke} rot={-6 - gone * 90 + Math.sin(t * 3) * 2} />
-    </Svg>
-  );
-};
-
 const Flash: React.FC<{ t: number; at: number; peak?: number; dur?: number }> = ({ t, at: a, peak = 0.35, dur = 0.2 }) => {
   if (t < a || t > a + dur) return null;
   return <AbsoluteFill style={{ backgroundColor: "white", opacity: peak * (1 - (t - a) / dur) }} />;
@@ -425,8 +407,7 @@ const Picture: React.FC<{ t: number; frame: number; fps: number }> = ({ t, frame
       {t >= M.idigo && t < M.idigo + 0.35 && <SpeedLines f={frame} cx={PANDA_SAFE.x} cy={PANDA_SAFE.y} opacity={0.5 * (1 - (t - M.idigo) / 0.35)} />}
       {t >= SHOTS[3] && t < SHOTS[3] + 0.4 && <SpeedLines f={frame} cx={560} cy={1000} opacity={0.8 * (1 - (t - SHOTS[3]) / 0.4)} />}
       {t >= M.lunge && t < M.cloud && <SpeedLines f={frame} opacity={0.8} />}
-      {/* 09: the switch sits in screen space so the push-in never crops it */}
-      <SwitchLayer t={t} />
+      {/* rev 2 (Sam): no PrincessSwitch in this reel */}
       {/* 11: the fist that hits the lens */}
       {t >= M.lensHit - 0.15 && t < M.lensHit + 0.08 && <Fist t={t} />}
       {t >= M.landed && <LensCrack f={frame - Math.round(M.landed * fps)} x={420} y={780} />}
