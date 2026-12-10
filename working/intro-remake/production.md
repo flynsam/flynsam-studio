@@ -8,14 +8,14 @@
 | Concept | Sam introduces themself as a real Disney princess with a cute sidekick. The Spider drops in, roasts the panda, mimics Sam's princess voice and taunts them until "princess mode" switches off. The fight is so wild it knocks the camera over. |
 | Platform | Instagram Reels, YouTube Shorts |
 | Aspect | 9:16, 1080x1920, 30 fps |
-| Duration | about 34 s (re-timed to the real voice later) |
+| Duration | 42 s (timed to Sam's recording) |
 | Art direction | Flat 2D vector, clean outlines, Sam's half-body art, pink room |
 | Tone | Sugary princess set-up, rude interruption, chaos |
 | Language | Tenglish spoken, English subtitles (`--subs en,te`) |
 | Script | `scripts/intro-remake.md` (v1, **approved** by Sam 2026-12-10) |
 | Reference | Old intro (`working/intro/`, v3 render). Reference only; nothing is copied blindly. |
 | Composition | `IntroRemake` (+ `IntroRemakeCaptions`) |
-| Status | Direction approved 2026-12-10. All 11 shots built in one go to the script timings; preview v1 (720p) ready for review. Waiting for Sam's voice to re-time, then layers. |
+| Status | Re-timed to Sam's recording (voice-cut-v1). Preview v2 (720p) ready for review. Layers next. |
 
 ## B/C. Characters and assets
 
@@ -76,7 +76,7 @@ Times are target reel seconds from the approved script; everything is re-timed o
 
 Times are reel seconds (target timings until Sam's voice is recorded); volume relative (voice = 1.0). Source of truth: `timeline.ts` (`sfx`, `music`). Every SFX is from the shared library. I can't listen, so levels need Sam's ears.
 
-**Voice:** Sam records both Sam and the Spider after the script; one track, no pitch shifting. Until then the voice layer is silent and the subtitles run on the script timings.
+**Voice:** `public/assets/audio/voice/intro-remake/voice-cut-v1.wav` (35.6 s, -16 LUFS), cut from Sam's `raw.mp3` (49.4 s, both characters, 2026-12-11) by `working/intro-remake/voice/cut.py`: high-pass 80 Hz, FFT noise reduction (20 dB), light de-mud and presence EQ, gate, 2:1 compression, then breaths and dead air removed with 15 ms fades and natural gaps (longer gaps kept for the record scratch, the teary beat and the switch). No pitch change. Whisper re-check of the cut track: every line intact. **Note:** the cue times below are script-v1 times; the live ones are in `timeline.ts`.
 
 **Music** (Sam's library, BGM layer only, sits under dialogue at 0.10 to 0.20):
 
@@ -134,5 +134,6 @@ Times are reel seconds (target timings until Sam's voice is recorded); volume re
 
 | Date | Asked for | Shot | Change |
 |---|---|---|---|
+| 2026-12-11 | "Cut the silences, background noise and breathing and sync it with the reel; do the audio editing as a professional." | all | Voice cleaned and cut (see E). Sam recorded their own wording, close to the original intro, so the subtitles follow the recording. The "Princess mode... OFF" line wasn't recorded: the switch now pops up after the taunt and flips OFF on Sam's first "Ra". Every shot, camera key, SFX and music cue re-timed; reel now 42 s. Preview v2. |
 | 2026-12-10 | Scene direction approved ("yes"), incl. the PrincessSwitch prop. Review cadence not answered, so I took the default: all shots in one go, built to the script timings. | all | Added `src/props/PrincessSwitch.tsx`. Built shots 01 to 11 in `Reel.tsx`; preview through `preview.tsx` so `src/Root.tsx` stays untouched until assembly. Panda punch-in zooms about (1040, 1150) so the ears stay in. Preview v1. |
 | 2026-12-10 | "Remake the intro by running full pipeline, change dialogue to make it more catchy." Script v1 approved ("yeah okay go ahead"). | all | Script rewritten (34 s, new catchphrase "Princess mode... OFF."). Shot list and AV script written. |

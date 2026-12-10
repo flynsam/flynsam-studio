@@ -69,28 +69,28 @@ const SWITCH = { x: 215, y: 1330 };
 type Key = [number, number, number, number];
 const CAM: Key[] = [
   [0, 1.0, 540, 1000],
-  [3.2, 1.05, 540, 1000],
-  [3.2, 1.0, 540, 1000],
-  [5.85, 1.0, PANDA_CLOSE.x, PANDA_CLOSE.y],
-  [6.0, 1.35, PANDA_CLOSE.x, PANDA_CLOSE.y],
-  [6.8, 1.37, PANDA_CLOSE.x, PANDA_CLOSE.y],
-  [6.8, 1.0, 540, 1000],
-  [10.3, 1.0, 700, 760],
-  [10.45, 1.1, 700, 760],
-  [11.7, 1.1, 700, 760],
-  [11.7, 1.0, PANDA_SAFE.x, PANDA_SAFE.y],
-  [11.85, 1.25, PANDA_SAFE.x, PANDA_SAFE.y],
-  [13.6, 1.25, PANDA_SAFE.x, PANDA_SAFE.y],
-  [14.2, 1.0, 540, 1000],
-  [14.6, 1.0, 600, 1000],
-  [17.6, 1.1, 600, 1000],
-  [19.2, 1.1, PANDA_SAFE.x, PANDA_SAFE.y],
-  [20.3, 1.22, PANDA_SAFE.x, PANDA_SAFE.y],
-  [20.3, 1.0, 540, 1000],
-  [25.2, 1.0, PANDA_SAFE.x, PANDA_SAFE.y],
-  [27.15, 1.22, PANDA_SAFE.x, PANDA_SAFE.y],
-  [27.8, 1.22, PANDA_SAFE.x, PANDA_SAFE.y],
-  [27.8, 1.0, 540, 1000],
+  [SHOTS[1], 1.05, 540, 1000],
+  [SHOTS[1], 1.0, 540, 1000],
+  [M.idigo - 0.15, 1.0, PANDA_CLOSE.x, PANDA_CLOSE.y],
+  [M.idigo, 1.35, PANDA_CLOSE.x, PANDA_CLOSE.y],
+  [M.scratch, 1.37, PANDA_CLOSE.x, PANDA_CLOSE.y],
+  [M.scratch, 1.0, 540, 1000],
+  [M.rollEyes - 0.15, 1.0, 700, 760],
+  [M.rollEyes, 1.1, 700, 760],
+  [SHOTS[3], 1.1, 700, 760],
+  [SHOTS[3], 1.0, PANDA_SAFE.x, PANDA_SAFE.y],
+  [SHOTS[3] + 0.15, 1.25, PANDA_SAFE.x, PANDA_SAFE.y],
+  [M.swingOut, 1.25, PANDA_SAFE.x, PANDA_SAFE.y],
+  [M.swingOut + 0.6, 1.0, 540, 1000],
+  [SHOTS[4], 1.0, 600, 1000],
+  [SHOTS[5], 1.1, 600, 1000],
+  [M.teary, 1.1, PANDA_SAFE.x, PANDA_SAFE.y],
+  [M.snap, 1.22, PANDA_SAFE.x, PANDA_SAFE.y],
+  [M.snap, 1.0, 540, 1000],
+  [SHOTS[8], 1.0, PANDA_SAFE.x, PANDA_SAFE.y],
+  [M.off - 0.05, 1.18, PANDA_SAFE.x, PANDA_SAFE.y],
+  [M.lunge, 1.26, PANDA_SAFE.x, PANDA_SAFE.y],
+  [M.lunge, 1.0, 540, 1000],
   [REEL_SECONDS, 1.0, 540, 1000],
 ];
 
@@ -150,7 +150,7 @@ const Sam: React.FC<{ t: number; frame: number; fps: number }> = ({ t, frame, fp
   }
   // 05: "ahem", a shoulder shrug-settle, then a bob on "cute little princess"
   y -= Math.max(0, Math.sin(lerp(t, M.ahem, M.ahem + 0.3, 0, 1) * Math.PI)) * 16;
-  y -= Math.max(0, Math.sin(lerp(t, 16.3, 16.65, 0, 1) * Math.PI)) * 14;
+  y -= Math.max(0, Math.sin(lerp(t, M.princessBob2, M.princessBob2 + 0.35, 0, 1) * Math.PI)) * 14;
   // 06: tiny tremble while teary
   if (t >= M.teary && t < M.snap) x += Math.sin(frame * 2.6) * 2.5;
   // 07: furious shake on the snap
