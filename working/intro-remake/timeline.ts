@@ -115,25 +115,24 @@ export const sfx: [number, SfxId, number, number?][] = [
   [25.62, "special/flare-burn", 0.35, 1.8],
   // 08 taunt
   [28.7, "meme/cartoon-laugh", 0.28, 0.6],
-  // 09 "Ra ra": knuckle crack, flames blast (rev 2: the switch and its sounds removed)
-  [33.18, "meme/bone-crack", 0.55],
-  [33.24, "special/bass-boom-sub-very-low-long-revererbant-tail", 0.45, 1.5],
-  // 10-11 the fight and the camera fall (rev 1, Sam): punch and fight hits only, no music
-  [36.0, "special/hit-impact", 0.55],
-  [36.25, "meme/bamboo-hit", 0.5],
-  [36.5, "special/low-hit", 0.55],
-  [36.7, "meme/funny-bonk", 0.45],
-  [36.95, "special/hit-impact", 0.5],
-  [37.15, "meme/bamboo-hit", 0.5],
-  [37.4, "special/low-hit", 0.5],
-  [37.6, "meme/funny-bonk", 0.45],
-  [37.85, "special/hit-impact", 0.5],
-  [38.1, "meme/bamboo-hit", 0.5],
-  [38.35, "special/low-impact", 0.9],
-  [39.45, "special/low-hit", 0.18],
-  [39.9, "meme/funny-bonk", 0.12],
-  [40.35, "special/low-hit", 0.16],
-  [40.9, "meme/bamboo-hit", 0.12],
+  // 09-11 from "Ra ra" to the end (rev 3, Sam): dishoom-style punch hits only, nothing else.
+  // The library has no dedicated "dishoom", so these are its two punchiest impacts, cut short.
+  [35.85, "special/low-impact", 0.75, 0.45],
+  [36.17, "special/hit-impact", 0.55, 0.45],
+  [36.49, "special/low-impact", 0.75, 0.45],
+  [36.71, "special/hit-impact", 0.55, 0.45],
+  [37.03, "special/low-impact", 0.75, 0.45],
+  [37.35, "special/hit-impact", 0.55, 0.45],
+  [37.57, "special/low-impact", 0.75, 0.45],
+  [37.89, "special/hit-impact", 0.55, 0.45],
+  // the fist into the lens: the biggest hit
+  [38.35, "special/low-impact", 1.0, 0.45],
+  [38.37, "special/hit-impact", 0.7, 0.6],
+  // the fight goes on, muffled, in the sideways frame
+  [39.45, "special/low-impact", 0.25, 0.4],
+  [39.85, "special/hit-impact", 0.18, 0.4],
+  [40.3, "special/low-impact", 0.22, 0.4],
+  [40.85, "special/hit-impact", 0.15, 0.4],
 ];
 
 /**
