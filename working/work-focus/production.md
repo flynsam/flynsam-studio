@@ -14,7 +14,7 @@
 | Language | **English** (spoken and subtitles). No Tenglish layer for this reel. |
 | Script | `scripts/work-focus.md` (v1, **approved** 2026-12-10) |
 | Voice | `public/assets/audio/voice/work-focus/voice-cut-v1.wav` (28.3 s): `raw.mp3` cut at 28.3 s with a 0.4 s fade, nothing else touched. Speech ends about 26.3 s. |
-| Status | All shots built in one go (Sam, 2026-12-10). Revision 3 (Sam's three new poses swapped in): preview v5 and layers-v4 rendered 2026-12-10, approved and merged to main 2026-12-10. Revision 6 (Sam, 2026-12-11): laptop moved left at an angle, subtitles at the top, end shot matches the slump; laptop redrawn in three-quarter view facing Sam (rev 8); preview v10 and layers-v9 rendered, waiting for Sam's OK to push, waiting for Sam's notes. |
+| Status | All shots built in one go (Sam, 2026-12-10). Revision 3 (Sam's three new poses swapped in): preview v5 and layers-v4 rendered 2026-12-10, approved and merged to main 2026-12-10. Revision 6 (Sam, 2026-12-11): laptop moved left at an angle, subtitles at the top, end shot matches the slump; laptop redrawn in three-quarter view facing Sam (rev 8); preview v10 and layers-v9 rendered; Sam: "done" (approved), waiting for "push it" to merge, waiting for Sam's OK to push, waiting for Sam's notes. |
 
 ## B/C. Characters and assets
 
