@@ -15,7 +15,7 @@
 | Script | `scripts/intro-remake.md` (v1, **approved** by Sam 2026-12-10) |
 | Reference | Old intro (`working/intro/`, v3 render). Reference only; nothing is copied blindly. |
 | Composition | `IntroRemake` (+ `IntroRemakeCaptions`) |
-| Status | Stage 2 (scene direction) ready for Sam's review |
+| Status | Direction approved 2026-12-10. All 11 shots built in one go to the script timings; preview v1 (720p) ready for review. Waiting for Sam's voice to re-time, then layers. |
 
 ## B/C. Characters and assets
 
@@ -72,24 +72,67 @@ Times are target reel seconds from the approved script; everything is re-timed o
 - **Sparkles:** on in 01, 02 (to 6.8), 05 (to 17.6), the switch in 09 only. Off everywhere else.
 - **Shot endings and openings:** 01 ends smug at 1.0x, 02 opens on the same framing. 02 ends at 1.4x on the panda; 03 snaps back to 1.0x on its first frame. 04 ends at 1.0x with Spider gone; 05 opens there. 05 ends at 1.1x; 06 continues the same framing. 07 to 09 are one continuous medium shot. 10 ends inside the dust cloud at 1.0x; 11 opens on that frame before the fist hits.
 
+## E. Audio cue sheet
+
+Times are reel seconds (target timings until Sam's voice is recorded); volume relative (voice = 1.0). Source of truth: `timeline.ts` (`sfx`, `music`). Every SFX is from the shared library. I can't listen, so levels need Sam's ears.
+
+**Voice:** Sam records both Sam and the Spider after the script; one track, no pitch shifting. Until then the voice layer is silent and the subtitles run on the script timings.
+
+**Music** (Sam's library, BGM layer only, sits under dialogue at 0.10 to 0.20):
+
+| Cue | Track | From to | Vol | Notes |
+|---|---|---|---|---|
+| M1 | `playful-pluck-intro-83bpm-14s.mp3` from 0:00 | 0.0 to 6.8 | 0.14 | Hard stop under the record scratch |
+| M2 | same track from 0:06 (fuller groove) | 14.6 to 19.2 | 0.14 | Back to princess mode, dies on the mimic |
+| M3 | `driving-minor-groove-123bpm-2m55s.mp3` | 20.3 to 27.2 | 0.10 | Tension under the snap and taunt |
+| M4 | `bright-bouncy-game-160bpm-37s.mp3` | 27.2 to 30.4 | 0.20 | The fight; hard stop when the fist hits the lens |
+
+**SFX**
+
+| Cue | Sound | Start | Vol | Sync |
+|---|---|---|---|---|
+| S01 | `meme/high-sprung` + `special/anime-shine-2` | 0.10, 0.20 | 0.4, 0.3 | Sam springs up, sparkles |
+| S02 | `meme/funny-whoosh` | 3.22 | 0.3 | Cut to the point |
+| S03 | `meme/cute-appearance-1` | 5.90 | 0.45 | "idigo!" punch-in on the panda, heart |
+| S04 | `meme/record-scratch-stop` | 6.80 | 0.75 | Freeze, music stops |
+| S05 | `special/g-whoosh` + `meme/cartoon-boing` | 6.90, 7.15 | 0.45, 0.3 | Spider drops and bounces |
+| S06 | `special/swoosh-4` | 10.40 | 0.25 | Eye-roll punch-in |
+| S07 | `special/anger` + `meme/comical-vein-popping-1` | 11.70, 11.75 | 0.4, 0.55 | Anger mark |
+| S08 | `special/large-whoosh` | 13.50 | 0.5 | Spider swings out |
+| S09 | `meme/epic-twinkle` | 14.65 | 0.3 | Sparkles back |
+| S10 | `special/swoosh-01-01` + `meme/rubber-duck-squeak` | 17.60, 17.62 | 0.4, 0.25 | Spider swings back in, upside down |
+| S11 | `meme/wimpy-trumpet` | 19.20 | 0.5 | Teary beat (silence otherwise) |
+| S12 | `special/dark-impact` + `special/flare-burn` | 20.30, 20.32 | 0.6, 0.35 | Snap, flames |
+| S13 | `meme/cartoon-laugh` | 22.20 | 0.28 | Spider giggles into the taunt |
+| S14 | `special/riser-flange` | 25.20 | 0.3 | Push-in builds to "OFF" |
+| S15 | `special/game-menu-select` | 26.40 | 0.5 | Switch pops up |
+| S16 | `special/charge-down-power-off-descend` + `meme/bone-crack` + `special/bass-boom-sub-very-low-long-revererbant-tail` | 27.20 to 27.30 | 0.6, 0.55, 0.45 | Switch OFF, knuckle crack, flames blast |
+| S17 | `special/hard-whoosh` | 27.80 | 0.5 | Lunge |
+| S18 | `special/hit-impact`, `meme/bamboo-hit`, `special/low-hit`, `meme/funny-bonk`, `meme/rubber-duck-squeak` | 28.05 to 30.10 | 0.3 to 0.55 | Punches and spider squeaks, about every 0.25 s |
+| S19 | `special/large-whoosh-2` | 28.60 | 0.4 | Dust cloud |
+| S20 | `special/low-impact` + `special/bottle-smash-x3` (0.7 s) | 30.40, 30.42 | 0.9, 0.55 | Fist hits the lens, glass cracks |
+| S21 | `special/drop-impact` | 30.95 | 0.7 | Camera lands on its side |
+| S22 | `special/low-hit`, `meme/funny-bonk`, `meme/bamboo-hit` | 31.5 to 32.95 | 0.12 to 0.18 | Muffled fight in the sideways frame |
+
 ## F. Shot tracker
 
 | Shot | Script | Direction | Audio | Animation | Approval |
 |---|---|---|---|---|---|
-| 01 | Approved | Ready for Review | Not Started | Not Started | Pending |
-| 02 | Approved | Ready for Review | Not Started | Not Started | Pending |
-| 03 | Approved | Ready for Review | Not Started | Not Started | Pending |
-| 04 | Approved | Ready for Review | Not Started | Not Started | Pending |
-| 05 | Approved | Ready for Review | Not Started | Not Started | Pending |
-| 06 | Approved | Ready for Review | Not Started | Not Started | Pending |
-| 07 | Approved | Ready for Review | Not Started | Not Started | Pending |
-| 08 | Approved | Ready for Review | Not Started | Not Started | Pending |
-| 09 | Approved | Ready for Review | Not Started | Not Started | Pending |
-| 10 | Approved | Ready for Review | Not Started | Not Started | Pending |
-| 11 | Approved | Ready for Review | Not Started | Not Started | Pending |
+| 01 | Approved | Approved | Ready for Review | Ready for Review | Pending |
+| 02 | Approved | Approved | Ready for Review | Ready for Review | Pending |
+| 03 | Approved | Approved | Ready for Review | Ready for Review | Pending |
+| 04 | Approved | Approved | Ready for Review | Ready for Review | Pending |
+| 05 | Approved | Approved | Ready for Review | Ready for Review | Pending |
+| 06 | Approved | Approved | Ready for Review | Ready for Review | Pending |
+| 07 | Approved | Approved | Ready for Review | Ready for Review | Pending |
+| 08 | Approved | Approved | Ready for Review | Ready for Review | Pending |
+| 09 | Approved | Approved | Ready for Review | Ready for Review | Pending |
+| 10 | Approved | Approved | Ready for Review | Ready for Review | Pending |
+| 11 | Approved | Approved | Ready for Review | Ready for Review | Pending |
 
 ## G. Revision log
 
 | Date | Asked for | Shot | Change |
 |---|---|---|---|
+| 2026-12-10 | Scene direction approved ("yes"), incl. the PrincessSwitch prop. Review cadence not answered, so I took the default: all shots in one go, built to the script timings. | all | Added `src/props/PrincessSwitch.tsx`. Built shots 01 to 11 in `Reel.tsx`; preview through `preview.tsx` so `src/Root.tsx` stays untouched until assembly. Panda punch-in zooms about (1040, 1150) so the ears stay in. Preview v1. |
 | 2026-12-10 | "Remake the intro by running full pipeline, change dialogue to make it more catchy." Script v1 approved ("yeah okay go ahead"). | all | Script rewritten (34 s, new catchphrase "Princess mode... OFF."). Shot list and AV script written. |
