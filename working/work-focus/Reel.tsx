@@ -42,6 +42,8 @@ const FACE = { x: 545, y: 1000 };
 /** Desk and laptop (bottom centre). */
 const DESK_Y = 1720;
 const LAPTOP = { x: 540, y: 1735, w: 600 };
+/** The panda in the dozing pose (Sam not dropped), screen pixels: whole-panda box centre. */
+const PANDA = { x: 1040, y: 1366 };
 /** Zoom origin for the close-ups that keeps the panda's ears in frame. */
 const PANDA_SAFE = { x: 820, y: 1050 };
 
@@ -233,9 +235,11 @@ const Sam: React.FC<{ t: number }> = ({ t }) => {
     if (t >= w && t < w + 0.3) dy -= Math.sin(((t - w) / 0.3) * Math.PI) * 34;
   }
   // shot 06: the slow sag of a brain switching off
-  if (t >= SHOTS[5]) dy += lerp(t, 23.5, 26.5, 0, 14);
-  // shot 07: eyes shut, then the head drops onto the desk behind the laptop
-  if (t >= SHOTS[6]) {
+  if (t >= SHOTS[5] && t < SHOTS[7]) dy += lerp(t, 23.5, 26.5, 0, 14);
+  // shot 07: eyes shut, then the head drops onto the desk behind the laptop.
+  // Shot 08 is a cutaway on the panda, so Sam is drawn undropped there (a cartoon cheat).
+  if (t >= SHOTS[7]) dy = 0;
+  else if (t >= SHOTS[6]) {
     const f = MOMENTS.faceplant;
     const fall = lerp(t, f - 0.22, f, 0, 1, Easing.bezier(0.5, 0, 1, 0.6));
     const bounce = t > f ? Math.sin(Math.min(1, (t - f) / 0.25) * Math.PI) * -18 : 0;
@@ -434,7 +438,32 @@ const Flash: React.FC<{ t: number; at: number; peak?: number }> = ({ t, at, peak
 
 // ---------------------------------------------------------------- reel
 
+/** Shot 08: the panda, whole and centred, with a slow push in. */
+const PandaShot: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
+  const s = lerp(t, SHOTS[7], REEL_SECONDS, 1.85, 2.1, Easing.linear);
+  const cam = `translate(${540 - PANDA.x}px, ${930 - PANDA.y}px) scale(${s})`;
+  return (
+    <AbsoluteFill>
+      {/* the room gets its own framing so the wall fills the frame behind the panda */}
+      <AbsoluteFill style={{ transform: `scale(1.9)`, transformOrigin: "880px 1250px", filter: "blur(3px)" }}>
+        <Room frame={frame} />
+      </AbsoluteFill>
+      <AbsoluteFill style={{ transform: cam, transformOrigin: `${PANDA.x}px ${PANDA.y}px` }}>
+        <Sam t={t} />
+        <Svg>
+          <Desk y={DESK_Y} />
+          <Laptop x={LAPTOP.x} y={LAPTOP.y} w={LAPTOP.w} glow={0.6} />
+        </Svg>
+      </AbsoluteFill>
+      <AbsoluteFill
+        style={{ background: "radial-gradient(ellipse at 50% 48%, rgba(40,10,30,0) 50%, rgba(40,10,30,0.35) 100%)" }}
+      />
+    </AbsoluteFill>
+  );
+};
+
 const Picture: React.FC<{ t: number; frame: number; fps: number }> = ({ t, frame, fps }) => {
+  if (t >= SHOTS[7]) return <PandaShot t={t} frame={frame} />;
   const cam = camera(t);
   const shine = t >= MOMENTS.shine ? lerp(t, MOMENTS.shine, MOMENTS.shine + 0.7, 0, 1, Easing.linear) : 0;
   const glow = 0.6 + (t >= SHOTS[1] && t < SHOTS[2] ? 0.4 * beatHop(t) : 0);

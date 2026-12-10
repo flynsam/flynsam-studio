@@ -72,7 +72,7 @@ export const Laptop: React.FC<{ x: number; y: number; w?: number; glow?: number;
 /** A simple light-wood desk top across the bottom of the frame. */
 export const Desk: React.FC<{ y: number }> = ({ y }) => (
   <g>
-    <rect x={-200} y={y} width={1480} height={600} fill="#E9C9A8" stroke={LAPTOP.line} strokeWidth={7} />
-    <rect x={-200} y={y + 10} width={1480} height={14} fill="#F4DCC2" />
+    <rect x={-700} y={y} width={2500} height={600} fill="#E9C9A8" stroke={LAPTOP.line} strokeWidth={7} />
+    <rect x={-700} y={y + 10} width={2500} height={14} fill="#F4DCC2" />
   </g>
 );

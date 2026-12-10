@@ -5,7 +5,7 @@
  */
 import type { SfxId } from "../../src/lib/sfx-library";
 
-export const REEL_SECONDS = 28.3;
+export const REEL_SECONDS = 30.3;
 
 /** Spoken in English. text = what Sam says; en = the subtitle (same language here). */
 export type Line = { from: number; to: number; who: "SAM"; text: string; en: string };
@@ -27,7 +27,7 @@ export const lines: Line[] = [
 
 /** Shot start times (production.md shot list). Shot n runs until shot n+1 starts. */
 // Rev 4 (Sam): the dance runs on through "no no no" until the first "focus", so shot 03 has no length.
-export const SHOTS = [0, 3.9, 11.86, 11.86, 19.0, 22.9, 26.45] as const;
+export const SHOTS = [0, 3.9, 11.86, 11.86, 19.0, 22.9, 26.45, 28.3] as const;
 
 /** Sync points used by the picture. */
 export const MOMENTS = {
@@ -48,6 +48,8 @@ export const MOMENTS = {
   /** shot 07: snap back to the wide shot, Sam faceplants behind the laptop */
   pullBack: 26.45,
   faceplant: 26.78,
+  /** shot 08 (rev 5): cut to the panda, centred and whole, slow push in */
+  pandaShot: 28.3,
 };
 
 /** FOCUS meter level keyframes: [time, level 0..1]. */
@@ -98,6 +100,8 @@ export const sfx: [number, SfxId, number, number?][] = [
   [26.42, "meme/funny-whoosh", 0.5],
   [26.78, "meme/funny-bonk", 0.8],
   [27.3, "meme/dream-bubble", 0.25],
+  [28.26, "meme/camera-whoosh-01", 0.45],
+  [28.55, "meme/crickets", 0.35, 1.7],
 ];
 
 /**
