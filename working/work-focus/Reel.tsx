@@ -40,8 +40,11 @@ const HEAD = { x: 560, y: 720, band: 520 };
 /** Centre of Sam's face in the medium shot: the camera zooms about it. */
 const FACE = { x: 545, y: 1000 };
 /** Desk and laptop (bottom centre). */
-const DESK_Y = 1720;
-const LAPTOP = { x: 540, y: 1735, w: 600 };
+const DESK_Y = 1760;
+// rev 6 (Sam): the laptop sits to the left at an angle, so it never blocks Sam
+const LAPTOP = { x: 175, y: 1775, w: 470, turn: 14 };
+/** How far Sam's head drops in the faceplant (chin lands just above the desk). */
+const FACEPLANT_DROP = 300;
 /** The panda in the dozing pose (Sam not dropped), screen pixels: whole-panda box centre. */
 const PANDA = { x: 1040, y: 1366 };
 /** Zoom origin for the close-ups that keeps the panda's ears in frame. */
@@ -235,15 +238,14 @@ const Sam: React.FC<{ t: number }> = ({ t }) => {
     if (t >= w && t < w + 0.3) dy -= Math.sin(((t - w) / 0.3) * Math.PI) * 34;
   }
   // shot 06: the slow sag of a brain switching off
-  if (t >= SHOTS[5] && t < SHOTS[7]) dy += lerp(t, 23.5, 26.5, 0, 14);
+  if (t >= SHOTS[5]) dy += lerp(t, 23.5, 26.5, 0, 14);
   // shot 07: eyes shut, then the head drops onto the desk behind the laptop.
-  // Shot 08 is a cutaway on the panda, so Sam is drawn undropped there (a cartoon cheat).
-  if (t >= SHOTS[7]) dy = 0;
-  else if (t >= SHOTS[6]) {
+  // Shot 08 keeps this final state (continuity): the panda is as low as Sam's slump puts it.
+  if (t >= SHOTS[6]) {
     const f = MOMENTS.faceplant;
     const fall = lerp(t, f - 0.22, f, 0, 1, Easing.bezier(0.5, 0, 1, 0.6));
     const bounce = t > f ? Math.sin(Math.min(1, (t - f) / 0.25) * Math.PI) * -18 : 0;
-    dy += fall * 360 + bounce;
+    dy += fall * FACEPLANT_DROP + bounce;
     rot -= fall * 3;
   }
   return (
@@ -290,8 +292,8 @@ const SongNotes: React.FC<{ t: number }> = ({ t }) => {
         const stopAt = freeze;
         const tt = Math.min(t, stopAt);
         const fly = lerp(tt, n.at, n.at + 0.45, 0, 1, ease);
-        const x = interpolate(fly, [0, 1], [LAPTOP.x, n.x]);
-        const y = interpolate(fly, [0, 1], [LAPTOP.y - 380, n.y]);
+        const x = interpolate(fly, [0, 1], [LAPTOP.x + 60, n.x]);
+        const y = interpolate(fly, [0, 1], [LAPTOP.y - 320, n.y]);
         const bob = Math.sin((tt - n.at) * 9 + n.seed) * 14 * fly;
         const rot = Math.sin((tt - n.at) * 6 + n.seed) * 14;
         // each note lives about 2.6 s, then pops, so the frame never clutters; all pop at notesPop
@@ -399,8 +401,8 @@ const EndZzz: React.FC<{ t: number }> = ({ t }) => {
       {[0, 0.45, 0.9, 1.35].map((d, i) => {
         if (t < start + d) return null;
         const p = Math.min(1, (t - start - d) / 1.5);
-        const x = 620 + i * 25 + p * 110 + Math.sin(p * 7 + i) * 14;
-        const y = 1300 - p * 330;
+        const x = 640 + i * 25 + p * 110 + Math.sin(p * 7 + i) * 14;
+        const y = 1020 - p * 330;
         return (
           <text
             key={d}
@@ -440,19 +442,27 @@ const Flash: React.FC<{ t: number; at: number; peak?: number }> = ({ t, at, peak
 
 /** Shot 08: the panda, whole and centred, with a slow push in. */
 const PandaShot: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
-  const s = lerp(t, SHOTS[7], REEL_SECONDS, 1.85, 2.1, Easing.linear);
-  const cam = `translate(${540 - PANDA.x}px, ${930 - PANDA.y}px) scale(${s})`;
+  const s = lerp(t, SHOTS[7], REEL_SECONDS, 1.75, 1.95, Easing.linear);
+  // the panda after the slump: Sam's body dropped FACEPLANT_DROP (+14 sag) and tilted 3 deg left
+  // about (540, 1920); frame the part above the desk, a little low in the frame for continuity
+  const th = (-3 * Math.PI) / 180;
+  const rx = PANDA.x - 540;
+  const ry = PANDA.y - 1920;
+  const px = 540 + rx * Math.cos(th) - ry * Math.sin(th);
+  const pTop = 1920 + rx * Math.sin(th) + ry * Math.cos(th) + FACEPLANT_DROP + 14 - 250;
+  const py = (pTop + DESK_Y) / 2;
+  const cam = `translate(${540 - px}px, ${1020 - py}px) scale(${s})`;
   return (
     <AbsoluteFill>
       {/* the room gets its own framing so the wall fills the frame behind the panda */}
       <AbsoluteFill style={{ transform: `scale(1.9)`, transformOrigin: "880px 1250px", filter: "blur(3px)" }}>
         <Room frame={frame} />
       </AbsoluteFill>
-      <AbsoluteFill style={{ transform: cam, transformOrigin: `${PANDA.x}px ${PANDA.y}px` }}>
+      <AbsoluteFill style={{ transform: cam, transformOrigin: `${px}px ${py}px` }}>
         <Sam t={t} />
         <Svg>
           <Desk y={DESK_Y} />
-          <Laptop x={LAPTOP.x} y={LAPTOP.y} w={LAPTOP.w} glow={0.6} />
+          <Laptop x={LAPTOP.x} y={LAPTOP.y} w={LAPTOP.w} turn={LAPTOP.turn} glow={0.6} />
         </Svg>
       </AbsoluteFill>
       <AbsoluteFill
@@ -481,7 +491,7 @@ const Picture: React.FC<{ t: number; frame: number; fps: number }> = ({ t, frame
         <Sam t={t} />
         <Svg>
           <Desk y={DESK_Y} />
-          <Laptop x={LAPTOP.x} y={LAPTOP.y + (t > MOMENTS.faceplant && t < MOMENTS.faceplant + 0.2 ? Math.sin(((t - MOMENTS.faceplant) / 0.2) * Math.PI) * 10 : 0)} w={LAPTOP.w} glow={glow} shine={shine} />
+          <Laptop x={LAPTOP.x} y={LAPTOP.y + (t > MOMENTS.faceplant && t < MOMENTS.faceplant + 0.2 ? Math.sin(((t - MOMENTS.faceplant) / 0.2) * Math.PI) * 10 : 0)} w={LAPTOP.w} turn={LAPTOP.turn} glow={glow} shine={shine} />
         </Svg>
         <SongNotes t={t} />
         <Zzz t={t} />
@@ -542,7 +552,7 @@ export const Captions: React.FC<{ t: number; lang?: SubLang }> = ({ t }) => {
   const pop = interpolate(t - line.from, [0, 0.12], [0.85, 1], clamp);
   const color = "#C0393B";
   return (
-    <AbsoluteFill style={{ alignItems: "center", justifyContent: "flex-end", paddingBottom: 260 }}>
+    <AbsoluteFill style={{ alignItems: "center", justifyContent: "flex-start", paddingTop: 330 }}>
       <div
         style={{
           transform: `scale(${pop})`,
