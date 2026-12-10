@@ -13,8 +13,8 @@
 | Tone | Confident promise, instant collapse, stubborn but weak recovery |
 | Language | **English** (spoken and subtitles). No Tenglish layer for this reel. |
 | Script | `scripts/work-focus.md` (v1, **approved** 2026-12-10) |
-| Voice | `public/assets/audio/voice/work-focus/raw.mp3` (31.35 s). Plan: cut the room-tone tail at 27.3 s (Sam's choice: keep a 1 s hold). |
-| Status | Stage 2 (scene direction) ready for review |
+| Voice | `public/assets/audio/voice/work-focus/voice-cut-v1.wav` (28.3 s): `raw.mp3` cut at 28.3 s with a 0.4 s fade, nothing else touched. Speech ends about 26.3 s. |
+| Status | All shots built in one go (Sam, 2026-12-10). Preview v2 and layers-v1 rendered 2026-12-10, waiting for Sam's notes. |
 
 ## B/C. Characters and assets
 
@@ -68,22 +68,46 @@ Times are reel seconds (= raw recording seconds; the reel starts at 0.00 of `raw
 
 ## E. Audio cue sheet
 
-Not started (stage 3, after Sam approves this scene direction).
+Times are reel seconds; volume relative (voice = 1.0). Source of truth: `timeline.ts` (`sfx`, `music`). Every SFX is from the shared library. I can't listen, so levels need Sam's ears.
+
+**Voice:** `voice-cut-v1.wav` from 0.00, untouched, always foreground.
+
+**Music:** `playful-pluck-intro-83bpm-14s.mp3` (Sam's "doorintro"): 0.00 to 9.12 at 0.14, fills out into its groove at about 6 s, right as the "na na na" starts; **hard stop** under the record scratch on the first "no". Comes back faint (0.09, 1.6 s fade-in, from its 6 s mark) for the relapse 19.50 to 22.06, cut dead by "no, no". Silence under the focus chant and the zone-out.
+
+| Cue | Sound | Start | Vol | Sync |
+|---|---|---|---|---|
+| S01 | `meme/epic-twinkle` | 0.35 | 0.35 | FOCUS meter full, sparkles |
+| S02 | `special/anime-shine` (1.2 s) | 2.55 | 0.3 | Shine on the laptop on "work" |
+| S03 | `meme/funny-whoosh` | 3.95 | 0.45 | Cut to the singing pose |
+| S04 | `meme/cartoon-pop` | 4.56, 5.24, 5.88, 6.48, 7.47 | 0.25 to 0.3 | Notes popping out of the laptop |
+| S05 | `special/flash-item-light-power-zap-down-small` | 7.60 | 0.35 | Meter draining |
+| S06 | `meme/record-scratch-stop` | 9.10 | 0.75 | First "no", music stops |
+| S07 | `special/anger` (1.5 s) | 9.20 | 0.45 | Anger mark |
+| S08 | `meme/surprise-pop` | 11.00 | 0.55 | All the notes pop |
+| S09 | `special/hit-impact` | 11.88, 13.34, 15.50, 17.62 | 0.4, 0.5, 0.6, 0.7 | Punch-in on every "focus", growing |
+| S10 | `meme/dream-bubble` | 19.50 | 0.3 | Drifting off again |
+| S11 | `meme/comical-vein-popping-1` + `meme/funny-whoosh` | 22.06 | 0.7, 0.5 | "No, no": anger mark, notes scatter |
+| S12 | `meme/camera-whoosh-02` | 22.90 | 0.3 | Slow push into the blank stare |
+| S13 | `special/energy-electric-pulse-power-down` | 25.90 | 0.5 | Meter dies |
+| S14 | `meme/cartoon-boing` | 27.35 | 0.65 | Spider drops in |
+| S15 | `special/hard-whoosh` | 27.78 | 0.6 | Whip to the spider |
 
 ## F. Shot tracker
 
 | Shot | Script | Direction | Audio | Animation | Approval |
 |---|---|---|---|---|---|
-| 01 | Approved | Ready for Review | Not Started | Not Started | Pending |
-| 02 | Approved | Ready for Review | Not Started | Not Started | Pending |
-| 03 | Approved | Ready for Review | Not Started | Not Started | Pending |
-| 04 | Approved | Ready for Review | Not Started | Not Started | Pending |
-| 05 | Approved | Ready for Review | Not Started | Not Started | Pending |
-| 06 | Approved | Ready for Review | Not Started | Not Started | Pending |
-| 07 (optional) | Approved | Ready for Review | Not Started | Not Started | Pending |
+| 01 | Approved | Approved | Ready for Review | Ready for Review | Pending |
+| 02 | Approved | Approved | Ready for Review | Ready for Review | Pending |
+| 03 | Approved | Approved | Ready for Review | Ready for Review | Pending |
+| 04 | Approved | Approved | Ready for Review | Ready for Review | Pending |
+| 05 | Approved | Approved | Ready for Review | Ready for Review | Pending |
+| 06 | Approved | Approved | Ready for Review | Ready for Review | Pending |
+| 07 (optional) | Approved | Approved | Ready for Review | Ready for Review | Pending |
 
 ## G. Revision log
 
 | Date | Asked for | Shot | Change |
 |---|---|---|---|
+| 2026-12-10 | "Build all shots in one go" | all | Shots 01 to 07 built together (no per-shot gate, Sam's call for this reel). Defaults kept: spider button in, still face (no mouth or eye animation). Preview v2, layers-v1. |
+| 2026-12-10 | (my change, flagged to Sam) | 05 | The relapse uses the `pointSmile` pose (19.6 to 22.08) instead of `determined`, so the drift reads as happy before "no, no" snaps back. |
 | 2026-12-10 | Script approved. No answers to the two open questions, so defaults were taken: 17 to 23 s treated as Sam drifting off again; the tail trimmed to a 1 s hold (voice ends at about 26.3 s, reel at 27.3 s). | all | Shot list written with those defaults. |
