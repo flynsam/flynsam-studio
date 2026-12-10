@@ -93,4 +93,5 @@ When adding a pose for Sam: drop the white-background PNG in `reference/` (name 
 
 - `lead`: Sam, with a red panda sidekick on her shoulder. Design is **not final**. Animations use the half-body (waist up) framing.
 - New pose `blank` (half-blank-stare): empty eyes, slack mouth, one palm forward (holding a fridge door). Used in Fridge Secrets.
+- New poses from Work Focus: `focusStrain` (half-focus-strain: fingers on temples, eyes squeezed, panda copies), `singing` (half-singing: singing into a pen, panda dancing, two music notes baked in) and `dozing` (half-dozing: head drooping, drool, panda poking her cheek). The singing pose's headband metric ignores the baked notes (measured on the left 78% of the image); re-running `cutout.py` on it overwrites that, so fix it again if you rebuild.
 - `spider`: recurring pest, drawn in code (`src/characters/Spider.tsx`).

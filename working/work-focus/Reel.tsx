@@ -46,7 +46,7 @@ const LAPTOP = { x: 540, y: 1735, w: 600 };
 const PANDA_SAFE = { x: 820, y: 1050 };
 
 /** The pose Sam dozes off in (eyes shut with LeadRig's eyelids). */
-const SLEEP_POSE: LeadEmotion = "blank";
+const SLEEP_POSE: LeadEmotion = "dozing";
 
 /** How asleep Sam is in shot 05: lids 0..1 and head droop 0..1.2. */
 const doze = (t: number) => {
@@ -71,11 +71,13 @@ const shotOf = (t: number) => {
 const poseAt = (t: number): LeadEmotion => {
   const s = shotOf(t);
   if (s === 1) return "determined";
-  if (s === 2) return "pointSmile";
+  if (s === 2) return "singing";
   if (s === 3) return "annoyed";
   // nodding off (eyes closed with the rig's eyelids), until "no, no" jolts Sam awake
   if (s === 5 && t < MOMENTS.wake) return SLEEP_POSE;
-  if (s === 4 || s === 5) return "determined";
+  // "let's focus" in determined, then the strain pose from the first "focus" punch-in
+  if (s === 4) return t >= MOMENTS.focus[0] - 0.04 ? "focusStrain" : "determined";
+  if (s === 5) return "determined";
   return "blank";
 };
 
@@ -122,6 +124,9 @@ const camera = (t: number) => {
     const amt = lerp(t, 4.1, 4.6, 0, 1);
     rot = Math.sin((t - 4.14) * (Math.PI / 0.66)) * 1.6 * amt;
     dx = Math.sin((t - 4.14) * (Math.PI / 0.66)) * 16 * amt;
+    // the singing pose's dancing panda sits further right: frame a touch wider and left
+    scale = 1.0;
+    dx -= 60;
   }
   // shot 03: a little shake on every "no"
   if (t >= SHOTS[2] && t < SHOTS[3]) {
@@ -217,7 +222,6 @@ const Sam: React.FC<{ t: number }> = ({ t }) => {
   // shot 05: head droops (whole body tilts toward the panda), jerks up once, then a jolt awake
   if (t >= SHOTS[4] && t < SHOTS[5]) {
     const d = doze(t);
-    lids = d.lids;
     rot = d.droop * 5;
     dy += d.droop * 46;
     dx += d.droop * 14;
@@ -248,10 +252,12 @@ type Note = { x: number; y: number; size: number; color: string; double: boolean
 const SONG_NOTES: (Note & { at: number })[] = MOMENTS.beats.map((b, i) => {
   const side = i % 2 === 0 ? -1 : 1;
   const ring = 1 + (i % 3) * 0.35;
-  const y = 1380 - ((i * 131) % 900);
+  let y = 1380 - ((i * 131) % 900);
+  // the right side belongs to the dancing panda: its notes float higher up
+  if (side > 0 && y > 560) y = 560 - (y - 560) * 0.45;
   let x = 540 + side * (300 + ((i * 97) % 170)) * (0.85 + (ring - 1) * 0.25);
   // keep Sam's face clear
-  if (y > 640 && y < 1260) x = side < 0 ? Math.min(x, 250) : Math.max(x, 840);
+  if (side < 0 && y > 640 && y < 1260) x = Math.min(x, 250);
   return {
     at: b,
     x,

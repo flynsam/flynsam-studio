@@ -38,7 +38,16 @@
     "smug": "reference/cutout/half-smug.png",
     "pointSmile": "reference/cutout/half-point-smile.png",
     "annoyed": "reference/cutout/half-annoyed.png",
-    "boxing": "reference/cutout/half-boxing.png"
+    "boxing": "reference/cutout/half-boxing.png",
+    "blank": "reference/cutout/half-blank-stare.png",
+    "focusStrain": "reference/cutout/half-focus-strain.png",
+    "singing": "reference/cutout/half-singing.png",
+    "dozing": "reference/cutout/half-dozing.png"
   },
-  "fullBody": "reference/fullbody-front.png"
+  "fullBody": "reference/fullbody-front.png",
+  "poseNotes": {
+    "focusStrain": "Fingers pressed to temples, eyes squeezed shut, sweat drop; panda copies with paws on its head. Trying hard to concentrate. Added 2026-12-10 (Work Focus).",
+    "singing": "Eyes closed, singing into a pen like a mic; panda dances with paws up, two music notes baked in beside it. Added 2026-12-10 (Work Focus).",
+    "dozing": "Head drooping, eyes closed, drool; panda pokes her cheek, annoyed, to wake her. Added 2026-12-10 (Work Focus)."
+  }
 }

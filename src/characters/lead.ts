@@ -15,6 +15,9 @@ export const LEAD_EMOTIONS = {
   annoyed: "half-annoyed",
   boxing: "half-boxing",
   blank: "half-blank-stare",
+  focusStrain: "half-focus-strain",
+  singing: "half-singing",
+  dozing: "half-dozing",
 } as const;
 
 export type LeadEmotion = keyof typeof LEAD_EMOTIONS;
