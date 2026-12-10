@@ -71,14 +71,14 @@ const shotOf = (t: number) => {
 const poseAt = (t: number): LeadEmotion => {
   const s = shotOf(t);
   if (s === 1) return "determined";
-  if (s === 2) return "singing";
-  if (s === 3) return "annoyed";
-  // nodding off (eyes closed with the rig's eyelids), until "no, no" jolts Sam awake
-  if (s === 5 && t < MOMENTS.wake) return SLEEP_POSE;
-  // "let's focus" in determined, then the strain pose from the first "focus" punch-in
-  if (s === 4) return t >= MOMENTS.focus[0] - 0.04 ? "focusStrain" : "determined";
-  if (s === 5) return "determined";
-  return "blank";
+  // shot 02 runs on through "no no no" (rev 4): still dancing
+  if (s === 2 || s === 3) return "singing";
+  if (s === 4) return "focusStrain";
+  // nodding off, until "no, no" jolts Sam awake
+  if (s === 5) return t < MOMENTS.wake ? SLEEP_POSE : "determined";
+  // shot 06: one last weak try at focusing (rev 4: no blank stare); shot 07: asleep
+  if (s === 6) return "focusStrain";
+  return "dozing";
 };
 
 const meterAt = (t: number) =>
@@ -123,10 +123,10 @@ const camera = (t: number) => {
   if (t >= SHOTS[1] && t < SHOTS[2]) {
     const amt = lerp(t, 4.1, 4.6, 0, 1);
     rot = Math.sin((t - 4.14) * (Math.PI / 0.66)) * 1.6 * amt;
-    dx = Math.sin((t - 4.14) * (Math.PI / 0.66)) * 16 * amt;
+    dx = Math.sin((t - 4.14) * (Math.PI / 0.66)) * 10 * amt;
     // the singing pose's dancing panda sits further right: frame a touch wider and left
     scale = 1.0;
-    dx -= 60;
+    dx -= 95;
   }
   // shot 03: a little shake on every "no"
   if (t >= SHOTS[2] && t < SHOTS[3]) {
@@ -154,15 +154,19 @@ const camera = (t: number) => {
   // shot 05: the camera sinks a little with Sam's head, shakes on the wake-up
   if (t >= SHOTS[4] && t < SHOTS[5]) {
     const d = doze(t);
+    // rev 4: pull out wide to show the room while Sam dozes, punch back in on the wake-up
+    const out = lerp(t, SHOTS[4], SHOTS[4] + 0.9, 0, 1, ease);
+    const back = lerp(t, MOMENTS.wake, MOMENTS.wake + 0.12, 0, 1, ease);
+    scale = interpolate(out * (1 - back), [0, 1], [1.42, 1.0]);
     dy = d.droop * 18;
-    rot = d.droop * 0.8;
+    rot = -d.droop * 0.8;
     for (const n of MOMENTS.noNo) {
       const s = shake(t, n, 0.25, n === MOMENTS.noNo[0] ? 18 : 12);
       dx += s.x;
       dy += s.y;
     }
   }
-  // shot 06: slow push into an extreme close-up on the blank face
+  // shot 06: slow push in while Sam weakly tries to focus again
   if (t >= SHOTS[5]) {
     const p = Easing.bezier(0.45, 0, 0.3, 1)(Math.min(1, Math.max(0, (t - SHOTS[5]) / (26.4 - SHOTS[5]))));
     scale = interpolate(p, [0, 1], [1.42, 1.85]);
@@ -222,9 +226,9 @@ const Sam: React.FC<{ t: number }> = ({ t }) => {
   // shot 05: head droops (whole body tilts toward the panda), jerks up once, then a jolt awake
   if (t >= SHOTS[4] && t < SHOTS[5]) {
     const d = doze(t);
-    rot = d.droop * 5;
+    rot = -d.droop * 5;
     dy += d.droop * 46;
-    dx += d.droop * 14;
+    dx -= d.droop * 14;
     const w = MOMENTS.wake;
     if (t >= w && t < w + 0.3) dy -= Math.sin(((t - w) / 0.3) * Math.PI) * 34;
   }
@@ -233,11 +237,10 @@ const Sam: React.FC<{ t: number }> = ({ t }) => {
   // shot 07: eyes shut, then the head drops onto the desk behind the laptop
   if (t >= SHOTS[6]) {
     const f = MOMENTS.faceplant;
-    lids = lerp(t, SHOTS[6] + 0.05, f - 0.05, 0, 1);
     const fall = lerp(t, f - 0.22, f, 0, 1, Easing.bezier(0.5, 0, 1, 0.6));
     const bounce = t > f ? Math.sin(Math.min(1, (t - f) / 0.25) * Math.PI) * -18 : 0;
     dy += fall * 360 + bounce;
-    rot += fall * 3;
+    rot -= fall * 3;
   }
   return (
     <AbsoluteFill style={{ transform: `translate(${dx}px, ${dy}px) rotate(${rot}deg)`, transformOrigin: "540px 1920px" }}>
@@ -268,26 +271,29 @@ const SONG_NOTES: (Note & { at: number })[] = MOMENTS.beats.map((b, i) => {
     seed: i * 1.7,
   };
 });
-/** The note that keeps bobbing a beat too long in shot 03. */
-const LATE_NOTE = 5;
 
 const SongNotes: React.FC<{ t: number }> = ({ t }) => {
   if (t < MOMENTS.beats[0] || t >= MOMENTS.notesPop + 0.35) return null;
-  const freeze = MOMENTS.noes[0];
+  const freeze = MOMENTS.notesPop - 0.05;
   return (
     <Svg>
       {SONG_NOTES.map((n, i) => {
         if (t < n.at) return null;
-        const late = i === LATE_NOTE;
+        // after the first 14 beats only every other beat makes a note
+        if (i >= 14 && i % 2 === 1) return null;
+        const late = false;
         // the late note stops bobbing only after the second "no"
-        const stopAt = late ? MOMENTS.noes[1] + 0.15 : freeze;
+        const stopAt = freeze;
         const tt = Math.min(t, stopAt);
         const fly = lerp(tt, n.at, n.at + 0.45, 0, 1, ease);
         const x = interpolate(fly, [0, 1], [LAPTOP.x, n.x]);
         const y = interpolate(fly, [0, 1], [LAPTOP.y - 380, n.y]);
         const bob = Math.sin((tt - n.at) * 9 + n.seed) * 14 * fly;
         const rot = Math.sin((tt - n.at) * 6 + n.seed) * 14;
-        const pop = lerp(t, MOMENTS.notesPop + (i % 4) * 0.03, MOMENTS.notesPop + 0.2 + (i % 4) * 0.03, 0, 1, ease);
+        // each note lives about 2.6 s, then pops, so the frame never clutters; all pop at notesPop
+        const life = n.at + 2.6;
+        const popAt = Math.min(life, MOMENTS.notesPop + (i % 4) * 0.03);
+        const pop = lerp(t, popAt, popAt + 0.2, 0, 1, ease);
         // the late note gets a tiny guilty shiver when it finally stops
         const shiver = late && t > stopAt && t < stopAt + 0.25 ? Math.sin((t - stopAt) * 90) * 5 : 0;
         return (
@@ -464,7 +470,6 @@ const Picture: React.FC<{ t: number; frame: number; fps: number }> = ({ t, frame
         <Flash key={f} t={t} at={f} peak={0.18} />
       ))}
       {/* anger marks */}
-      {t >= MOMENTS.noes[0] && t < SHOTS[3] && <AngerMark f={Math.round((t - MOMENTS.noes[0]) * fps)} x={800} y={640} size={120} />}
       {t >= MOMENTS.noNo[0] && t < SHOTS[5] && <AngerMark f={Math.round((t - MOMENTS.noNo[0]) * fps)} x={780} y={560} size={100} />}
       {/* the FOCUS meter: screen space, top left */}
       <SleepDim t={t} />

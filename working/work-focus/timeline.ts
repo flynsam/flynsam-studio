@@ -26,15 +26,16 @@ export const lines: Line[] = [
 ];
 
 /** Shot start times (production.md shot list). Shot n runs until shot n+1 starts. */
-export const SHOTS = [0, 3.9, 9.0, 11.3, 19.0, 22.9, 26.45] as const;
+// Rev 4 (Sam): the dance runs on through "no no no" until the first "focus", so shot 03 has no length.
+export const SHOTS = [0, 3.9, 11.86, 11.86, 19.0, 22.9, 26.45] as const;
 
 /** Sync points used by the picture. */
 export const MOMENTS = {
   shine: 2.55, // "work": shine sweeps the laptop
   /** Sung syllables (bounces and note spawns) */
-  beats: [4.14, 4.56, 4.9, 5.24, 5.56, 5.88, 6.21, 6.48, 6.81, 7.14, 7.47, 7.8, 8.13, 8.46],
+  beats: [4.14, 4.56, 4.9, 5.24, 5.56, 5.88, 6.21, 6.48, 6.81, 7.14, 7.47, 7.8, 8.13, 8.46, 8.79, 9.12, 9.45, 9.78, 10.11, 10.44, 10.77, 11.1, 11.43, 11.76],
   noes: [9.16, 9.84, 10.4, 10.98],
-  notesPop: 11.0,
+  notesPop: 11.88,
   focus: [11.9, 13.36, 15.52, 17.64],
   /** shot 05: Sam nods off, one head-jerk, sleeps, jolts awake on "no, no" */
   dozeStart: 19.2,
@@ -53,7 +54,7 @@ export const MOMENTS = {
 export const METER: [number, number][] = [
   [0, 1],
   [4.4, 1],
-  [8.8, 0.08],
+  [11.5, 0.08],
   [11.85, 0.08],
   [11.95, 0.25],
   [13.3, 0.25],
@@ -79,9 +80,11 @@ export const sfx: [number, SfxId, number, number?][] = [
   [6.48, "meme/cartoon-pop", 0.3],
   [7.47, "meme/cartoon-pop", 0.25],
   [7.6, "special/flash-item-light-power-zap-down-small", 0.35],
-  [9.1, "meme/record-scratch-stop", 0.75],
-  [9.2, "special/anger", 0.45, 1.5],
-  [11.0, "meme/surprise-pop", 0.55],
+  [8.6, "meme/cartoon-pop", 0.25],
+  [9.78, "meme/cartoon-pop", 0.25],
+  [10.77, "meme/cartoon-pop", 0.25],
+  [11.8, "meme/record-scratch-stop", 0.75],
+  [11.9, "meme/surprise-pop", 0.5],
   [11.88, "special/hit-impact", 0.4],
   [13.34, "special/hit-impact", 0.5],
   [15.5, "special/hit-impact", 0.6],
@@ -103,8 +106,8 @@ export const sfx: [number, SfxId, number, number?][] = [
  * Sam swaps these in the edit, so they only ever play on the BGM layer.
  */
 export const music: [number, number, string, number, number, number, number][] = [
-  // hopeful, then grooves with the singing; record-scratch stop on the first "no"
-  [0, 9.12, "playful-pluck-intro-83bpm-14s.mp3", 0, 0.14, 0.3, 0.03],
+  // hopeful, then grooves with the dance; record-scratch stop right before the first "focus"
+  [0, 11.84, "playful-pluck-intro-83bpm-14s.mp3", 0, 0.14, 0.3, 0.03],
 ];
 
 export const lineAt = (t: number) => lines.find((l) => t >= l.from && t < l.to);
