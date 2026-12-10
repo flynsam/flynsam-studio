@@ -17,7 +17,7 @@ import { FocusMeter } from "../../src/effects/FocusMeter";
 import { MusicNote, NOTE_COLORS } from "../../src/effects/MusicNote";
 import { LayerProps, Stem, plays } from "../../src/lib/layers";
 import { sfx as sfxFile } from "../../src/lib/sfx-library";
-import { Desk, Laptop } from "../../src/props/Laptop";
+import { Desk, LaptopSide } from "../../src/props/Laptop";
 import { METER, MOMENTS, REEL_SECONDS, SHOTS, VOICE, lineAt, music, sfx } from "./timeline";
 
 /**
@@ -42,7 +42,7 @@ const FACE = { x: 545, y: 1000 };
 /** Desk and laptop (bottom centre). */
 const DESK_Y = 1760;
 // rev 6 (Sam): the laptop sits to the left at an angle, so it never blocks Sam
-const LAPTOP = { x: 235, y: 1775, w: 470, turn: 48 };
+const LAPTOP = { x: 70, y: 1772, s: 1.05 };
 /** How far Sam's head drops in the faceplant (chin lands just above the desk). */
 const FACEPLANT_DROP = 300;
 /** The panda in the dozing pose (Sam not dropped), screen pixels: whole-panda box centre. */
@@ -292,8 +292,9 @@ const SongNotes: React.FC<{ t: number }> = ({ t }) => {
         const stopAt = freeze;
         const tt = Math.min(t, stopAt);
         const fly = lerp(tt, n.at, n.at + 0.45, 0, 1, ease);
-        const x = interpolate(fly, [0, 1], [LAPTOP.x + 60, n.x]);
-        const y = interpolate(fly, [0, 1], [LAPTOP.y - 320, n.y]);
+        // notes pour out of the screen, which faces right toward Sam
+        const x = interpolate(fly, [0, 1], [LAPTOP.x + 270, n.x]);
+        const y = interpolate(fly, [0, 1], [LAPTOP.y - 180, n.y]);
         const bob = Math.sin((tt - n.at) * 9 + n.seed) * 14 * fly;
         const rot = Math.sin((tt - n.at) * 6 + n.seed) * 14;
         // each note lives about 2.6 s, then pops, so the frame never clutters; all pop at notesPop
@@ -440,18 +441,11 @@ const Flash: React.FC<{ t: number; at: number; peak?: number }> = ({ t, at, peak
 
 // ---------------------------------------------------------------- reel
 
-/** The laptop, turned in real perspective so its screen faces Sam (to the right). */
+/** The laptop at the bottom left, drawn in three-quarter view with its screen facing Sam. */
 const LaptopTurned: React.FC<{ glow: number; shine: number; jolt: number }> = ({ glow, shine, jolt }) => (
-  <AbsoluteFill
-    style={{
-      transform: `perspective(1400px) rotateY(${LAPTOP.turn}deg)`,
-      transformOrigin: `${LAPTOP.x}px ${LAPTOP.y}px`,
-    }}
-  >
-    <Svg>
-      <Laptop x={LAPTOP.x} y={LAPTOP.y + jolt} w={LAPTOP.w} glow={glow} shine={shine} />
-    </Svg>
-  </AbsoluteFill>
+  <Svg>
+    <LaptopSide x={LAPTOP.x} y={LAPTOP.y + jolt} s={LAPTOP.s} glow={glow} shine={shine} />
+  </Svg>
 );
 
 /** Shot 08: the panda, whole and centred, with a slow push in. */

@@ -80,3 +80,100 @@ export const Desk: React.FC<{ y: number }> = ({ y }) => (
     <rect x={-700} y={y + 10} width={2500} height={14} fill="#F4DCC2" />
   </g>
 );
+
+/**
+ * The same chibi laptop seen in three-quarter view from behind and to the left, so its
+ * screen faces RIGHT (toward a character standing right of it). Lid back, lid edge and the
+ * keyboard deck are all drawn, so it reads clearly as a laptop. (x, y) is the near bottom
+ * corner of the lid, on the desk; `s` scales it. Put inside a 1080x1920 <svg>.
+ */
+export const LaptopSide: React.FC<{ x: number; y: number; s?: number; glow?: number; shine?: number }> = ({
+  x,
+  y,
+  s = 1,
+  glow = 0.6,
+  shine = 0,
+}) => {
+  const P = (px: number, py: number) => `${x + px * s},${y + py * s}`;
+  // lid back: near (left) edge taller than the far edge, leaning back a little
+  const A = [0, 0];
+  const B = [250, -34];
+  const C = [222, -300];
+  const D = [-44, -340];
+  // keyboard deck lying on the desk, reaching right toward the character
+  const v = [235, 30];
+  const F = [A[0] + v[0], A[1] + v[1]];
+  const E = [B[0] + v[0], B[1] + v[1]];
+  const line = LAPTOP.line;
+  const lid = `M${P(A[0], A[1])} L${P(B[0], B[1])} L${P(C[0], C[1])} L${P(D[0], D[1])} Z`;
+  // local frame on the lid for stickers: u along the bottom edge, w up the near edge
+  const ux = (B[0] - A[0]) / 250;
+  const uy = (B[1] - A[1]) / 250;
+  const wx = (D[0] - A[0]) / 340;
+  const wy = (D[1] - A[1]) / 340;
+  const onLid = (u: number, w: number) => [A[0] + ux * u + wx * w, A[1] + uy * u + wy * w];
+  const m = `matrix(${ux * s},${uy * s},${wx * s},${wy * s},${x},${y})`;
+  const keys = [0.2, 0.4, 0.6, 0.8];
+  const deckIn = (a: number, b: number) => {
+    // point on the deck: a along the hinge (0..1), b toward the front edge (0..1)
+    const hx = A[0] + (B[0] - A[0]) * a;
+    const hy = A[1] + (B[1] - A[1]) * a;
+    return [hx + v[0] * b, hy + v[1] * b];
+  };
+  const kb = [deckIn(0.12, 0.12), deckIn(0.88, 0.12), deckIn(0.88, 0.58), deckIn(0.12, 0.58)];
+  const pad = [deckIn(0.36, 0.7), deckIn(0.64, 0.7), deckIn(0.64, 0.9), deckIn(0.36, 0.9)];
+  const poly = (pts: number[][]) => pts.map((p) => P(p[0], p[1])).join(" ");
+  const sh = Math.min(1, Math.max(0, shine));
+  return (
+    <g strokeLinejoin="round" strokeLinecap="round">
+      {/* screen light falling on the deck and toward the character */}
+      <ellipse cx={x + 330 * s} cy={y - 40 * s} rx={170 * s} ry={70 * s} fill={LAPTOP.glow} opacity={0.4 * glow} />
+      {/* keyboard deck: thickness, then top */}
+      <polygon points={poly([A, F, [F[0], F[1] + 14], [A[0], A[1] + 14]])} fill={LAPTOP.lidShade} stroke={line} strokeWidth={6} />
+      <polygon points={poly([F, E, [E[0], E[1] + 14], [F[0], F[1] + 14]])} fill={LAPTOP.lidShade} stroke={line} strokeWidth={6} />
+      <polygon points={poly([A, B, E, F])} fill={LAPTOP.base} stroke={line} strokeWidth={6} />
+      <polygon points={poly(kb)} fill="#A991D6" stroke={line} strokeWidth={3} opacity={0.9} />
+      {keys.map((k) => {
+        const p1 = deckIn(0.12 + 0.76 * k, 0.12);
+        const p2 = deckIn(0.12 + 0.76 * k, 0.58);
+        return <line key={k} x1={x + p1[0] * s} y1={y + p1[1] * s} x2={x + p2[0] * s} y2={y + p2[1] * s} stroke={line} strokeWidth={2} opacity={0.5} />;
+      })}
+      {[0.35].map((k) => {
+        const p1 = deckIn(0.12, 0.12 + 0.46 * k);
+        const p2 = deckIn(0.88, 0.12 + 0.46 * k);
+        return <line key={k} x1={x + p1[0] * s} y1={y + p1[1] * s} x2={x + p2[0] * s} y2={y + p2[1] * s} stroke={line} strokeWidth={2} opacity={0.5} />;
+      })}
+      <polygon points={poly(pad)} fill="#CDB8EE" stroke={line} strokeWidth={3} />
+      {/* lid edge (thickness on the far side) with a sliver of glowing screen */}
+      <polygon points={poly([B, [B[0] + 14, B[1] + 2], [C[0] + 14, C[1] + 2], C])} fill={LAPTOP.lidShade} stroke={line} strokeWidth={6} />
+      <polygon points={poly([[B[0] + 14, B[1] + 2], [B[0] + 22, B[1] + 4], [C[0] + 22, C[1] + 4], [C[0] + 14, C[1] + 2]])} fill={LAPTOP.glow} opacity={0.5 + 0.5 * glow} />
+      {/* lid back */}
+      <path d={lid} fill={LAPTOP.lid} stroke={line} strokeWidth={7} />
+      <polygon points={poly([onLid(10, 30), onLid(240, 30), onLid(240, 110), onLid(10, 110)])} fill={LAPTOP.lidShade} opacity={0.55} />
+      {/* stickers, drawn in the lid's own frame */}
+      <g transform={m}>
+        <g transform="translate(70,190) rotate(-12) scale(0.9)">
+          <path d="M0,18 C-30,-4 -22,-30 0,-16 C22,-30 30,-4 0,18 Z" fill="#FF9FB5" stroke={line} strokeWidth={5} transform="scale(1,-1)" />
+        </g>
+        <g transform="translate(170,200) scale(0.75,-0.75)">
+          <circle r={44} fill="#FFF7EE" stroke={line} strokeWidth={5} />
+          <path d="M-30,-20 L-36,-44 L-14,-32 Z" fill="#E07A4F" stroke={line} strokeWidth={4} />
+          <path d="M30,-20 L36,-44 L14,-32 Z" fill="#E07A4F" stroke={line} strokeWidth={4} />
+          <ellipse cx={0} cy={4} rx={30} ry={24} fill="#E07A4F" />
+          <ellipse cx={0} cy={12} rx={16} ry={11} fill="#FFF7EE" />
+          <circle cx={-12} cy={-2} r={4} fill={line} />
+          <circle cx={12} cy={-2} r={4} fill={line} />
+          <circle cx={0} cy={9} r={3.5} fill={line} />
+        </g>
+        {sh > 0 && (
+          <polygon
+            points={`${-60 + sh * 360},10 ${-20 + sh * 360},10 ${-80 + sh * 360},330 ${-120 + sh * 360},330`}
+            fill="#FFFFFF"
+            opacity={0.5 * Math.sin(sh * Math.PI)}
+            transform="scale(1,-1) translate(0,-340)"
+          />
+        )}
+      </g>
+    </g>
+  );
+};
