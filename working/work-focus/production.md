@@ -14,7 +14,7 @@
 | Language | **English** (spoken and subtitles). No Tenglish layer for this reel. |
 | Script | `scripts/work-focus.md` (v1, **approved** 2026-12-10) |
 | Voice | `public/assets/audio/voice/work-focus/voice-cut-v1.wav` (28.3 s): `raw.mp3` cut at 28.3 s with a 0.4 s fade, nothing else touched. Speech ends about 26.3 s. |
-| Status | All shots built in one go (Sam, 2026-12-10). Revision 1 (no spider, Sam dozes off in shot 05): preview v3 and layers-v2 rendered 2026-12-10, waiting for Sam's notes. |
+| Status | All shots built in one go (Sam, 2026-12-10). Revision 2 (faceplant ending, panda kept in the close-ups): preview v4 and layers-v3 rendered 2026-12-10. Three new poses proposed (`new-poses.md`), waiting on Sam's art, waiting for Sam's notes. |
 
 ## B/C. Characters and assets
 
@@ -41,7 +41,8 @@ Times are reel seconds (= raw recording seconds; the reel starts at 0.00 of `raw
 | 03 | 9.00 to 11.30 | 2.30 | 4 | **"No, no, no, no."** Hard cut to `annoyed`, lights snap back to normal, anger mark. A quick side-to-side shake of the whole body on each "no". The notes freeze in the air; one last note bobs **one beat too long**, then they all pop. |
 | 04 | 11.30 to 19.00 | 7.70 | 5 | **"Let's focus. Focus, focus, focus, focus."** `determined`. Each "focus" (about 11.4, 13.3, 15.5, 17.6) is a punch-in step closer, with a faint speed-line ring and a thin vignette closing in. The FOCUS meter ticks up one block per "focus". By 18.8 we're at a tight medium close-up. |
 | 05 | 19.00 to 22.90 | 3.90 | 6 | **Dozing off** (Sam's revision). From 19.2 Sam's eyes close (the `blank` pose with LeadRig's eyelids), head and body droop toward the panda, the room dims to a sleepy blue and "z"s float up. At 20.7 the classic head-jerk: snaps up, eyes half open, then sinks back deeper. On "no, no" (22.06) Sam jolts awake: flash, shake, anger mark, eyes open, `determined`. |
-| 06 | 22.90 to 27.30 | 4.40 | 7 | **Punchline, "focus... focus" (quiet).** Cut to `blank`. Slow push to an extreme close-up on the blank face as the "focus"es get quieter. The FOCUS meter flickers and drops to **empty**, a tiny "low battery" blink. Hold the stare in the last second (room tone). |
+| 06 | 22.90 to 26.45 | 3.55 | 7 | **Punchline, "focus... focus" (quiet).** Cut to `blank`. Slow push to an extreme close-up on the blank face as the "focus"es get quieter. The FOCUS meter flickers and drops to **empty**, a tiny "low battery" blink. Push ends at 1.85x about a point between Sam and the panda. |
+| 07 | 26.45 to 28.30 | 1.85 | none | **New ending (rev 2): faceplant.** Snap back out to the wide shot; Sam's eyes shut and their head drops onto the desk behind the laptop (26.78, bonk, laptop jolts, camera shake). Only hair and headband show over the lid, the panda beside it. z's rise. FOCUS meter blinks empty. Hold to 28.3. |
 
 ## AV script
 
@@ -104,6 +105,7 @@ Times are reel seconds; volume relative (voice = 1.0). Source of truth: `timelin
 
 | Date | Asked for | Shot | Change |
 |---|---|---|---|
+| 2026-12-10 | "Change the end shot I don't like it; when zoomed make sure panda is visible, panda's ear cuts off." Also asked if new poses (focus, panda disturbing sleep, singing) would be better. | 04 to 07 | Close-ups now zoom about (820, 1050) with max 1.42x (was the face, 1.52x) so the panda's ears stay in frame; shot 06 ends at 1.85x (was 2.35x). New shot 07: faceplant behind the laptop, reel back to 28.3 s (`voice-cut-v1.wav`). Pose prompts written in `new-poses.md`. Preview v4, layers-v3. |
 | 2026-12-10 | "No spider at end; after focus show Sam drifting off into sleep before saying no no, and waking up to say focus focus with blank eyes." | 05, 07 | Shot 07 (spider) removed, reel now 27.3 s (`voice-cut-v2.wav`). Shot 05 rebuilt as dozing off (eyes closed with the rig eyelids, droop, head-jerk, z's, dim) and a jolt awake on "no, no"; shot 06 unchanged (blank eyes on "focus"). Relapse notes and music removed. Subtitle for the doze: "Mmm... mmm...". Preview v3, layers-v2. |
 | 2026-12-10 | "Build all shots in one go" | all | Shots 01 to 07 built together (no per-shot gate, Sam's call for this reel). Defaults kept: spider button in, still face (no mouth or eye animation). Preview v2, layers-v1. |
 | 2026-12-10 | (my change, flagged to Sam) | 05 | The relapse uses the `pointSmile` pose (19.6 to 22.08) instead of `determined`, so the drift reads as happy before "no, no" snaps back. |

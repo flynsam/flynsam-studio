@@ -42,6 +42,8 @@ const FACE = { x: 545, y: 1000 };
 /** Desk and laptop (bottom centre). */
 const DESK_Y = 1720;
 const LAPTOP = { x: 540, y: 1735, w: 600 };
+/** Zoom origin for the close-ups that keeps the panda's ears in frame. */
+const PANDA_SAFE = { x: 820, y: 1050 };
 
 /** The pose Sam dozes off in (eyes shut with LeadRig's eyelids). */
 const SLEEP_POSE: LeadEmotion = "blank";
@@ -110,6 +112,10 @@ const camera = (t: number) => {
   let rot = 0;
   let dx = 0;
   let dy = 0;
+  // zoom about the face early on; from shot 04 about a point between Sam and the panda,
+  // so the panda (ears included) stays in frame in the close-ups
+  let ox = FACE.x;
+  let oy = FACE.y;
   if (t >= SHOTS[1]) scale = 1.06;
   // shot 02: gentle side-to-side sway with the singing
   if (t >= SHOTS[1] && t < SHOTS[2]) {
@@ -127,8 +133,10 @@ const camera = (t: number) => {
   }
   // shot 04: a punch-in step on every "focus"
   if (t >= SHOTS[3]) {
-    const steps = [1.16, 1.28, 1.4, 1.52];
+    const steps = [1.12, 1.22, 1.32, 1.42];
     scale = 1.06;
+    ox = PANDA_SAFE.x;
+    oy = PANDA_SAFE.y;
     MOMENTS.focus.forEach((f, i) => {
       if (t >= f - 0.04) scale = lerp(t, f - 0.04, f + 0.1, i === 0 ? 1.06 : steps[i - 1], steps[i], ease);
     });
@@ -150,8 +158,22 @@ const camera = (t: number) => {
     }
   }
   // shot 06: slow push into an extreme close-up on the blank face
-  if (t >= SHOTS[5]) scale = lerp(t, SHOTS[5], 26.4, 1.52, 2.35, Easing.bezier(0.45, 0, 0.3, 1));
-  return { scale, rot, dx, dy };
+  if (t >= SHOTS[5]) {
+    const p = Easing.bezier(0.45, 0, 0.3, 1)(Math.min(1, Math.max(0, (t - SHOTS[5]) / (26.4 - SHOTS[5]))));
+    scale = interpolate(p, [0, 1], [1.42, 1.85]);
+    ox = interpolate(p, [0, 1], [PANDA_SAFE.x, 700]);
+    oy = interpolate(p, [0, 1], [PANDA_SAFE.y, FACE.y]);
+  }
+  // shot 07: snap back out to the wide shot for the faceplant
+  if (t >= SHOTS[6]) {
+    scale = lerp(t, SHOTS[6], SHOTS[6] + 0.18, 1.85, 1.0, ease);
+    ox = 540;
+    oy = 1100;
+    const s = shake(t, MOMENTS.faceplant, 0.3, 14);
+    dx += s.x;
+    dy += s.y;
+  }
+  return { scale, rot, dx, dy, ox, oy };
 };
 
 // ---------------------------------------------------------------- layers
@@ -191,8 +213,8 @@ const Sam: React.FC<{ t: number }> = ({ t }) => {
   if (t >= SHOTS[3] && t < SHOTS[4]) {
     for (const f of MOMENTS.focus) dy += Math.max(0, Math.sin(lerp(t, f, f + 0.22, 0, 1) * Math.PI)) * 12;
   }
-  // shot 05: head droops (whole body tilts toward the panda), jerks up once, then a jolt awake
   let lids = 0;
+  // shot 05: head droops (whole body tilts toward the panda), jerks up once, then a jolt awake
   if (t >= SHOTS[4] && t < SHOTS[5]) {
     const d = doze(t);
     lids = d.lids;
@@ -204,6 +226,15 @@ const Sam: React.FC<{ t: number }> = ({ t }) => {
   }
   // shot 06: the slow sag of a brain switching off
   if (t >= SHOTS[5]) dy += lerp(t, 23.5, 26.5, 0, 14);
+  // shot 07: eyes shut, then the head drops onto the desk behind the laptop
+  if (t >= SHOTS[6]) {
+    const f = MOMENTS.faceplant;
+    lids = lerp(t, SHOTS[6] + 0.05, f - 0.05, 0, 1);
+    const fall = lerp(t, f - 0.22, f, 0, 1, Easing.bezier(0.5, 0, 1, 0.6));
+    const bounce = t > f ? Math.sin(Math.min(1, (t - f) / 0.25) * Math.PI) * -18 : 0;
+    dy += fall * 360 + bounce;
+    rot += fall * 3;
+  }
   return (
     <AbsoluteFill style={{ transform: `translate(${dx}px, ${dy}px) rotate(${rot}deg)`, transformOrigin: "540px 1920px" }}>
       <LeadRig pose={pose} anchorX={HEAD.x} anchorY={HEAD.y} headbandPx={HEAD.band} blink={lids} />
@@ -343,6 +374,40 @@ const Zzz: React.FC<{ t: number }> = ({ t }) => {
   );
 };
 
+/** Shot 07: z's rise from behind the laptop after the faceplant. */
+const EndZzz: React.FC<{ t: number }> = ({ t }) => {
+  const start = MOMENTS.faceplant + 0.35;
+  if (t < start) return null;
+  return (
+    <Svg>
+      {[0, 0.45, 0.9, 1.35].map((d, i) => {
+        if (t < start + d) return null;
+        const p = Math.min(1, (t - start - d) / 1.5);
+        const x = 620 + i * 25 + p * 110 + Math.sin(p * 7 + i) * 14;
+        const y = 1300 - p * 330;
+        return (
+          <text
+            key={d}
+            x={x}
+            y={y}
+            fontSize={90 + i * 10 + p * 40}
+            fontWeight={900}
+            fontFamily="'Arial Rounded MT Bold', 'Nunito', sans-serif"
+            fill="#9FD8FF"
+            stroke="#3A221C"
+            strokeWidth={5}
+            paintOrder="stroke"
+            opacity={Math.min(1, p * 5) * (1 - p * 0.7)}
+            transform={`rotate(-12 ${x} ${y})`}
+          >
+            z
+          </text>
+        );
+      })}
+    </Svg>
+  );
+};
+
 /** The room dims to a sleepy blue while Sam dozes. */
 const SleepDim: React.FC<{ t: number }> = ({ t }) => {
   const d = doze(t);
@@ -368,17 +433,18 @@ const Picture: React.FC<{ t: number; frame: number; fps: number }> = ({ t, frame
       <AbsoluteFill
         style={{
           transform: `translate(${cam.dx}px, ${cam.dy}px) rotate(${cam.rot}deg) scale(${cam.scale})`,
-          transformOrigin: `${FACE.x}px ${FACE.y}px`,
+          transformOrigin: `${cam.ox}px ${cam.oy}px`,
         }}
       >
         <Room frame={frame} />
         <Sam t={t} />
         <Svg>
           <Desk y={DESK_Y} />
-          <Laptop x={LAPTOP.x} y={LAPTOP.y} w={LAPTOP.w} glow={glow} shine={shine} />
+          <Laptop x={LAPTOP.x} y={LAPTOP.y + (t > MOMENTS.faceplant && t < MOMENTS.faceplant + 0.2 ? Math.sin(((t - MOMENTS.faceplant) / 0.2) * Math.PI) * 10 : 0)} w={LAPTOP.w} glow={glow} shine={shine} />
         </Svg>
         <SongNotes t={t} />
         <Zzz t={t} />
+        <EndZzz t={t} />
       </AbsoluteFill>
       <PartyLight t={t} />
       <Vignette t={t} />
