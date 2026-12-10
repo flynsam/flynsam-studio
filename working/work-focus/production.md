@@ -14,7 +14,7 @@
 | Language | **English** (spoken and subtitles). No Tenglish layer for this reel. |
 | Script | `scripts/work-focus.md` (v1, **approved** 2026-12-10) |
 | Voice | `public/assets/audio/voice/work-focus/voice-cut-v1.wav` (28.3 s): `raw.mp3` cut at 28.3 s with a 0.4 s fade, nothing else touched. Speech ends about 26.3 s. |
-| Status | All shots built in one go (Sam, 2026-12-10). Revision 3 (Sam's three new poses swapped in): preview v5 and layers-v4 rendered 2026-12-10, waiting for Sam's notes or "push it", waiting for Sam's notes. |
+| Status | All shots built in one go (Sam, 2026-12-10). Revision 3 (Sam's three new poses swapped in): preview v5 and layers-v4 rendered 2026-12-10, approved by Sam ("push it") and merged to main 2026-12-10, waiting for Sam's notes. |
 
 ## B/C. Characters and assets
 
@@ -94,12 +94,12 @@ Times are reel seconds; volume relative (voice = 1.0). Source of truth: `timelin
 
 | Shot | Script | Direction | Audio | Animation | Approval |
 |---|---|---|---|---|---|
-| 01 | Approved | Approved | Approved | Ready for Review | Pending |
-| 02 | Approved | Approved | Approved | Ready for Review | Pending |
-| 03 | Approved | Approved | Approved | Ready for Review | Pending |
-| 04 | Approved | Approved | Approved | Ready for Review | Pending |
-| 05 | Approved | Approved | Approved | Ready for Review | Pending |
-| 06 | Approved | Approved | Approved | Ready for Review | Pending |
+| 01 | Approved | Approved | Approved | Approved | Approved |
+| 02 | Approved | Approved | Approved | Approved | Approved |
+| 03 | Approved | Approved | Approved | Approved | Approved |
+| 04 | Approved | Approved | Approved | Approved | Approved |
+| 05 | Approved | Approved | Approved | Approved | Approved |
+| 06 | Approved | Approved | Approved | Approved | Approved |
 
 ## G. Revision log
 
