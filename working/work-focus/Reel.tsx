@@ -42,7 +42,7 @@ const FACE = { x: 545, y: 1000 };
 /** Desk and laptop (bottom centre). */
 const DESK_Y = 1760;
 // rev 6 (Sam): the laptop sits to the left at an angle, so it never blocks Sam
-const LAPTOP = { x: 175, y: 1775, w: 470, turn: 14 };
+const LAPTOP = { x: 235, y: 1775, w: 470, turn: 48 };
 /** How far Sam's head drops in the faceplant (chin lands just above the desk). */
 const FACEPLANT_DROP = 300;
 /** The panda in the dozing pose (Sam not dropped), screen pixels: whole-panda box centre. */
@@ -440,6 +440,20 @@ const Flash: React.FC<{ t: number; at: number; peak?: number }> = ({ t, at, peak
 
 // ---------------------------------------------------------------- reel
 
+/** The laptop, turned in real perspective so its screen faces Sam (to the right). */
+const LaptopTurned: React.FC<{ glow: number; shine: number; jolt: number }> = ({ glow, shine, jolt }) => (
+  <AbsoluteFill
+    style={{
+      transform: `perspective(1400px) rotateY(${LAPTOP.turn}deg)`,
+      transformOrigin: `${LAPTOP.x}px ${LAPTOP.y}px`,
+    }}
+  >
+    <Svg>
+      <Laptop x={LAPTOP.x} y={LAPTOP.y + jolt} w={LAPTOP.w} glow={glow} shine={shine} />
+    </Svg>
+  </AbsoluteFill>
+);
+
 /** Shot 08: the panda, whole and centred, with a slow push in. */
 const PandaShot: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
   const s = lerp(t, SHOTS[7], REEL_SECONDS, 1.75, 1.95, Easing.linear);
@@ -462,8 +476,8 @@ const PandaShot: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
         <Sam t={t} />
         <Svg>
           <Desk y={DESK_Y} />
-          <Laptop x={LAPTOP.x} y={LAPTOP.y} w={LAPTOP.w} turn={LAPTOP.turn} glow={0.6} />
         </Svg>
+        <LaptopTurned glow={0.6} shine={0} jolt={0} />
       </AbsoluteFill>
       <AbsoluteFill
         style={{ background: "radial-gradient(ellipse at 50% 48%, rgba(40,10,30,0) 50%, rgba(40,10,30,0.35) 100%)" }}
@@ -491,8 +505,8 @@ const Picture: React.FC<{ t: number; frame: number; fps: number }> = ({ t, frame
         <Sam t={t} />
         <Svg>
           <Desk y={DESK_Y} />
-          <Laptop x={LAPTOP.x} y={LAPTOP.y + (t > MOMENTS.faceplant && t < MOMENTS.faceplant + 0.2 ? Math.sin(((t - MOMENTS.faceplant) / 0.2) * Math.PI) * 10 : 0)} w={LAPTOP.w} turn={LAPTOP.turn} glow={glow} shine={shine} />
         </Svg>
+        <LaptopTurned glow={glow} shine={shine} jolt={(t > MOMENTS.faceplant && t < MOMENTS.faceplant + 0.2 ? Math.sin(((t - MOMENTS.faceplant) / 0.2) * Math.PI) * 10 : 0)} />
         <SongNotes t={t} />
         <Zzz t={t} />
         <EndZzz t={t} />

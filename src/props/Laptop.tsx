@@ -15,27 +15,22 @@ export const LAPTOP = {
 };
 
 /**
- * `turn` (degrees) fakes the laptop being turned toward the character: the lid skews and
- * narrows a little, pivoting on its bottom centre. 0 = facing straight at the camera.
+ * To turn the laptop toward a character, wrap it in an HTML layer with a CSS
+ * `perspective(...) rotateY(...)` about (x, y): see LaptopTurned in working/work-focus/Reel.tsx.
  */
-export const Laptop: React.FC<{ x: number; y: number; w?: number; glow?: number; shine?: number; turn?: number }> = ({
+export const Laptop: React.FC<{ x: number; y: number; w?: number; glow?: number; shine?: number }> = ({
   x,
   y,
   w = 560,
   glow = 0.6,
   shine = 0,
-  turn = 0,
 }) => {
   const h = w * 0.66;
   const r = w * 0.07;
   const l = x - w / 2;
   const top = y - h;
-  const turnT =
-    turn !== 0
-      ? `translate(${x},${y}) skewY(${-turn * 0.8}) scale(${1 - Math.abs(turn) / 120},1) rotate(${-turn * 0.3}) translate(${-x},${-y})`
-      : undefined;
   return (
-    <g transform={turnT}>
+    <g>
       {/* screen light spilling over the top edge */}
       <ellipse cx={x} cy={top + 6} rx={w * 0.42} ry={26} fill={LAPTOP.glow} opacity={0.35 * glow} />
       {/* lid */}
