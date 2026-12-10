@@ -121,22 +121,18 @@ export const sfx: [number, SfxId, number, number?][] = [
   [33.14, "special/charge-down-power-off-descend", 0.6, 1.2],
   [33.18, "meme/bone-crack", 0.55],
   [33.24, "special/bass-boom-sub-very-low-long-revererbant-tail", 0.45, 1.5],
-  // 10 the fight
-  [35.75, "special/hard-whoosh", 0.5],
+  // 10-11 the fight and the camera fall (rev 1, Sam): punch and fight hits only, no music
   [36.0, "special/hit-impact", 0.55],
   [36.25, "meme/bamboo-hit", 0.5],
-  [36.55, "special/large-whoosh-2", 0.4],
-  [36.7, "special/low-hit", 0.55],
-  [36.95, "meme/funny-bonk", 0.45],
-  [37.15, "meme/rubber-duck-squeak", 0.3],
-  [37.3, "special/hit-impact", 0.5],
-  [37.55, "meme/bamboo-hit", 0.5],
-  [37.8, "special/low-hit", 0.5],
-  [38.05, "meme/rubber-duck-squeak", 0.3],
-  // 11 the camera falls
+  [36.5, "special/low-hit", 0.55],
+  [36.7, "meme/funny-bonk", 0.45],
+  [36.95, "special/hit-impact", 0.5],
+  [37.15, "meme/bamboo-hit", 0.5],
+  [37.4, "special/low-hit", 0.5],
+  [37.6, "meme/funny-bonk", 0.45],
+  [37.85, "special/hit-impact", 0.5],
+  [38.1, "meme/bamboo-hit", 0.5],
   [38.35, "special/low-impact", 0.9],
-  [38.37, "special/bottle-smash-x3", 0.55, 0.7],
-  [38.9, "special/drop-impact", 0.7],
   [39.45, "special/low-hit", 0.18],
   [39.9, "meme/funny-bonk", 0.12],
   [40.35, "special/low-hit", 0.16],
@@ -155,8 +151,7 @@ export const music: [number, number, string, number, number, number, number][] =
   [17.35, 24.8, "playful-pluck-intro-83bpm-14s.mp3", 6.0, 0.12, 0.25, 0.08],
   // tension under the snap and the taunt, into the switch
   [25.6, 33.14, "driving-minor-groove-123bpm-2m55s.mp3", 0, 0.09, 0.3, 0.05],
-  // the fight; hard stop when the fist hits the lens
-  [33.14, 38.37, "bright-bouncy-game-160bpm-37s.mp3", 0, 0.16, 0, 0.03],
+  // rev 1 (Sam): no music from "Ra ra" to the end, only the fight
 ];
 
 export const at = <T,>(table: [number, T][], t: number): T => {
