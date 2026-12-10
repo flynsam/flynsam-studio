@@ -12,7 +12,6 @@ import {
 import { Room } from "../../src/backgrounds/Room";
 import { LeadRig } from "../../src/characters/LeadRig";
 import { LeadEmotion } from "../../src/characters/lead";
-import { Spider } from "../../src/characters/Spider";
 import { AngerMark, Sparkles, SpeedLines } from "../../src/effects";
 import { FocusMeter } from "../../src/effects/FocusMeter";
 import { MusicNote, NOTE_COLORS } from "../../src/effects/MusicNote";
@@ -44,6 +43,23 @@ const FACE = { x: 545, y: 1000 };
 const DESK_Y = 1720;
 const LAPTOP = { x: 540, y: 1735, w: 600 };
 
+/** The pose Sam dozes off in (eyes shut with LeadRig's eyelids). */
+const SLEEP_POSE: LeadEmotion = "blank";
+
+/** How asleep Sam is in shot 05: lids 0..1 and head droop 0..1.2. */
+const doze = (t: number) => {
+  if (t < MOMENTS.dozeStart || t >= MOMENTS.wake || t < SHOTS[4]) return { lids: 0, droop: 0, on: 0 };
+  const j = MOMENTS.nodJerk;
+  let lids = lerp(t, MOMENTS.dozeStart, 20.3, 0, 1);
+  let droop = lerp(t, MOMENTS.dozeStart, j, 0, 1, Easing.bezier(0.5, 0, 0.8, 1));
+  if (t >= j) {
+    // the classic head-jerk: snaps up, eyes half open, then sinks back deeper
+    droop = t < j + 0.12 ? lerp(t, j, j + 0.12, 1, 0.25, ease) : lerp(t, j + 0.35, 21.9, 0.25, 1.2, Easing.bezier(0.5, 0, 0.7, 1));
+    lids = t < j + 0.1 ? lerp(t, j, j + 0.1, 1, 0.45) : lerp(t, j + 0.4, j + 0.9, 0.45, 1);
+  }
+  return { lids, droop, on: lerp(t, MOMENTS.dozeStart, 20.2, 0, 1) };
+};
+
 const shotOf = (t: number) => {
   let i = 0;
   while (i + 1 < SHOTS.length && t >= SHOTS[i + 1]) i++;
@@ -55,8 +71,8 @@ const poseAt = (t: number): LeadEmotion => {
   if (s === 1) return "determined";
   if (s === 2) return "pointSmile";
   if (s === 3) return "annoyed";
-  // the relapse reads as happy drifting, until "no, no" snaps back to determined
-  if (s === 5 && t >= MOMENTS.relapse + 0.1 && t < MOMENTS.noNo[0]) return "pointSmile";
+  // nodding off (eyes closed with the rig's eyelids), until "no, no" jolts Sam awake
+  if (s === 5 && t < MOMENTS.wake) return SLEEP_POSE;
   if (s === 4 || s === 5) return "determined";
   return "blank";
 };
@@ -122,13 +138,13 @@ const camera = (t: number) => {
       dy += s.y;
     }
   }
-  // shot 05: drifting, the camera wanders with Sam
+  // shot 05: the camera sinks a little with Sam's head, shakes on the wake-up
   if (t >= SHOTS[4] && t < SHOTS[5]) {
-    const amt = lerp(t, 19.4, 20.4, 0, 1) * (1 - lerp(t, 22.05, 22.15, 0, 1));
-    rot = Math.sin((t - 19.4) * 2.6) * 1.8 * amt;
-    dx = Math.sin((t - 19.4) * 2.6) * 18 * amt;
+    const d = doze(t);
+    dy = d.droop * 18;
+    rot = d.droop * 0.8;
     for (const n of MOMENTS.noNo) {
-      const s = shake(t, n, 0.25, 12);
+      const s = shake(t, n, 0.25, n === MOMENTS.noNo[0] ? 18 : 12);
       dx += s.x;
       dy += s.y;
     }
@@ -175,17 +191,22 @@ const Sam: React.FC<{ t: number }> = ({ t }) => {
   if (t >= SHOTS[3] && t < SHOTS[4]) {
     for (const f of MOMENTS.focus) dy += Math.max(0, Math.sin(lerp(t, f, f + 0.22, 0, 1) * Math.PI)) * 12;
   }
-  // shot 05: swaying again, more and more
+  // shot 05: head droops (whole body tilts toward the panda), jerks up once, then a jolt awake
+  let lids = 0;
   if (t >= SHOTS[4] && t < SHOTS[5]) {
-    const amt = lerp(t, 19.4, 21.8, 0, 1) * (1 - lerp(t, 22.05, 22.2, 0, 1));
-    rot = Math.sin((t - 19.4) * 4.2) * 3.4 * amt;
-    dy -= Math.abs(Math.sin((t - 19.4) * 4.2)) * 10 * amt;
+    const d = doze(t);
+    lids = d.lids;
+    rot = d.droop * 5;
+    dy += d.droop * 46;
+    dx += d.droop * 14;
+    const w = MOMENTS.wake;
+    if (t >= w && t < w + 0.3) dy -= Math.sin(((t - w) / 0.3) * Math.PI) * 34;
   }
   // shot 06: the slow sag of a brain switching off
   if (t >= SHOTS[5]) dy += lerp(t, 23.5, 26.5, 0, 14);
   return (
     <AbsoluteFill style={{ transform: `translate(${dx}px, ${dy}px) rotate(${rot}deg)`, transformOrigin: "540px 1920px" }}>
-      <LeadRig pose={pose} anchorX={HEAD.x} anchorY={HEAD.y} headbandPx={HEAD.band} />
+      <LeadRig pose={pose} anchorX={HEAD.x} anchorY={HEAD.y} headbandPx={HEAD.band} blink={lids} />
     </AbsoluteFill>
   );
 };
@@ -249,41 +270,10 @@ const SongNotes: React.FC<{ t: number }> = ({ t }) => {
   );
 };
 
-/** Notes that sneak back in from the frame edges in shot 05, then scatter on "no, no". */
-const SNEAK: (Note & { at: number; fromX: number })[] = MOMENTS.sneakNotes.map((at, i) => ({
-  at,
-  fromX: i % 2 === 0 ? -120 : 1200,
-  x: i % 2 === 0 ? 200 + i * 30 : 880 - i * 30,
-  y: 760 + i * 170,
-  size: 125,
-  color: NOTE_COLORS[(i + 2) % NOTE_COLORS.length],
-  double: i % 2 === 1,
-  seed: i * 2.3,
-}));
-
-const SneakNotes: React.FC<{ t: number }> = ({ t }) => {
-  if (t < MOMENTS.sneakNotes[0] || t >= SHOTS[5]) return null;
-  const scatter = lerp(t, MOMENTS.noNo[0], MOMENTS.noNo[0] + 0.35, 0, 1, Easing.bezier(0.5, 0, 0.9, 0.5));
-  return (
-    <Svg>
-      {SNEAK.map((n, i) => {
-        if (t < n.at) return null;
-        const inP = lerp(t, n.at, n.at + 0.9, 0, 1, ease);
-        const x0 = interpolate(inP, [0, 1], [n.fromX, n.x]);
-        const out = n.fromX < 540 ? -1 : 1;
-        const x = x0 + out * scatter * 900;
-        const y = n.y + Math.sin((t - n.at) * 7 + n.seed) * 16 - scatter * 300;
-        return <MusicNote key={i} x={x} y={y} size={n.size} color={n.color} double={n.double} rot={Math.sin(t * 5 + n.seed) * 12} />;
-      })}
-    </Svg>
-  );
-};
-
-/** Warm "party" light in shot 02 (and a hint of it in the relapse), pulsing on the beat. */
+/** Warm "party" light in shot 02, pulsing on the beat. */
 const PartyLight: React.FC<{ t: number }> = ({ t }) => {
   const on2 = t >= SHOTS[1] && t < SHOTS[2] ? lerp(t, 4.1, 4.8, 0, 1) : 0;
-  const on5 = t >= SHOTS[4] && t < MOMENTS.noNo[0] ? lerp(t, 19.5, 21.5, 0, 0.45) : 0;
-  const amt = Math.max(on2, on5);
+  const amt = on2;
   if (amt <= 0) return null;
   const pulse = 0.6 + 0.4 * beatHop(t);
   return (
@@ -315,48 +305,60 @@ const Vignette: React.FC<{ t: number }> = ({ t }) => {
   );
 };
 
+/** Floating "z"s while Sam dozes (cut dead on the wake-up). */
+const Zzz: React.FC<{ t: number }> = ({ t }) => {
+  if (t < 19.8 || t >= MOMENTS.wake) return null;
+  const zs = [19.8, 20.25, 21.0, 21.4, 21.8];
+  return (
+    <Svg>
+      {zs.map((z, i) => {
+        if (t < z) return null;
+        // the head-jerk pops the first two
+        if (z < MOMENTS.nodJerk && t >= MOMENTS.nodJerk) return null;
+        const p = (t - z) / 1.6;
+        if (p >= 1) return null;
+        const x = 760 + p * 90 + Math.sin(p * 8 + i) * 14;
+        const y = 650 - p * 200;
+        const size = 95 + i * 8 + p * 45;
+        return (
+          <text
+            key={z}
+            x={x}
+            y={y}
+            fontSize={size}
+            fontWeight={900}
+            fontFamily="'Arial Rounded MT Bold', 'Nunito', sans-serif"
+            fill="#9FD8FF"
+            stroke="#3A221C"
+            strokeWidth={5}
+            paintOrder="stroke"
+            opacity={Math.min(1, p * 5) * (1 - p)}
+            transform={`rotate(-12 ${x} ${y})`}
+          >
+            z
+          </text>
+        );
+      })}
+    </Svg>
+  );
+};
+
+/** The room dims to a sleepy blue while Sam dozes. */
+const SleepDim: React.FC<{ t: number }> = ({ t }) => {
+  const d = doze(t);
+  if (d.on <= 0) return null;
+  return <AbsoluteFill style={{ backgroundColor: "rgba(40,40,110,0.22)", opacity: d.on }} />;
+};
+
 const Flash: React.FC<{ t: number; at: number; peak?: number }> = ({ t, at, peak = 0.35 }) => {
   if (t < at || t > at + 0.2) return null;
   return <AbsoluteFill style={{ backgroundColor: "white", opacity: peak * (1 - (t - at) / 0.2) }} />;
-};
-
-// ---------------------------------------------------------------- shot 07: the spider
-
-const SpiderButton: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
-  const drop = lerp(t, MOMENTS.spiderDrop, MOMENTS.spiderDrop + 0.32, 0, 1, Easing.bezier(0.3, 1.4, 0.6, 1));
-  const whip = lerp(t, MOMENTS.whip, MOMENTS.whip + 0.2, 0, 1, Easing.bezier(0.6, 0, 0.4, 1));
-  // before the whip: small, top-right corner. After: centre of frame, big.
-  const x = interpolate(whip, [0, 1], [880, 540]);
-  const yEnd = interpolate(whip, [0, 1], [560, 860]);
-  const y = interpolate(drop, [0, 1], [-260, yEnd]);
-  const size = interpolate(whip, [0, 1], [260, 620]);
-  const sway = Math.sin((t - MOMENTS.spiderDrop) * 9) * 4 * (1 - whip);
-  return (
-    <AbsoluteFill>
-      <Svg>
-        <line x1={x} y1={-20} x2={x} y2={y - size * 0.32} stroke="#FFFFFF" strokeWidth={4} opacity={0.9} />
-      </Svg>
-      <div
-        style={{
-          position: "absolute",
-          left: x - size / 2,
-          top: y - size / 2,
-          transform: `rotate(${sway}deg)`,
-          transformOrigin: "50% 0%",
-        }}
-      >
-        <Spider expression={whip > 0.5 ? "laugh" : "smirk"} t={frame} size={size} />
-      </div>
-    </AbsoluteFill>
-  );
 };
 
 // ---------------------------------------------------------------- reel
 
 const Picture: React.FC<{ t: number; frame: number; fps: number }> = ({ t, frame, fps }) => {
   const cam = camera(t);
-  const whip = t >= MOMENTS.whip ? lerp(t, MOMENTS.whip, MOMENTS.whip + 0.2, 0, 1, Easing.bezier(0.6, 0, 0.4, 1)) : 0;
-  const blur = t >= MOMENTS.whip ? Math.sin(Math.min(1, whip) * Math.PI) * 24 : 0;
   const shine = t >= MOMENTS.shine ? lerp(t, MOMENTS.shine, MOMENTS.shine + 0.7, 0, 1, Easing.linear) : 0;
   const glow = 0.6 + (t >= SHOTS[1] && t < SHOTS[2] ? 0.4 * beatHop(t) : 0);
   // the zone-out drains a little colour
@@ -365,9 +367,8 @@ const Picture: React.FC<{ t: number; frame: number; fps: number }> = ({ t, frame
     <AbsoluteFill style={{ filter: `grayscale(${grey})` }}>
       <AbsoluteFill
         style={{
-          transform: `translate(${cam.dx - whip * 700}px, ${cam.dy}px) rotate(${cam.rot}deg) scale(${cam.scale})`,
+          transform: `translate(${cam.dx}px, ${cam.dy}px) rotate(${cam.rot}deg) scale(${cam.scale})`,
           transformOrigin: `${FACE.x}px ${FACE.y}px`,
-          filter: blur > 0.5 ? `blur(${blur}px)` : undefined,
         }}
       >
         <Room frame={frame} />
@@ -377,7 +378,7 @@ const Picture: React.FC<{ t: number; frame: number; fps: number }> = ({ t, frame
           <Laptop x={LAPTOP.x} y={LAPTOP.y} w={LAPTOP.w} glow={glow} shine={shine} />
         </Svg>
         <SongNotes t={t} />
-        <SneakNotes t={t} />
+        <Zzz t={t} />
       </AbsoluteFill>
       <PartyLight t={t} />
       <Vignette t={t} />
@@ -394,7 +395,9 @@ const Picture: React.FC<{ t: number; frame: number; fps: number }> = ({ t, frame
       {t >= MOMENTS.noes[0] && t < SHOTS[3] && <AngerMark f={Math.round((t - MOMENTS.noes[0]) * fps)} x={800} y={640} size={120} />}
       {t >= MOMENTS.noNo[0] && t < SHOTS[5] && <AngerMark f={Math.round((t - MOMENTS.noNo[0]) * fps)} x={780} y={560} size={100} />}
       {/* the FOCUS meter: screen space, top left */}
-      {t < MOMENTS.whip + 0.1 && (
+      <SleepDim t={t} />
+      <Flash t={t} at={MOMENTS.wake} peak={0.3} />
+      {(
         <Svg>
           <FocusMeter
             x={56}
@@ -405,7 +408,6 @@ const Picture: React.FC<{ t: number; frame: number; fps: number }> = ({ t, frame
           />
         </Svg>
       )}
-      {t >= MOMENTS.spiderDrop && <SpiderButton t={t} frame={frame} />}
     </AbsoluteFill>
   );
 };

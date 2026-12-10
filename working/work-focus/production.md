@@ -8,13 +8,13 @@
 | Concept | Sam sits down to work and loses focus within four seconds. "Work" turns into a song, the song turns into "na na na", and the rest of the reel is Sam chanting "focus" at themself, which gets weaker every time. |
 | Platform | Instagram Reels, YouTube Shorts |
 | Aspect | 9:16, 1080x1920, 30 fps |
-| Duration | about 27.3 s (voice), 28.3 s with the optional spider button |
+| Duration | 27.3 s |
 | Art direction | Flat 2D vector, clean outlines, Sam's half-body art, pink room |
 | Tone | Confident promise, instant collapse, stubborn but weak recovery |
 | Language | **English** (spoken and subtitles). No Tenglish layer for this reel. |
 | Script | `scripts/work-focus.md` (v1, **approved** 2026-12-10) |
 | Voice | `public/assets/audio/voice/work-focus/voice-cut-v1.wav` (28.3 s): `raw.mp3` cut at 28.3 s with a 0.4 s fade, nothing else touched. Speech ends about 26.3 s. |
-| Status | All shots built in one go (Sam, 2026-12-10). Preview v2 and layers-v1 rendered 2026-12-10, waiting for Sam's notes. |
+| Status | All shots built in one go (Sam, 2026-12-10). Revision 1 (no spider, Sam dozes off in shot 05): preview v3 and layers-v2 rendered 2026-12-10, waiting for Sam's notes. |
 
 ## B/C. Characters and assets
 
@@ -40,9 +40,8 @@ Times are reel seconds (= raw recording seconds; the reel starts at 0.00 of `raw
 | 02 | 3.90 to 9.00 | 5.10 | 2, 3 | **"Work, work, work, work... na na na... da da da".** Cut to `pointSmile`. From 4.5 the whole body bounces on the beat of Sam's singing (every syllable burst), music notes pop out of the laptop and float around Sam. Fairy lights blink on the beat, the room gets a warm "party" tint. The FOCUS meter drains fast to nearly empty, flashing red. Camera gently sways side to side. |
 | 03 | 9.00 to 11.30 | 2.30 | 4 | **"No, no, no, no."** Hard cut to `annoyed`, lights snap back to normal, anger mark. A quick side-to-side shake of the whole body on each "no". The notes freeze in the air; one last note bobs **one beat too long**, then they all pop. |
 | 04 | 11.30 to 19.00 | 7.70 | 5 | **"Let's focus. Focus, focus, focus, focus."** `determined`. Each "focus" (about 11.4, 13.3, 15.5, 17.6) is a punch-in step closer, with a faint speed-line ring and a thin vignette closing in. The FOCUS meter ticks up one block per "focus". By 18.8 we're at a tight medium close-up. |
-| 05 | 19.00 to 22.90 | 3.90 | 6 | **The relapse** (sound but no clear words, then "no, no" at about 22.1). Same framing. Sam's body starts swaying again; music notes **sneak back in** from the frame edges one at a time; the meter leaks back down. On the two sharp bursts (22.1, 22.6) the anger mark pops and the notes scatter. |
+| 05 | 19.00 to 22.90 | 3.90 | 6 | **Dozing off** (Sam's revision). From 19.2 Sam's eyes close (the `blank` pose with LeadRig's eyelids), head and body droop toward the panda, the room dims to a sleepy blue and "z"s float up. At 20.7 the classic head-jerk: snaps up, eyes half open, then sinks back deeper. On "no, no" (22.06) Sam jolts awake: flash, shake, anger mark, eyes open, `determined`. |
 | 06 | 22.90 to 27.30 | 4.40 | 7 | **Punchline, "focus... focus" (quiet).** Cut to `blank`. Slow push to an extreme close-up on the blank face as the "focus"es get quieter. The FOCUS meter flickers and drops to **empty**, a tiny "low battery" blink. Hold the stare in the last second (room tone). |
-| 07 | 27.30 to 28.30 | 1.00 | none | **Optional silent button.** The spider drops into frame on its thread, top-right, and waves. Sam doesn't move. Camera whips to the spider. Cut. |
 
 ## AV script
 
@@ -52,9 +51,8 @@ Times are reel seconds (= raw recording seconds; the reel starts at 0.00 of `raw
 | 02 | Sam sings: "Work, work, work, work... na na na... da da da." BGM gets bouncier, small pops on each note. | Pose swaps to point-smile, body bounces on the beat, music notes everywhere, fairy lights blink, meter drains. |
 | 03 | Sam: "No, no, no, no." Music cuts out on the first "no". Record-scratch style hit. | Annoyed, lights snap back, anger mark, notes freeze, one lags, then all pop. |
 | 04 | Sam: "Let's focus. Focus, focus, focus, focus." A whoosh or hit on each "focus", no music. | Determined, punch-in on every "focus", vignette closing in, meter ticks up. |
-| 05 | Sam drifts (no clear words), then "no, no". Faint music creeps back, cut by a hit. | Body sways, notes sneak back in, meter leaks; anger mark and notes scatter on "no, no". |
+| 05 | Sam's sleepy sound, then "no, no". No music. Dream-bubble swell, a small boing on the head-jerk, a whoosh and a vein-pop on the wake-up. | Eyes close, head droops, z's float, room dims; head-jerk; jolt awake with a flash and anger mark. |
 | 06 | Sam, quieter each time: "focus... focus." Then silence. | Blank stare, slow push to extreme close-up, meter drains to empty. |
-| 07 | Silence, one tiny cartoon "boing" on the spider. | Spider drops in and waves, whip pan, cut. |
 
 ## D. Continuity
 
@@ -72,7 +70,7 @@ Times are reel seconds; volume relative (voice = 1.0). Source of truth: `timelin
 
 **Voice:** `voice-cut-v1.wav` from 0.00, untouched, always foreground.
 
-**Music:** `playful-pluck-intro-83bpm-14s.mp3` (Sam's "doorintro"): 0.00 to 9.12 at 0.14, fills out into its groove at about 6 s, right as the "na na na" starts; **hard stop** under the record scratch on the first "no". Comes back faint (0.09, 1.6 s fade-in, from its 6 s mark) for the relapse 19.50 to 22.06, cut dead by "no, no". Silence under the focus chant and the zone-out.
+**Music:** `playful-pluck-intro-83bpm-14s.mp3` (Sam's "doorintro"): 0.00 to 9.12 at 0.14, fills out into its groove at about 6 s, right as the "na na na" starts; **hard stop** under the record scratch on the first "no". Silence under the focus chant, the doze and the zone-out (the relapse music cue was dropped in revision 1).
 
 | Cue | Sound | Start | Vol | Sync |
 |---|---|---|---|---|
@@ -86,11 +84,10 @@ Times are reel seconds; volume relative (voice = 1.0). Source of truth: `timelin
 | S08 | `meme/surprise-pop` | 11.00 | 0.55 | All the notes pop |
 | S09 | `special/hit-impact` | 11.88, 13.34, 15.50, 17.62 | 0.4, 0.5, 0.6, 0.7 | Punch-in on every "focus", growing |
 | S10 | `meme/dream-bubble` | 19.50 | 0.3 | Drifting off again |
-| S11 | `meme/comical-vein-popping-1` + `meme/funny-whoosh` | 22.06 | 0.7, 0.5 | "No, no": anger mark, notes scatter |
+| S10b | `meme/cartoon-boing` | 20.70 | 0.3 | Head-jerk while dozing |
+| S11 | `special/hard-whoosh` + `meme/comical-vein-popping-1` | 22.04, 22.06 | 0.55, 0.7 | Jolt awake on "no, no" |
 | S12 | `meme/camera-whoosh-02` | 22.90 | 0.3 | Slow push into the blank stare |
 | S13 | `special/energy-electric-pulse-power-down` | 25.90 | 0.5 | Meter dies |
-| S14 | `meme/cartoon-boing` | 27.35 | 0.65 | Spider drops in |
-| S15 | `special/hard-whoosh` | 27.78 | 0.6 | Whip to the spider |
 
 ## F. Shot tracker
 
@@ -102,12 +99,12 @@ Times are reel seconds; volume relative (voice = 1.0). Source of truth: `timelin
 | 04 | Approved | Approved | Approved | Ready for Review | Pending |
 | 05 | Approved | Approved | Approved | Ready for Review | Pending |
 | 06 | Approved | Approved | Approved | Ready for Review | Pending |
-| 07 (optional) | Approved | Approved | Approved | Ready for Review | Pending |
 
 ## G. Revision log
 
 | Date | Asked for | Shot | Change |
 |---|---|---|---|
+| 2026-12-10 | "No spider at end; after focus show Sam drifting off into sleep before saying no no, and waking up to say focus focus with blank eyes." | 05, 07 | Shot 07 (spider) removed, reel now 27.3 s (`voice-cut-v2.wav`). Shot 05 rebuilt as dozing off (eyes closed with the rig eyelids, droop, head-jerk, z's, dim) and a jolt awake on "no, no"; shot 06 unchanged (blank eyes on "focus"). Relapse notes and music removed. Subtitle for the doze: "Mmm... mmm...". Preview v3, layers-v2. |
 | 2026-12-10 | "Build all shots in one go" | all | Shots 01 to 07 built together (no per-shot gate, Sam's call for this reel). Defaults kept: spider button in, still face (no mouth or eye animation). Preview v2, layers-v1. |
 | 2026-12-10 | (my change, flagged to Sam) | 05 | The relapse uses the `pointSmile` pose (19.6 to 22.08) instead of `determined`, so the drift reads as happy before "no, no" snaps back. |
 | 2026-12-10 | Script approved. No answers to the two open questions, so defaults were taken: 17 to 23 s treated as Sam drifting off again; the tail trimmed to a 1 s hold (voice ends at about 26.3 s, reel at 27.3 s). | all | Shot list written with those defaults. |

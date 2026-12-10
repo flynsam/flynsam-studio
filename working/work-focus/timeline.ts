@@ -1,16 +1,16 @@
 /**
  * Every timing in the Work Focus reel, in seconds (reel time = time in voice-cut-v1.wav,
- * which is raw.mp3 cut at 28.3 s). Direction and cue sheet: working/work-focus/production.md.
+ * which is raw.mp3 cut at 27.3 s). Direction and cue sheet: working/work-focus/production.md.
  * Syllable times come from an onset map of the recording.
  */
 import type { SfxId } from "../../src/lib/sfx-library";
 
-export const REEL_SECONDS = 28.3;
+export const REEL_SECONDS = 27.3;
 
 /** Spoken in English. text = what Sam says; en = the subtitle (same language here). */
 export type Line = { from: number; to: number; who: "SAM"; text: string; en: string };
 
-export const VOICE = "voice/work-focus/voice-cut-v1.wav";
+export const VOICE = "voice/work-focus/voice-cut-v2.wav";
 
 export const lines: Line[] = [
   { from: 0.3, to: 3.65, who: "SAM", text: "All right, let's sit down and work for some time.", en: "All right. Let's sit down and work for a bit." },
@@ -20,13 +20,13 @@ export const lines: Line[] = [
   { from: 11.4, to: 13.25, who: "SAM", text: "Let's focus.", en: "Let's focus." },
   { from: 13.3, to: 15.45, who: "SAM", text: "Focus, focus.", en: "Focus. Focus." },
   { from: 15.5, to: 19.0, who: "SAM", text: "Focus... focus.", en: "Focus... FOCUS." },
-  { from: 19.5, to: 22.0, who: "SAM", text: "(humming)", en: "♪ Hmm hmm hmm... ♪" },
+  { from: 19.5, to: 22.0, who: "SAM", text: "(dozing off)", en: "Mmm... mmm..." },
   { from: 22.05, to: 22.95, who: "SAM", text: "No, no.", en: "No. No." },
   { from: 23.0, to: 26.4, who: "SAM", text: "Focus... focus...", en: "focus... focus..." },
 ];
 
 /** Shot start times (production.md shot list). Shot n runs until shot n+1 starts. */
-export const SHOTS = [0, 3.9, 9.0, 11.3, 19.0, 22.9, 27.3] as const;
+export const SHOTS = [0, 3.9, 9.0, 11.3, 19.0, 22.9] as const;
 
 /** Sync points used by the picture. */
 export const MOMENTS = {
@@ -36,14 +36,14 @@ export const MOMENTS = {
   noes: [9.16, 9.84, 10.4, 10.98],
   notesPop: 11.0,
   focus: [11.9, 13.36, 15.52, 17.64],
-  relapse: 19.5,
-  sneakNotes: [19.52, 20.32, 20.8, 21.35],
+  /** shot 05: Sam nods off, one head-jerk, sleeps, jolts awake on "no, no" */
+  dozeStart: 19.2,
+  nodJerk: 20.7,
+  wake: 22.06,
   noNo: [22.08, 22.62],
   zoneOut: 22.9,
   quietFocus: [23.0, 24.92, 26.02],
   meterDies: 25.9,
-  spiderDrop: 27.35,
-  whip: 27.8,
 };
 
 /** FOCUS meter level keyframes: [time, level 0..1]. */
@@ -84,12 +84,11 @@ export const sfx: [number, SfxId, number, number?][] = [
   [15.5, "special/hit-impact", 0.6],
   [17.62, "special/hit-impact", 0.7],
   [19.5, "meme/dream-bubble", 0.3],
+  [20.7, "meme/cartoon-boing", 0.3],
+  [22.04, "special/hard-whoosh", 0.55],
   [22.06, "meme/comical-vein-popping-1", 0.7],
-  [22.1, "meme/funny-whoosh", 0.5],
   [22.9, "meme/camera-whoosh-02", 0.3],
   [25.9, "special/energy-electric-pulse-power-down", 0.5],
-  [27.35, "meme/cartoon-boing", 0.65],
-  [27.78, "special/hard-whoosh", 0.6],
 ];
 
 /**
@@ -100,8 +99,6 @@ export const sfx: [number, SfxId, number, number?][] = [
 export const music: [number, number, string, number, number, number, number][] = [
   // hopeful, then grooves with the singing; record-scratch stop on the first "no"
   [0, 9.12, "playful-pluck-intro-83bpm-14s.mp3", 0, 0.14, 0.3, 0.03],
-  // sneaks back in on the relapse, cut by "no, no"
-  [19.5, 22.06, "playful-pluck-intro-83bpm-14s.mp3", 6.0, 0.09, 1.6, 0.03],
 ];
 
 export const lineAt = (t: number) => lines.find((l) => t >= l.from && t < l.to);
