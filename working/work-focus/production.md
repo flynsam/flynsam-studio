@@ -96,13 +96,13 @@ Times are reel seconds; volume relative (voice = 1.0). Source of truth: `timelin
 
 | Shot | Script | Direction | Audio | Animation | Approval |
 |---|---|---|---|---|---|
-| 01 | Approved | Approved | Ready for Review | Ready for Review | Pending |
-| 02 | Approved | Approved | Ready for Review | Ready for Review | Pending |
-| 03 | Approved | Approved | Ready for Review | Ready for Review | Pending |
-| 04 | Approved | Approved | Ready for Review | Ready for Review | Pending |
-| 05 | Approved | Approved | Ready for Review | Ready for Review | Pending |
-| 06 | Approved | Approved | Ready for Review | Ready for Review | Pending |
-| 07 (optional) | Approved | Approved | Ready for Review | Ready for Review | Pending |
+| 01 | Approved | Approved | Approved | Ready for Review | Pending |
+| 02 | Approved | Approved | Approved | Ready for Review | Pending |
+| 03 | Approved | Approved | Approved | Ready for Review | Pending |
+| 04 | Approved | Approved | Approved | Ready for Review | Pending |
+| 05 | Approved | Approved | Approved | Ready for Review | Pending |
+| 06 | Approved | Approved | Approved | Ready for Review | Pending |
+| 07 (optional) | Approved | Approved | Approved | Ready for Review | Pending |
 
 ## G. Revision log
 
