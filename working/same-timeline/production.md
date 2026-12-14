@@ -21,9 +21,9 @@
 **Characters**
 - `lead`: Sam with the red panda on their left shoulder (viewer's right). Still art, no mouth or eye animation; motion comes from camera, body bounce and props.
   - Existing poses: `pointSmile` (01), `teary` (02, sepia flashback), `surprised` (03), `determined` (04), `blank` (06), `smug` (07), `annoyed` (fallback).
-  - **Proposed new shared poses** (prompts in `new-poses.md`; code fallbacks listed so nothing is blocked):
-    - `breathing`: eyes closed, calm smile, hands on chest, panda meditating too. Shot 05. Fallback: `blank` with a slow body rise and fall.
-    - `slapped`: dazed spiral eyes, red paw print on the cheek, glasses crooked, panda smug with its paw still raised. Shots 07 end and 08. Fallback: `surprised` with a code paw-print mark and spinning stars.
+  - **New shared poses added by this reel (Sam's art, 2026-12-14):**
+    - `breathing` (`half-breathing`): eyes closed, calm smile, hands on chest, panda meditating. Shot 05.
+    - `slapped` (`half-slapped`): spiral eyes, crooked glasses, red paw print on her left cheek (viewer's right), drool; panda smug with its paw raised. Shots 07 end and 08.
 - `spider`: not used.
 
 **New shared assets to draw in code** (cute, round, pastel, warm-brown outline)
@@ -46,9 +46,9 @@ Times are script targets; they move to the real recording before animation.
 | 02 | 2.6 to 6.2 | 3.6 | 2 | **PAST.** Quick whip-pan left into a sepia flashback: Sam in `teary`, VHS lines, "▶ REPLAY" top-left, "2015" date stamp bottom-right, a **PAST** tag. On "cringe moment" the image rewinds a step and replays (VHS stutter twice). Handheld wobble. |
 | 03 | 6.2 to 10.2 | 4.0 | 3 | **FUTURE.** Whip-pan right through pink into airport blue-grey. The departure board flips in at the top: FUTURE, BOARDING, GATE ∞. The WorryBlob with suitcase and ticket hurries across, panicking. Sam in `surprised` (shrug) lower in frame, watching it go. **FUTURE** tag. A tiny plane takes off over the board on "boarding lo undi". |
 | 04 | 10.2 to 13.2 | 3.0 | 4 | **The team meeting.** Cut to a three-window video-call grid: PAST (sepia Sam, still replaying) top-left, FUTURE (WorryBlob at the gate) top-right, NOW (Sam `determined`) big in the bottom half. "Hello!" makes the NOW window bounce. The windows are out of sync: PAST stutters, FUTURE runs fast-forward. |
-| 05 | 13.2 to 19.4 | 6.2 | 5 | **Three breaths.** Back to full-frame Sam in the room, `breathing` (fallback `blank`). A BreathRing around Sam inflates on each inhale and deflates on each exhale, counter 1, 2, 3; Sam's body rises and falls with it, the room softens to lavender. Slow push-in across all three breaths. |
+| 05 | 13.2 to 19.4 | 6.2 | 5 | **Three breaths.** Back to full-frame Sam in the room, `breathing`. A BreathRing around Sam inflates on each inhale and deflates on each exhale, counter 1, 2, 3; Sam's body rises and falls with it, the room softens to lavender. Slow push-in across all three breaths. |
 | 06 | 19.4 to 21.6 | 2.2 | 6 | **Didn't work.** Cut back to the three-window grid: nothing has changed (PAST still replaying, FUTURE still boarding). Silent hold about 1 s. On "Work avvaleda?" punch-in on the NOW window to Sam in `blank`, deadpan. |
-| 07 | 21.6 to 26.0 | 4.4 | 7 | **The fix.** Full-frame Sam, `smug`, delivering the line to camera with a slight lean-in. During "okati ichuko" the PandaPaw winds up behind Sam's head on the panda's side (viewer's right). Right after "full present aypothav!" the **slap**: one white impact frame, "SLAP!" Impact word, camera shake, cut to `slapped` (fallback `surprised` + paw print), stars circle Sam's head. |
+| 07 | 21.6 to 26.0 | 4.4 | 7 | **The fix.** Full-frame Sam, `smug`, delivering the line to camera with a slight lean-in. During "okati ichuko" the PandaPaw winds up behind Sam's head on the panda's side (viewer's right). Right after "full present aypothav!" the **slap**: one white impact frame, "SLAP!" Impact word, camera shake, cut to `slapped`, stars circle Sam's head. |
 | 08 | 26.0 to 28.0 | 2.0 | none | **All present.** The PAST and FUTURE windows fly in from the edges and snap onto Sam (sepia and blue flash off), the **ALL PRESENT ✓** tag stamps on. Sam dazed, panda smug. Hold about 1 s so the reel loops. |
 
 ## AV script
@@ -98,4 +98,5 @@ Stage 3, not started.
 
 | Date | Asked for | Shot | Change |
 |---|---|---|---|
+| 2026-12-14 | "Here are the new poses, add it to the folders" (two images) | 05, 07, 08 | Added to the shared library as `breathing` and `slapped` (cut-outs, rig layers, landmarks, headband metrics, `lead.ts`, character.json, README). Code fallbacks dropped. |
 | 2026-12-14 | "Go with option C and run full pipeline" | all | Script option C approved; shot list, AV script and continuity written (stage 2). |

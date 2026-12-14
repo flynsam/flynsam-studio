@@ -18,6 +18,8 @@ export const LEAD_EMOTIONS = {
   focusStrain: "half-focus-strain",
   singing: "half-singing",
   dozing: "half-dozing",
+  breathing: "half-breathing",
+  slapped: "half-slapped",
 } as const;
 
 export type LeadEmotion = keyof typeof LEAD_EMOTIONS;
