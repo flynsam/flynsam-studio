@@ -8,13 +8,13 @@
 | Concept | Your body is in the present, your mind is stuck in a 2015 cringe replay, and your anxiety has already boarded a flight to the future. Sam calls a "team meeting" to get everyone on one timeline, tries three deep breaths, it fails, and the real fix is a slap: the panda delivers it and every timeline snaps into one. |
 | Platform | Instagram Reels, YouTube Shorts |
 | Aspect | 9:16, 1080x1920, 30 fps |
-| Target duration | about 27 s (re-timed to Sam's recording) |
+| Target duration | 28.5 s on script timing (re-timed to Sam's recording) |
 | Art direction | Flat 2D vector, clean warm-brown outlines, Sam's half-body art, pink room. PAST is sepia with VHS lines, FUTURE is airport blue-grey, NOW is the normal pink room. |
 | Tone | Soft wellness-guru calm for two thirds, then slapstick |
 | Language | Tenglish voice (Sam records). Subtitles English, plus an optional Tenglish layer. |
 | Script | `scripts/same-timeline.md`, **option C, approved** 2026-12-14 |
 | Composition | `SameTimeline` (code in `working/same-timeline/`) |
-| Status | Stage 2 (scene direction) ready for Sam's review |
+| Status | All 8 shots built in one go on the **script's target timings** (Sam, 2026-12-14: "run and render everything"). Preview v3 and provisional layers-v1 rendered 2026-12-14. **Waiting on Sam's voice recording**, then re-time to it and export the final layers. |
 
 ## B/C. Characters and assets
 
@@ -48,8 +48,8 @@ Times are script targets; they move to the real recording before animation.
 | 04 | 10.2 to 13.2 | 3.0 | 4 | **The team meeting.** Cut to a three-window video-call grid: PAST (sepia Sam, still replaying) top-left, FUTURE (WorryBlob at the gate) top-right, NOW (Sam `determined`) big in the bottom half. "Hello!" makes the NOW window bounce. The windows are out of sync: PAST stutters, FUTURE runs fast-forward. |
 | 05 | 13.2 to 19.4 | 6.2 | 5 | **Three breaths.** Back to full-frame Sam in the room, `breathing`. A BreathRing around Sam inflates on each inhale and deflates on each exhale, counter 1, 2, 3; Sam's body rises and falls with it, the room softens to lavender. Slow push-in across all three breaths. |
 | 06 | 19.4 to 21.6 | 2.2 | 6 | **Didn't work.** Cut back to the three-window grid: nothing has changed (PAST still replaying, FUTURE still boarding). Silent hold about 1 s. On "Work avvaleda?" punch-in on the NOW window to Sam in `blank`, deadpan. |
-| 07 | 21.6 to 26.0 | 4.4 | 7 | **The fix.** Full-frame Sam, `smug`, delivering the line to camera with a slight lean-in. During "okati ichuko" the PandaPaw winds up behind Sam's head on the panda's side (viewer's right). Right after "full present aypothav!" the **slap**: one white impact frame, "SLAP!" Impact word, camera shake, cut to `slapped`, stars circle Sam's head. |
-| 08 | 26.0 to 28.0 | 2.0 | none | **All present.** The PAST and FUTURE windows fly in from the edges and snap onto Sam (sepia and blue flash off), the **ALL PRESENT ✓** tag stamps on. Sam dazed, panda smug. Hold about 1 s so the reel loops. |
+| 07 | 21.6 to 26.3 | 4.7 | 7 | **The fix.** Full-frame Sam, `smug`, delivering the line to camera with a slight lean-in. During "okati ichuko" the PandaPaw winds up behind Sam's head on the panda's side (viewer's right). Right after "full present aypothav!" the **slap**: one white impact frame, "SLAP!" Impact word, camera shake, cut to `slapped`, stars circle Sam's head. |
+| 08 | 26.3 to 28.5 | 2.2 | none | **All present.** The PAST and FUTURE windows fly in from the edges and snap onto Sam (sepia and blue flash off), the **ALL PRESENT ✓** tag stamps on. Sam dazed, panda smug. Hold about 1 s so the reel loops. |
 
 ## AV script
 
@@ -64,7 +64,7 @@ Times are script targets; they move to the real recording before animation.
 | 07 | Sam: "Ninnu nuvvu okka saari laagi gattiga okati ichuko, full present aypothav!" Wind-up whoosh, then a big slap hit. | Smug Sam, paw winds up, slap: impact frame, shake, dazed pose, stars. |
 | 08 | Snap and ding, tweety-bird stars, silence for the loop. | Windows snap together, ALL PRESENT ✓, dazed Sam, smug panda. |
 
-Exact SFX IDs from the shared library come in stage 3.
+Exact SFX IDs: section E.
 
 ## D. Continuity
 
@@ -74,29 +74,61 @@ Exact SFX IDs from the shared library come in stage 3.
 - **WorryBlob:** same design, suitcase in its right hand, ticket in its left, in 03, 04, 06 and 08.
 - **Background:** pink `Room` for NOW; PAST is the same room in sepia; FUTURE is the airport blue-grey. Lavender tint only in 05.
 - **Tags:** pastel stickers, the same font and size each time; NOW pink, PAST sepia, FUTURE blue, ALL PRESENT green.
-- **Subtitles** at the **top** of the frame (Sam's standing preference), clear of the tags and the departure board (the board sits just below them).
+- **Subtitles** at the **top** of the frame (Sam's standing preference), 300 px down; English big, Tenglish small in previews. The departure board sits just below them (y 690), the VHS REPLAY label at y 730.
+- **Departure board joke:** row 2 reads PRESENT, CANCELLED.
 - **Shot endings and openings:** 01 ends at the pushed-in medium; 02 and 03 open mid-whip from it. 04 and 06 are the same grid layout. 05 ends pushed in; 07 opens at the normal medium. 07 ends on the dazed pose; 08 opens on that exact frame.
 
 ## E. Audio cue sheet
 
-Stage 3, not started.
+Times are reel seconds on the script timing (re-time to the recording). Volume relative (voice = 1.0). Source of truth: `timeline.ts` (`sfx`, `music`). All SFX from the shared library. I can't listen, so levels need Sam's ears.
+
+**Voice:** Sam's recording, not in yet (`VOICE = null`). Natural voice, no pitch shift; soft guru voice for lines 1 to 5, real voice from "Work avvaleda?".
+
+**Music:** `chill-warm-mellow-118bpm-50s.mp3` (Sam's "Time pass"), 0 to 13.3 at 0.07 (the track is loud, -11.6 LUFS), then 13.3 to 19.4 at 0.045 under the breaths, hard out at 19.4 for the silent hold. No music after that, so the slap and the loop land dry.
+
+| Cue | Sound | Start | Vol | Sync |
+|---|---|---|---|---|
+| S01 | `special/g-whoosh` | 0.95 | 0.3 | Ghost peels off left |
+| S02 | `meme/cartoon-run` (1.2 s) | 1.25 | 0.28 | Suitcase rolls off right |
+| S03 | `special/pop` (0.6 s) | 1.9 | 0.45 | NOW tag |
+| S04 | `special/large-whoosh` | 2.5 | 0.55 | Whip-pan to PAST |
+| S05 | `special/pop` | 2.75 | 0.35 | PAST tag |
+| S06 | `meme/record-cratch-rewind` | 4.6 | 0.45 | VHS rewind on "cringe" |
+| S07 | `special/large-whoosh-2` | 6.1 | 0.55 | Whip-pan to FUTURE |
+| S08 | `meme/cartoon-clock` | 6.45 | 0.35 | Board flaps flipping |
+| S09 | `special/pop` | 6.9 | 0.35 | FUTURE tag |
+| S10 | `meme/cartoon-run` (2.2 s) | 7.0 | 0.4 | Worry blob runs for the gate |
+| S11 | `special/spaceship` | 9.0 | 0.35 | Plane takes off |
+| S12 | `special/game-menu-select` (1 s) | 10.2 | 0.4 | Joining the call |
+| S13 | `meme/cartoon-boing` | 10.45 | 0.3 | NOW window bounces on "Hello!" |
+| S14 | `special/anime-shine-2` (1.5 s) | 13.2 | 0.25 | Calm settles |
+| S15 | `special/plus-point` | 14.9, 16.4, 17.9 | 0.25 | Breath counter 1, 2, 3 |
+| S16 | `meme/crickets` (1.1 s) | 19.4 | 0.35 | Nothing changed |
+| S17 | `meme/vine-boom` (1.6 s) | 20.45 | 0.55 | Deadpan punch-in, "Work avvaleda?" |
+| S18 | `special/swoosh-4` | 23.6 | 0.35 | Paw rises behind Sam |
+| S19 | `special/riser-whoosh` | 24.95 | 0.4 | Wind-up |
+| S20 | `special/hit-impact` + `special/low-impact` | 25.7 | 0.9, 0.7 | THE SLAP |
+| S21 | `special/star-point` | 25.95, 26.3 | 0.3, 0.25 | Dizzy stars |
+| S22 | `special/drop-impact` | 26.55, 26.8 | 0.45 | PAST, then FUTURE snap into Sam |
+| S23 | `meme/done-bell` (1.4 s) | 27.05 | 0.4 | ALL PRESENT ✓ stamp |
 
 ## F. Shot tracker
 
 | Shot | Script | Direction | Audio | Animation | Approval |
 |---|---|---|---|---|---|
-| 01 | Approved | Ready for Review | Not Started | Not Started | Pending |
-| 02 | Approved | Ready for Review | Not Started | Not Started | Pending |
-| 03 | Approved | Ready for Review | Not Started | Not Started | Pending |
-| 04 | Approved | Ready for Review | Not Started | Not Started | Pending |
-| 05 | Approved | Ready for Review | Not Started | Not Started | Pending |
-| 06 | Approved | Ready for Review | Not Started | Not Started | Pending |
-| 07 | Approved | Ready for Review | Not Started | Not Started | Pending |
-| 08 | Approved | Ready for Review | Not Started | Not Started | Pending |
+| 01 | Approved | Approved | Ready for Review | Ready for Review | Pending |
+| 02 | Approved | Approved | Ready for Review | Ready for Review | Pending |
+| 03 | Approved | Approved | Ready for Review | Ready for Review | Pending |
+| 04 | Approved | Approved | Ready for Review | Ready for Review | Pending |
+| 05 | Approved | Approved | Ready for Review | Ready for Review | Pending |
+| 06 | Approved | Approved | Ready for Review | Ready for Review | Pending |
+| 07 | Approved | Approved | Ready for Review | Ready for Review | Pending |
+| 08 | Approved | Approved | Ready for Review | Ready for Review | Pending |
 
 ## G. Revision log
 
 | Date | Asked for | Shot | Change |
 |---|---|---|---|
+| 2026-12-14 | "Yeah run and render everything" | all | Stage 3 cue sheet; new shared assets (`TimeTag`, `VhsOverlay`, `BreathRing` in src/effects; `WorryBlob` in src/characters; `DepartureBoard`, `PandaPaw` in src/props); all 8 shots built on the script timing. My calls: English subtitles trimmed for lines 2 and 3 to fit the top; departure board row 2 reads PRESENT CANCELLED; the paw rises from behind Sam's head on the panda's side, swings in front for the slap. Preview v3 (v1, v2 were paw placement fixes), provisional layers-v1 with no voice. |
 | 2026-12-14 | "Here are the new poses, add it to the folders" (two images) | 05, 07, 08 | Added to the shared library as `breathing` and `slapped` (cut-outs, rig layers, landmarks, headband metrics, `lead.ts`, character.json, README). Code fallbacks dropped. |
 | 2026-12-14 | "Go with option C and run full pipeline" | all | Script option C approved; shot list, AV script and continuity written (stage 2). |

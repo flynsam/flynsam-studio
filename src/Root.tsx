@@ -13,6 +13,8 @@ import { FridgeSecretsCaptions, FridgeSecretsReel } from "../working/fridge-secr
 import { FRIDGE_SECONDS } from "../working/fridge-secrets/timeline";
 import { WorkFocusCaptions, WorkFocusReel } from "../working/work-focus/Reel";
 import { REEL_SECONDS as WORK_FOCUS_SECONDS } from "../working/work-focus/timeline";
+import { SameTimelineCaptions, SameTimelineReel } from "../working/same-timeline/Reel";
+import { REEL_SECONDS as SAME_TIMELINE_SECONDS } from "../working/same-timeline/timeline";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -77,6 +79,22 @@ export const RemotionRoot: React.FC = () => {
           component={WorkFocusCaptions}
           defaultProps={{ lang: "en" as const }}
           durationInFrames={seconds(WORK_FOCUS_SECONDS)}
+          fps={FPS}
+          {...VERTICAL}
+        />
+        <Composition
+          id="SameTimeline"
+          component={SameTimelineReel}
+          durationInFrames={seconds(SAME_TIMELINE_SECONDS)}
+          defaultProps={{ showCaptions: false, stem: "mix" as const }}
+          fps={FPS}
+          {...VERTICAL}
+        />
+        <Composition
+          id="SameTimelineCaptions"
+          component={SameTimelineCaptions}
+          defaultProps={{ lang: "en" as const }}
+          durationInFrames={seconds(SAME_TIMELINE_SECONDS)}
           fps={FPS}
           {...VERTICAL}
         />
