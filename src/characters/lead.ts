@@ -35,6 +35,20 @@ const SOURCE = "reference/cutout";
 export const leadPose = (emotion: LeadEmotion) =>
   staticFile(`assets/characters/lead/${SOURCE}/${LEAD_EMOTIONS[emotion]}.png`);
 
+/**
+ * The red panda on its own (no Sam), for beats where it leaves her shoulder.
+ * Front-facing, paws up as if still holding a shoulder, cream belly, tail hanging down.
+ */
+export const PANDA_POSES = {
+  deadpan: "panda-deadpan",
+  uhOh: "panda-uh-oh",
+} as const;
+
+export type PandaPose = keyof typeof PANDA_POSES;
+
+export const pandaPose = (pose: PandaPose) =>
+  staticFile(`assets/characters/lead/${SOURCE}/${PANDA_POSES[pose]}.png`);
+
 export const leadFullBody = () =>
   staticFile(`assets/characters/lead/${SOURCE}/fullbody-front.png`);
 

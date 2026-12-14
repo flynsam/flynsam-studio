@@ -11,22 +11,22 @@
 | Target duration | About 16 s on script timing; re-timed to Sam's recording |
 | Art direction | Flat 2D vector, warm-brown outlines, Sam's half-body art, pink room (`Room.tsx`). Phone insert is a clean close-up on a soft pink blur. |
 | Tone | Relatable cringe comedy, snappy cuts, one hard freeze |
-| Language | **Open:** Tenglish or English (Sam records). English subtitles only, at the top of the frame. |
-| Script | `scripts/awkward-reveal.md`, draft 1, waiting on Sam |
-| Composition | `AwkwardReveal` (to be built in `working/awkward-reveal/`) |
-| Status | Stage 1 (script) and stage 2 draft (shot list) ready for Sam. Nothing animated yet. |
+| Language | Tenglish lines (coordinator default, Sam didn't pick), Sam records. English subtitles only, at the top of the frame. The friend's line is a speech bubble in the picture (English big, Tenglish small), so it has no voice and no subtitle. |
+| Script | `scripts/awkward-reveal.md`, draft 1. Sam: "go ahead and make the reel" (2026-12-14) with the recommended ending and friend. |
+| Composition | `AwkwardReveal` and `AwkwardRevealCaptions` (code in `working/awkward-reveal/`) |
+| Status | All 5 shots built in one go (Sam's preference) on script timing. Preview v1 (720p, SFX and music, no voice yet). **Waiting on Sam's review and voice recording**, then re-time and export layers. |
 
 ## B/C. Characters and assets
 
 **Characters**
 - `lead`: Sam with the red panda on their left shoulder (viewer's right). Still art, no mouth or eye animation.
-  - New shared poses needed (prompts in `new-poses.md`): `laughPoint`, `frozenLaugh`, `awkwardSmile`, `sneakAway`.
-  - New panda-only art: `panda-deadpan`, `panda-uh-oh` (standalone red panda; first panda-only art in the library).
-- **Friend:** proposal is an off-screen chibi hand (Sam's skin tone, round and soft, a different sleeve colour, mint) holding the phone in from frame-left. Line 2 as a deadpan speech bubble from off-screen. Waiting on Sam.
+  - **New shared poses added by this reel (Sam's art, 2026-12-14),** cut out, rigged, in `LEAD_EMOTIONS`: `laughPoint` (01), `frozenLaugh` (02), `awkwardSmile` (03, 04 start), `sneakAway` (04; side view, burgundy phone baked in; drawn with its own head anchor `SNEAK_HEAD`).
+  - **New panda-only art** (Sam's redraw with cream belly; the first pair was rejected as inconsistent): `pandaPose("deadpan")`, `pandaPose("uhOh")`. Shots 04 end and 05.
+- **Friend:** off-screen chibi hand in a mint sleeve (`src/props/FriendHand.tsx`) holding the phone in from frame-left. Line 2 is a deadpan speech bubble from off-screen.
 - `spider`: not used (alternative for the friend).
 
 **New shared assets to draw in code**
-- `src/props/Phone.tsx`: chibi smartphone, pastel pink case, screen states: app glow (seen only from behind in shot 01), lock screen with Sam's selfie wallpaper (a cutout of `pointSmile`), time 9:41.
+- `src/props/Phone.tsx`: chibi smartphone, **burgundy case** (Sam), back with camera bump, front with a lock screen (Sam's `pointSmile` selfie as wallpaper, 9:41), `flip` to turn it round, `wake` to light it.
 - `src/props/FriendHand.tsx`: off-screen friend's hand, mint sleeve, holds and taps the phone.
 - `src/effects/DustPuff.tsx`: cartoon dust cloud left behind by a zip-out exit.
 - Reuse: `Room`, `LeadRig`, `SpeedLines`, `Impact`, `Sparkles`.
@@ -47,16 +47,16 @@
 
 - Friend is always off frame-left; Sam faces and exits to frame-right (away from the friend).
 - Panda on Sam's left shoulder (viewer's right) in every Sam pose; in shot 05 the panda floats at the exact screen spot of that shoulder in shot 04's last frame.
-- The phone has a pastel pink case in every shot (it's Sam's).
+- The phone has the burgundy case in every shot (it's Sam's; matches the phone in the `sneakAway` art).
 - Shot 02 insert cuts back to the exact shot 01 framing.
 - Pink room, same daytime lighting throughout; shot 05 is the empty room.
 
-## E. Audio cue sheet (draft, stage 3 after the script is locked)
+## E. Audio cue sheet (built; exact values in `timeline.ts`)
 
 | Cue | Shot | Type | Library ID | Notes |
 |---|---|---|---|---|
 | S01 | 01 | SFX | `meme/funny-whoosh` | phone slides in |
-| S02 | 01 | SFX, low | `meme/cartoon-laugh` | under Sam's laugh, optional |
+| S02 | 01 | SFX, low | `meme/cartoon-laugh` | under Sam's laugh (0.22, cut at 1.6 s); drop it if Sam's real laugh carries |
 | S03 | 02 | SFX | `meme/record-scratch-stop` | hard cut to the insert, BGM stops |
 | S04 | 02 | SFX | `special/pop` | lock screen lights up |
 | S05 | 02 to 03 | SFX | `meme/crickets` | under the freeze and "Hehe..." |
@@ -65,20 +65,23 @@
 | S08 | 04 | SFX | `meme/cartoon-run` | the zip-out |
 | S09 | 04 | SFX | `special/hard-whoosh` | exit, with the dust puff |
 | S10 | 05 | SFX | `meme/funny-fall` then `meme/funny-bonk` | the drop and off-screen thud |
-| BGM | 01 | Music | a light playful loop from `public/assets/audio/music/` | 0 to 3.5 s only, cut dead by the record scratch, silence after |
+| BGM1 | 01 | Music | `bouncy-happy-groove-118bpm-2m40s` (0.08) | 0 to 3.5 s, cut dead by the record scratch |
+| BGM2 | 04 | Music | `playful-pluck-intro-83bpm-14s` (0.12) | 9.4 to 11.55 s under the "casual" walk-away, cut by the zip. Silence everywhere else |
 
 ## F. Shot tracker
 
 | Shot | Script | Direction | Audio | Animation | Approval |
 |---|---|---|---|---|---|
-| 01 | Ready for Review | Ready for Review | In Progress | Not Started | Pending |
-| 02 | Ready for Review | Ready for Review | In Progress | Not Started | Pending |
-| 03 | Ready for Review | Ready for Review | In Progress | Not Started | Pending |
-| 04 | Ready for Review | Ready for Review | In Progress | Not Started | Pending |
-| 05 | Ready for Review | Ready for Review | In Progress | Not Started | Pending |
+| 01 | Approved | Approved | Ready for Review | Ready for Review | Pending |
+| 02 | Approved | Approved | Ready for Review | Ready for Review | Pending |
+| 03 | Approved | Approved | Ready for Review | Ready for Review | Pending |
+| 04 | Approved | Approved | Ready for Review | Ready for Review | Pending |
+| 05 | Approved | Approved | Ready for Review | Ready for Review | Pending |
 
 ## G. Revision log
 
 | Date | Asked by Sam | Shot | Change |
 |---|---|---|---|
 | 2026-12-14 | New reel from ChatGPT script, adapt to studio | all | Draft 1: ending proposed, friend as off-screen hand, escape as half-body zip-out, 6 new poses listed |
+| 2026-12-14 | Burgundy phone case; 6 poses; "make the reel" | all | Built all 5 shots; phone prop burgundy |
+| 2026-12-14 | "save all the poses to character library", then "dont add the panda one its inconsistent" | 04, 05 | 4 Sam poses in the library; first panda pair pulled; Sam's redrawn panda pair (cream belly) added and used |

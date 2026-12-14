@@ -29,7 +29,17 @@
     "id": "red-panda",
     "displayName": "Panda (name TBD)",
     "placement": "sits on her left shoulder (viewer's right), paws over the shoulder, tail hanging behind",
-    "behaviour": "mirrors her emotion in every reference"
+    "behaviour": "mirrors her emotion in every reference",
+    "poses": {
+      "deadpan": {
+        "file": "reference/cutout/panda-deadpan.png",
+        "note": "Panda alone, front-facing, half-lidded deadpan stare into the camera, paws up, cream belly. Sam's redraw, 2026-12-14 (The Awkward Reveal)."
+      },
+      "uhOh": {
+        "file": "reference/cutout/panda-uh-oh.png",
+        "note": "Panda alone, looking down wide-eyed, sweat drop, tiny 'o' mouth, cream belly, about to fall. Sam's redraw, 2026-12-14 (The Awkward Reveal)."
+      }
+    }
   },
   "emotions": {
     "determined": "reference/cutout/half-determined.png",

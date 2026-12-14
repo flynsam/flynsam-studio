@@ -19,6 +19,8 @@ import { SameTimelineCaptions, SameTimelineReel } from "../working/same-timeline
 import { REEL_SECONDS as SAME_TIMELINE_SECONDS } from "../working/same-timeline/timeline";
 import { ContentDigestionCaptions, ContentDigestionReel } from "../working/content-digestion/Reel";
 import { REEL_SECONDS as CONTENT_DIGESTION_SECONDS } from "../working/content-digestion/timeline";
+import { AwkwardRevealCaptions, AwkwardRevealReel } from "../working/awkward-reveal/Reel";
+import { REEL_SECONDS as AWKWARD_REVEAL_SECONDS } from "../working/awkward-reveal/timeline";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -131,6 +133,22 @@ export const RemotionRoot: React.FC = () => {
           component={ContentDigestionCaptions}
           defaultProps={{ lang: "en" as const }}
           durationInFrames={seconds(CONTENT_DIGESTION_SECONDS)}
+          fps={FPS}
+          {...VERTICAL}
+        />
+        <Composition
+          id="AwkwardReveal"
+          component={AwkwardRevealReel}
+          durationInFrames={seconds(AWKWARD_REVEAL_SECONDS)}
+          defaultProps={{ showCaptions: false, stem: "mix" as const }}
+          fps={FPS}
+          {...VERTICAL}
+        />
+        <Composition
+          id="AwkwardRevealCaptions"
+          component={AwkwardRevealCaptions}
+          defaultProps={{ lang: "en" as const }}
+          durationInFrames={seconds(AWKWARD_REVEAL_SECONDS)}
           fps={FPS}
           {...VERTICAL}
         />
