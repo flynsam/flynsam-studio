@@ -44,7 +44,11 @@
     "singing": "reference/cutout/half-singing.png",
     "dozing": "reference/cutout/half-dozing.png",
     "breathing": "reference/cutout/half-breathing.png",
-    "slapped": "reference/cutout/half-slapped.png"
+    "slapped": "reference/cutout/half-slapped.png",
+    "laughPoint": "reference/cutout/half-laugh-point.png",
+    "frozenLaugh": "reference/cutout/half-frozen-laugh.png",
+    "awkwardSmile": "reference/cutout/half-awkward-smile.png",
+    "sneakAway": "reference/cutout/half-sneak-away.png"
   },
   "fullBody": "reference/fullbody-front.png",
   "poseNotes": {
@@ -52,6 +56,13 @@
     "singing": "Eyes closed, singing into a pen like a mic; panda dances with paws up, two music notes baked in beside it. Added 2026-12-10 (Work Focus).",
     "dozing": "Head drooping, eyes closed, drool; panda pokes her cheek, annoyed, to wake her. Added 2026-12-10 (Work Focus).",
     "breathing": "Eyes closed, calm smile, hands on chest taking a deep breath; panda meditates with eyes closed, paws together. Added 2026-12-14 (Same Timeline).",
-    "slapped": "Dazed after a slap: spiral eyes, crooked glasses, red paw print on her left cheek (viewer's right), mouth open with drool; panda smug, paw raised from the slap. Added 2026-12-14 (Same Timeline)."
+    "slapped": "Dazed after a slap: spiral eyes, crooked glasses, red paw print on her left cheek (viewer's right), mouth open with drool; panda smug, paw raised from the slap. Added 2026-12-14 (Same Timeline).",
+    "laughPoint": "Laughing hard, eyes squeezed shut, tear of laughter, pointing to the viewer's left; panda leans in, curious. Added 2026-12-14 (The Awkward Reveal).",
+    "frozenLaugh": "Laugh frozen mid-way: stiff open mouth, tiny pupils, blue shock lines, sweat drop, pointing arm limp; panda wide-eyed. Added 2026-12-14 (The Awkward Reveal).",
+    "awkwardSmile": "Tiny forced smile, eyes to the viewer's right, hands clasped at chest, sweat drops; panda side-eyes her, judgemental. Added 2026-12-14 (The Awkward Reveal).",
+    "sneakAway": "Side view facing the viewer's right, eyes closed in fake calm, hugging her burgundy phone to her chest; panda sits behind her head (viewer's left) looking back at the viewer, deadpan. No head motion on this pose. Added 2026-12-14 (The Awkward Reveal)."
+  },
+  "props": {
+    "phone": "Sam's phone has a burgundy case (Sam, 2026-12-14). Drawn in src/props/Phone.tsx."
   }
 }

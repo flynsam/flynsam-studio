@@ -375,5 +375,118 @@
    ]
   ],
   "skin": "#FEC9AC"
+ },
+ "half-laugh-point": {
+  "seamY": 700,
+  "panda": [
+   780,
+   470
+  ],
+  "mouth": {
+   "x": 565,
+   "y": 610,
+   "w": 90,
+   "style": "o"
+  },
+  "eyes": [
+   [
+    400,
+    500,
+    50,
+    20
+   ],
+   [
+    650,
+    500,
+    50,
+    20
+   ]
+  ],
+  "skin": "#FECDB5"
+ },
+ "half-frozen-laugh": {
+  "seamY": 700,
+  "panda": [
+   780,
+   540
+  ],
+  "mouth": {
+   "x": 600,
+   "y": 615,
+   "w": 100,
+   "style": "o"
+  },
+  "eyes": [
+   [
+    490,
+    485,
+    40,
+    35
+   ],
+   [
+    690,
+    485,
+    40,
+    35
+   ]
+  ],
+  "skin": "#FECDB5"
+ },
+ "half-awkward-smile": {
+  "seamY": 680,
+  "panda": [
+   830,
+   410
+  ],
+  "mouth": {
+   "x": 600,
+   "y": 635,
+   "w": 50,
+   "style": "smile"
+  },
+  "eyes": [
+   [
+    450,
+    535,
+    50,
+    25
+   ],
+   [
+    720,
+    520,
+    50,
+    25
+   ]
+  ],
+  "skin": "#FEC9AC"
+ },
+ "half-sneak-away": {
+  "seamY": 590,
+  "panda": [
+   1020,
+   1280
+  ],
+  "mouth": {
+   "x": 800,
+   "y": 435,
+   "w": 40,
+   "style": "smile"
+  },
+  "eyes": [
+   [
+    790,
+    385,
+    40,
+    15
+   ],
+   [
+    960,
+    365,
+    25,
+    15
+   ]
+  ],
+  "note": "Side view: the panda sits behind her head (viewer's left), so a head tilt would move it too. Use this pose still, without head motion.",
+  "skin": "#FDCCB3"
  }
 }
