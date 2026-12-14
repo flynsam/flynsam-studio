@@ -17,6 +17,8 @@ import { IntroRemakeCaptions, IntroRemakeReel } from "../working/intro-remake/Re
 import { REEL_SECONDS as INTRO_REMAKE_SECONDS } from "../working/intro-remake/timeline";
 import { SameTimelineCaptions, SameTimelineReel } from "../working/same-timeline/Reel";
 import { REEL_SECONDS as SAME_TIMELINE_SECONDS } from "../working/same-timeline/timeline";
+import { ContentDigestionCaptions, ContentDigestionReel } from "../working/content-digestion/Reel";
+import { REEL_SECONDS as CONTENT_DIGESTION_SECONDS } from "../working/content-digestion/timeline";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -113,6 +115,22 @@ export const RemotionRoot: React.FC = () => {
           component={SameTimelineCaptions}
           defaultProps={{ lang: "en" as const }}
           durationInFrames={seconds(SAME_TIMELINE_SECONDS)}
+          fps={FPS}
+          {...VERTICAL}
+        />
+        <Composition
+          id="ContentDigestion"
+          component={ContentDigestionReel}
+          durationInFrames={seconds(CONTENT_DIGESTION_SECONDS)}
+          defaultProps={{ showCaptions: false, stem: "mix" as const }}
+          fps={FPS}
+          {...VERTICAL}
+        />
+        <Composition
+          id="ContentDigestionCaptions"
+          component={ContentDigestionCaptions}
+          defaultProps={{ lang: "en" as const }}
+          durationInFrames={seconds(CONTENT_DIGESTION_SECONDS)}
           fps={FPS}
           {...VERTICAL}
         />
