@@ -14,7 +14,7 @@
 | Language | Tenglish lines (coordinator default, Sam didn't pick), Sam records. English subtitles only, at the top of the frame. The friend's lines ("Here.", "It's your phone.") are English-only speech bubbles in the picture (rev 1), so they have no voice and no subtitle (removed from the .srt too). |
 | Script | `scripts/awkward-reveal.md`, draft 1. Sam: "go ahead and make the reel" (2026-12-14) with the recommended ending and friend. |
 | Composition | `AwkwardReveal` and `AwkwardRevealCaptions` (code in `working/awkward-reveal/`) |
-| Status | Rev 1 done (wait + "Here." bubble, English-only bubbles); rev 2 desk in front of Sam; preview v3 and layers-v2 exported (voice layer silent until Sam records). All 5 shots built in one go (Sam's preference) on script timing. Preview v1 (720p, SFX and music, no voice yet). **Waiting on Sam's review and voice recording**, then re-time and export layers. |
+| Status | Rev 1 done (wait + "Here." bubble, English-only bubbles); rev 2 desk in front of Sam; rev 3 lock screen shows time only; preview v4 and layers-v3 exported (voice layer silent until Sam records). All 5 shots built in one go (Sam's preference) on script timing. Preview v1 (720p, SFX and music, no voice yet). **Waiting on Sam's review and voice recording**, then re-time and export layers. |
 
 ## B/C. Characters and assets
 
@@ -26,7 +26,7 @@
 - `spider`: not used (alternative for the friend).
 
 **New shared assets to draw in code**
-- `src/props/Phone.tsx`: chibi smartphone, **burgundy case** (Sam), back with camera bump, front with a lock screen (Sam's `pointSmile` selfie as wallpaper, 9:41), `flip` to turn it round, `wake` to light it.
+- `src/props/Phone.tsx`: chibi smartphone, **burgundy case** (Sam), back with camera bump, front with a lock screen (Sam's `pointSmile` selfie as wallpaper, time 9:41 only, no date: rev 3), `flip` to turn it round, `wake` to light it.
 - `src/props/FriendHand.tsx`: off-screen friend's hand, mint sleeve, holds and taps the phone.
 - `src/effects/DustPuff.tsx`: cartoon dust cloud left behind by a zip-out exit.
 - Reuse: `Room`, `LeadRig`, `SpeedLines`, `Impact`, `Sparkles`.
@@ -88,3 +88,4 @@
 | 2026-12-14 | "save all the poses to character library", then "dont add the panda one its inconsistent" | 04, 05 | 4 Sam poses in the library; first panda pair pulled; Sam's redrawn panda pair (cream belly) added and used |
 | 2026-12-14 | "add a wait at the starting before laughing, maybe a dialogue bubble 'here' from friend; only english subtitles in the reel; render layers" | 01, all | +1.5 s at the start: phone in, "Here." bubble, Sam leans in curious, then the laugh; everything after shifted 1.5 s (17.8 s). Bubbles English only. Layers-v1 exported with --subs en |
 | 2026-12-14 | "character is floating in first scene can you add something there" | all room shots | Desk in front of Sam (shared `Desk` prop) in shots 01 to 05; preview v3, layers-v2 |
+| 2026-12-14 | "remove the date from phone screenshot just the time" | 02 | Date removed from the lock screen (`Phone.tsx`); preview v4, layers-v3 |

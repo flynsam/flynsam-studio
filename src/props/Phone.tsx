@@ -7,7 +7,8 @@ import React from "react";
  * Centred on (x, y), 200 x 400 px at s = 1. `side` "back" shows the case and camera
  * bump; "front" shows the screen. `flip` (0..1) squashes it horizontally so the
  * caller can turn it round (show back until 0.5, then front). `wake` (0..1) lights
- * the lock screen up. `wallpaper` is an image URL drawn on the lock screen.
+ * the lock screen up. `wallpaper` is an image URL drawn on the lock screen. The lock
+ * screen shows only the time, no date (Sam, 2026-12-14).
  */
 const LINE = "#3A221C";
 export const PHONE_CASE = "#7A1F2B";
@@ -73,9 +74,6 @@ export const Phone: React.FC<{
               {wallpaper && <image href={wallpaper} x={-W / 2 - 22} y={-H / 2 + 120} width={W + 44} height={(W + 44) * 1.11} preserveAspectRatio="xMidYMin meet" />}
               <text x={0} y={-H / 2 + 92} textAnchor="middle" fontFamily="'Arial Rounded MT Bold', 'Nunito', sans-serif" fontWeight={800} fontSize={56} fill="#FFFFFF" stroke={LINE} strokeWidth={2} paintOrder="stroke">
                 {time}
-              </text>
-              <text x={0} y={-H / 2 + 118} textAnchor="middle" fontFamily="'Arial Rounded MT Bold', 'Nunito', sans-serif" fontWeight={700} fontSize={17} fill="#FFFFFF" stroke={LINE} strokeWidth={1} paintOrder="stroke">
-                Monday, 14 December
               </text>
             </g>
             {/* dynamic island */}
