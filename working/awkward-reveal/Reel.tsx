@@ -18,7 +18,13 @@ import { LayerProps, Stem, plays } from "../../src/lib/layers";
 import { sfx as sfxFile } from "../../src/lib/sfx-library";
 import { FriendHand } from "../../src/props/FriendHand";
 import { Phone } from "../../src/props/Phone";
-import { MOMENTS, REEL_SECONDS, SHOTS, VOICE, lineAt, lines, music, sfx } from "./timeline";
+import { Line, MOMENTS, REEL_SECONDS, SHOTS, VOICE, lineAt, lines, music, sfx } from "./timeline";
+
+const lineWith = (en: string) => lines.find((l) => l.en === en) as Line;
+const HERE = lineWith("Here.");
+const ROAST = lines.find((l) => l.who === "SAM") as Line;
+const YOUR_PHONE = lineWith("It's your phone.");
+const HEHE = lineWith("hehe...");
 
 /**
  * The Awkward Reveal. Script: scripts/awkward-reveal.md. Shot list, continuity and
@@ -154,21 +160,19 @@ const LaughMarks: React.FC<{ t: number; from: number; to: number }> = ({ t, from
   );
 };
 
-/** Deadpan speech bubble from the off-screen friend (English big, Tenglish small). */
-const Bubble: React.FC<{ t: number; from: number; to: number; en: string; te: string }> = ({ t, from, to, en, te }) => {
+/** Deadpan speech bubble from the off-screen friend. English only (Sam, rev 1). */
+const Bubble: React.FC<{ t: number; line: Line }> = ({ t, line }) => {
+  const { from, to, en } = line;
   if (t < from || t >= to) return null;
   const s = interpolate(t - from, [0, 0.1, 0.16], [0.6, 1.06, 1], clamp);
   return (
     <AbsoluteFill style={{ transform: `scale(${s})`, transformOrigin: "60px 560px" }}>
       <Svg>
         <path d="M150,470 L0,560 L210,520 Z" fill="#FFFFFF" stroke="#3A221C" strokeWidth={8} strokeLinejoin="round" />
-        <rect x={130} y={330} width={640} height={210} rx={60} fill="#FFFFFF" stroke="#3A221C" strokeWidth={8} />
+        <rect x={120} y={330} width={720} height={210} rx={60} fill="#FFFFFF" stroke="#3A221C" strokeWidth={8} />
         <path d="M152,470 L40,546 L214,516" fill="#FFFFFF" />
-        <text x={450} y={430} textAnchor="middle" fontFamily="'Arial Rounded MT Bold', 'Nunito', sans-serif" fontWeight={900} fontSize={68} fill="#3A221C">
+        <text x={480} y={458} textAnchor="middle" fontFamily="'Arial Rounded MT Bold', 'Nunito', sans-serif" fontWeight={900} fontSize={66} fill="#3A221C">
           {en}
-        </text>
-        <text x={450} y={495} textAnchor="middle" fontFamily="'Arial Rounded MT Bold', 'Nunito', sans-serif" fontWeight={700} fontSize={38} fill="#8A5A50">
-          {te}
         </text>
       </Svg>
     </AbsoluteFill>
@@ -208,7 +212,8 @@ const FreezeLines: React.FC<{ t: number; at: number }> = ({ t, at }) => {
 /** 01 The roast: the phone slides in, Sam leans in, then bursts out laughing and points. */
 const Shot01: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
   const handIn = lerp(t, MOMENTS.phoneIn, MOMENTS.phoneIn + 0.3, -420, 0, ease);
-  const lean = lerp(t, 0.1, MOMENTS.laugh, 0, -18, ease);
+  // rev 1: a beat of waiting first; Sam leans in, curious, while the friend says "Here."
+  const lean = lerp(t, 0.4, MOMENTS.laugh, 0, -18, ease);
   const laughing = t >= MOMENTS.laugh;
   // the laugh: whole-body shake, decaying a little between bursts
   const burst = laughing ? 0.6 + 0.4 * Math.abs(Math.sin((t - MOMENTS.laugh) * 2.4)) : 0;
@@ -222,7 +227,8 @@ const Shot01: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
       <Room frame={frame} />
       <Sam pose={laughing ? "laughPoint" : "surprised"} t={t} dx={lean} dy={dy} rot={rot} scale={pop} />
       <HeldPhone dx={handIn} />
-      <LaughMarks t={t} from={MOMENTS.laugh + 0.1} to={3.3} />
+      <LaughMarks t={t} from={MOMENTS.laugh + 0.1} to={ROAST.to} />
+      <Bubble t={t} line={HERE} />
     </Cam>
   );
 };
@@ -256,7 +262,7 @@ const Shot02: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
             <circle cx={P.x + 100 * P.s + 10} cy={P.y - 64 * P.s} r={36} fill="none" stroke="#FFFFFF" strokeWidth={8} opacity={0.9} />
           )}
         </Svg>
-        <Bubble t={t} from={lines[1].from} to={lines[1].to} en={lines[1].en} te={lines[1].text} />
+        <Bubble t={t} line={YOUR_PHONE} />
       </Cam>
     );
   }
@@ -276,7 +282,7 @@ const Shot02: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
 const Shot03: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
   const z = lerp(t, SHOTS[2], SHOTS[3], 1.28, 1.42, (x) => x);
   // a tiny shrug on "Hehe..."
-  const shrug = interpolate(t, [lines[2].from, lines[2].from + 0.15, lines[2].from + 0.45], [0, -14, 0], clamp);
+  const shrug = interpolate(t, [HEHE.from, HEHE.from + 0.15, HEHE.from + 0.45], [0, -14, 0], clamp);
   return (
     <Cam z={z} ox={900} oy={1000}>
       <Room frame={frame} />

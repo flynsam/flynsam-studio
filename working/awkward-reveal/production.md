@@ -8,13 +8,13 @@
 | Concept | Sam roasts a friend for using a cringe app. Deadpan: "It's your phone." Sam freezes, forces a smile, says "Anyway..." and flees so fast the red panda is left floating in mid-air, where it judges us and then falls. |
 | Platform | Instagram Reels, YouTube Shorts |
 | Aspect | 9:16, 1080x1920, 30 fps |
-| Target duration | About 16 s on script timing; re-timed to Sam's recording |
+| Target duration | 17.8 s on script timing (rev 1); re-timed to Sam's recording |
 | Art direction | Flat 2D vector, warm-brown outlines, Sam's half-body art, pink room (`Room.tsx`). Phone insert is a clean close-up on a soft pink blur. |
 | Tone | Relatable cringe comedy, snappy cuts, one hard freeze |
-| Language | Tenglish lines (coordinator default, Sam didn't pick), Sam records. English subtitles only, at the top of the frame. The friend's line is a speech bubble in the picture (English big, Tenglish small), so it has no voice and no subtitle. |
+| Language | Tenglish lines (coordinator default, Sam didn't pick), Sam records. English subtitles only, at the top of the frame. The friend's lines ("Here.", "It's your phone.") are English-only speech bubbles in the picture (rev 1), so they have no voice and no subtitle (removed from the .srt too). |
 | Script | `scripts/awkward-reveal.md`, draft 1. Sam: "go ahead and make the reel" (2026-12-14) with the recommended ending and friend. |
 | Composition | `AwkwardReveal` and `AwkwardRevealCaptions` (code in `working/awkward-reveal/`) |
-| Status | All 5 shots built in one go (Sam's preference) on script timing. Preview v1 (720p, SFX and music, no voice yet). **Waiting on Sam's review and voice recording**, then re-time and export layers. |
+| Status | Rev 1 done (wait + "Here." bubble, English-only bubbles); preview v2 and layers-v1 exported (voice layer silent until Sam records). All 5 shots built in one go (Sam's preference) on script timing. Preview v1 (720p, SFX and music, no voice yet). **Waiting on Sam's review and voice recording**, then re-time and export layers. |
 
 ## B/C. Characters and assets
 
@@ -85,3 +85,4 @@
 | 2026-12-14 | New reel from ChatGPT script, adapt to studio | all | Draft 1: ending proposed, friend as off-screen hand, escape as half-body zip-out, 6 new poses listed |
 | 2026-12-14 | Burgundy phone case; 6 poses; "make the reel" | all | Built all 5 shots; phone prop burgundy |
 | 2026-12-14 | "save all the poses to character library", then "dont add the panda one its inconsistent" | 04, 05 | 4 Sam poses in the library; first panda pair pulled; Sam's redrawn panda pair (cream belly) added and used |
+| 2026-12-14 | "add a wait at the starting before laughing, maybe a dialogue bubble 'here' from friend; only english subtitles in the reel; render layers" | 01, all | +1.5 s at the start: phone in, "Here." bubble, Sam leans in curious, then the laugh; everything after shifted 1.5 s (17.8 s). Bubbles English only. Layers-v1 exported with --subs en |
