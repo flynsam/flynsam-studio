@@ -17,6 +17,7 @@ import { DustPuff } from "../../src/effects/DustPuff";
 import { LayerProps, Stem, plays } from "../../src/lib/layers";
 import { sfx as sfxFile } from "../../src/lib/sfx-library";
 import { FriendHand } from "../../src/props/FriendHand";
+import { Desk } from "../../src/props/Laptop";
 import { Phone } from "../../src/props/Phone";
 import { Line, MOMENTS, REEL_SECONDS, SHOTS, VOICE, lineAt, lines, music, sfx } from "./timeline";
 
@@ -50,6 +51,16 @@ const SNEAK_HEAD = { x: 513, y: 775, band: 265 };
 const HELD = { x: 125, y: 1080, s: 0.62, rot: 12 };
 /** Where the panda sits in the `sneakAway` pose (head centre, screen px, before walking). */
 const SNEAK_PANDA = { x: 414, y: 1267 };
+/**
+ * Rev 2 (Sam: "character is floating"): a desk in front of Sam hides the bottom
+ * edge of the half-body art, in every shot of the room.
+ */
+const DESK_Y = 1640;
+const FrontDesk: React.FC = () => (
+  <Svg>
+    <Desk y={DESK_Y} />
+  </Svg>
+);
 /** How far Sam walks before the zip (two steps). */
 const STEP = 110;
 
@@ -226,6 +237,7 @@ const Shot01: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
     <Cam z={z} ox={1000} oy={1150}>
       <Room frame={frame} />
       <Sam pose={laughing ? "laughPoint" : "surprised"} t={t} dx={lean} dy={dy} rot={rot} scale={pop} />
+      <FrontDesk />
       <HeldPhone dx={handIn} />
       <LaughMarks t={t} from={MOMENTS.laugh + 0.1} to={ROAST.to} />
       <Bubble t={t} line={HERE} />
@@ -272,6 +284,7 @@ const Shot02: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
     <Cam z={z} ox={620} oy={1000}>
       <Room frame={frame} />
       <Sam pose="frozenLaugh" t={0} />
+      <FrontDesk />
       <HeldPhone />
       <FreezeLines t={t} at={MOMENTS.frozen} />
     </Cam>
@@ -287,6 +300,7 @@ const Shot03: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
     <Cam z={z} ox={900} oy={1000}>
       <Room frame={frame} />
       <Sam pose="awkwardSmile" t={t} dx={-80} dy={shrug} />
+      <FrontDesk />
     </Cam>
   );
 };
@@ -326,6 +340,7 @@ const Shot04: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
       {turned && !gone && (
         <Sam pose="sneakAway" t={t} head={SNEAK_HEAD} dx={walk + zp} dy={bob} sx={stretch * turnPop} blur={blur} />
       )}
+      <FrontDesk />
       {t >= MOMENTS.zip && <FloatingPanda t={t} x={panda.x} y={panda.y} />}
       <Svg>
         <DustPuff f={zipFrame} cx={panda.x + 40} cy={panda.y + 120} dir={1} s={1.3} />
@@ -379,6 +394,7 @@ const Shot05: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
   return (
     <Cam z={z} ox={panda.x} oy={panda.y + 60} dx={kick.x} dy={kick.y}>
       <Room frame={frame} />
+      <FrontDesk />
       <FloatingPanda t={t} x={panda.x + wiggle} y={panda.y} art={uhOh ? "uhOh" : "deadpan"} rot={headShake} dy={fall} />
     </Cam>
   );

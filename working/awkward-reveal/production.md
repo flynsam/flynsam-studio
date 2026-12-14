@@ -14,7 +14,7 @@
 | Language | Tenglish lines (coordinator default, Sam didn't pick), Sam records. English subtitles only, at the top of the frame. The friend's lines ("Here.", "It's your phone.") are English-only speech bubbles in the picture (rev 1), so they have no voice and no subtitle (removed from the .srt too). |
 | Script | `scripts/awkward-reveal.md`, draft 1. Sam: "go ahead and make the reel" (2026-12-14) with the recommended ending and friend. |
 | Composition | `AwkwardReveal` and `AwkwardRevealCaptions` (code in `working/awkward-reveal/`) |
-| Status | Rev 1 done (wait + "Here." bubble, English-only bubbles); preview v2 and layers-v1 exported (voice layer silent until Sam records). All 5 shots built in one go (Sam's preference) on script timing. Preview v1 (720p, SFX and music, no voice yet). **Waiting on Sam's review and voice recording**, then re-time and export layers. |
+| Status | Rev 1 done (wait + "Here." bubble, English-only bubbles); rev 2 desk in front of Sam; preview v3 and layers-v2 exported (voice layer silent until Sam records). All 5 shots built in one go (Sam's preference) on script timing. Preview v1 (720p, SFX and music, no voice yet). **Waiting on Sam's review and voice recording**, then re-time and export layers. |
 
 ## B/C. Characters and assets
 
@@ -50,6 +50,7 @@
 - The phone has the burgundy case in every shot (it's Sam's; matches the phone in the `sneakAway` art).
 - Shot 02 insert cuts back to the exact shot 01 framing.
 - Pink room, same daytime lighting throughout; shot 05 is the empty room.
+- Rev 2: a light-wood desk (`Desk`, y 1640) sits in front of Sam in every room shot, so the half-body art never floats. It stays in shot 05 under the floating panda.
 
 ## E. Audio cue sheet (built; exact values in `timeline.ts`)
 
@@ -86,3 +87,4 @@
 | 2026-12-14 | Burgundy phone case; 6 poses; "make the reel" | all | Built all 5 shots; phone prop burgundy |
 | 2026-12-14 | "save all the poses to character library", then "dont add the panda one its inconsistent" | 04, 05 | 4 Sam poses in the library; first panda pair pulled; Sam's redrawn panda pair (cream belly) added and used |
 | 2026-12-14 | "add a wait at the starting before laughing, maybe a dialogue bubble 'here' from friend; only english subtitles in the reel; render layers" | 01, all | +1.5 s at the start: phone in, "Here." bubble, Sam leans in curious, then the laugh; everything after shifted 1.5 s (17.8 s). Bubbles English only. Layers-v1 exported with --subs en |
+| 2026-12-14 | "character is floating in first scene can you add something there" | all room shots | Desk in front of Sam (shared `Desk` prop) in shots 01 to 05; preview v3, layers-v2 |
