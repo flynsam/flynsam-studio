@@ -12,14 +12,14 @@ import {
 import { Room } from "../../src/backgrounds/Room";
 import { LeadRig } from "../../src/characters/LeadRig";
 import { LeadEmotion } from "../../src/characters/lead";
-import { Suitcase, WorryBlob } from "../../src/characters/WorryBlob";
+import { WorryBlob } from "../../src/characters/WorryBlob";
 import { Impact, Sparkles, SpeedLines, Star4 } from "../../src/effects";
 import { BreathRing } from "../../src/effects/BreathRing";
+import { RainCloud } from "../../src/effects/RainCloud";
 import { TAG_COLORS, TimeTag } from "../../src/effects/TimeTag";
 import { SEPIA, VhsOverlay } from "../../src/effects/VhsOverlay";
 import { LayerProps, Stem, plays } from "../../src/lib/layers";
 import { sfx as sfxFile } from "../../src/lib/sfx-library";
-import { DepartureBoard } from "../../src/props/DepartureBoard";
 import { PandaPaw } from "../../src/props/PandaPaw";
 import { BREATH, MOMENTS, REEL_SECONDS, SHOTS, VOICE, lineAt, music, sfx } from "./timeline";
 
@@ -40,8 +40,6 @@ const lerp = (t: number, a: number, b: number, from: number, to: number, e = eas
 
 /** The medium shot: where Sam's headband sits (same in every NOW shot, continuity D). */
 const HEAD = { x: 560, y: 720, band: 520 };
-/** In the airport Sam stands lower, so the departures board fits above. */
-const HEAD_FUTURE = { x: 560, y: 1060, band: 440 };
 /** Zoom origin that keeps both Sam and the panda (ears included) in frame. */
 const PANDA_SAFE = { x: 760, y: 1080 };
 /** Where the panda's paw print lands on Sam's cheek in the `slapped` pose (screen px). */
@@ -129,87 +127,68 @@ const PastScene: React.FC<{ t: number; frame: number; glitch?: number; labelY?: 
   </AbsoluteFill>
 );
 
-/** The airport backdrop: blue-grey terminal, big window onto the runway. */
-const Terminal: React.FC<{ t: number; plane?: number }> = ({ t, plane = -1 }) => (
+/** The cold, dim version of the room for the FUTURE (rev 2: "my anxiety is fearing the future"). */
+const COLD = "saturate(0.55) hue-rotate(195deg) brightness(0.78) contrast(1.05)";
+
+/** Lightning flicker inside the worry cloud: two quick pulses every 2.4 s. */
+const cloudFlash = (t: number) => {
+  const p = (t + 0.7) % 2.4;
+  if (p < 0.08) return 1 - p / 0.08;
+  if (p > 0.16 && p < 0.26) return 0.7 * (1 - (p - 0.16) / 0.1);
+  return 0;
+};
+
+/** Question marks drifting up around Sam. */
+const Worries: React.FC<{ t: number }> = ({ t }) => (
   <Svg>
-    <defs>
-      <linearGradient id="term-wall" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stopColor="#E3EAF3" />
-        <stop offset="1" stopColor="#C9D6E5" />
-      </linearGradient>
-      <linearGradient id="term-sky" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stopColor="#9FCBEF" />
-        <stop offset="1" stopColor="#DDF0FB" />
-      </linearGradient>
-    </defs>
-    <rect width="1080" height="1920" fill="url(#term-wall)" />
-    {/* the window wall */}
-    <rect x={-20} y={930} width={1120} height={560} fill="url(#term-sky)" stroke="#3A221C" strokeWidth={8} />
-    <ellipse cx={240} cy={1060} rx={110} ry={34} fill="#FFFFFF" opacity={0.9} />
-    <ellipse cx={850} cy={1010} rx={140} ry={40} fill="#FFFFFF" opacity={0.85} />
-    <rect x={-20} y={1390} width={1120} height={100} fill="#8E9AAE" />
-    <rect x={-20} y={1432} width={1120} height={10} fill="#FFFFFF" strokeDasharray="60 40" opacity={0.8} />
-    {[0, 270, 540, 810, 1080].map((x) => (
-      <rect key={x} x={x - 9} y={930} width={18} height={560} fill="#7E8BA0" stroke="#3A221C" strokeWidth={5} />
-    ))}
-    {/* the plane takes off, right and up (to the future) */}
-    {plane >= 0 && plane <= 1 && (
-      <g transform={`translate(${interpolate(plane, [0, 1], [380, 1250])},${interpolate(plane, [0, 1], [1360, 900])}) rotate(-14) scale(1.1)`}>
-        <path d="M-90,0 Q-90,-22 -60,-22 L70,-22 Q100,-22 110,0 Q100,16 70,16 L-60,16 Q-90,16 -90,0 Z" fill="#FFFFFF" stroke="#3A221C" strokeWidth={5} />
-        <path d="M-10,-6 L-40,-62 L-14,-62 L28,-6 Z" fill="#FF9FB5" stroke="#3A221C" strokeWidth={5} />
-        <path d="M-78,-20 L-96,-56 L-74,-56 L-52,-20 Z" fill="#FF9FB5" stroke="#3A221C" strokeWidth={5} />
-        {[-30, 0, 30, 60].map((x) => (
-          <circle key={x} cx={x} cy={-4} r={6} fill="#9FD8FF" stroke="#3A221C" strokeWidth={3} />
-        ))}
-      </g>
-    )}
-    {/* floor */}
-    <rect x={-20} y={1490} width={1120} height={450} fill="#B8C4D4" />
-    {Array.from({ length: 12 }, (_, i) => (
-      <line key={i} x1={i * 100 - 40} y1={1490} x2={i * 140 - 300} y2={1920} stroke="#A3B0C2" strokeWidth={5} />
-    ))}
-    <line x1={-20} y1={1490} x2={1100} y2={1490} stroke="#3A221C" strokeWidth={6} />
-    {/* little ceiling light glints */}
-    {[150, 540, 930].map((x, i) => (
-      <circle key={x} cx={x} cy={110} r={22} fill="#FFF4C2" opacity={0.6 + 0.3 * Math.sin(t * 3 + i)} />
-    ))}
+    {[
+      [170, 1180, 0],
+      [930, 1080, 0.6],
+      [240, 860, 1.2],
+      [880, 1420, 1.8],
+    ].map(([x, y, d], i) => {
+      const p = ((t + d) % 2.4) / 2.4;
+      return (
+        <text
+          key={i}
+          x={x + Math.sin((t + d) * 2) * 14}
+          y={y - p * 160}
+          textAnchor="middle"
+          fontFamily="'Arial Rounded MT Bold', 'Nunito', sans-serif"
+          fontWeight={900}
+          fontSize={110 + i * 10}
+          fill="#C9D6F2"
+          stroke="#3A221C"
+          strokeWidth={6}
+          paintOrder="stroke"
+          opacity={Math.min(1, p * 4) * (1 - p)}
+          transform={`rotate(${i % 2 ? 12 : -12} ${x} ${y})`}
+        >
+          ?
+        </text>
+      );
+    })}
   </Svg>
 );
 
-const BOARD_ROWS: [string, string, string][] = [
-  ["FUTURE", "BOARDING", "G∞"],
-  ["PRESENT", "CANCELLED", "--"],
-];
-
-/** FUTURE, shot 03: board up top, Sam watching the anxiety run for the gate. */
-const FutureScene: React.FC<{ t: number }> = ({ t }) => {
-  const [r0, r1] = MOMENTS.blobRun;
-  const run = lerp(t, r0, r1, 0, 1, Easing.linear);
-  const blobX = interpolate(run, [0, 1], [-220, 1320]);
-  const plane = t >= MOMENTS.plane ? (t - MOMENTS.plane) / 1.4 : -1;
-  return (
-    <AbsoluteFill>
-      <Terminal t={t} plane={plane} />
-      <Svg>
-        <DepartureBoard x={60} y={690} w={960} t={t} flipAt={MOMENTS.boardFlip} rows={BOARD_ROWS} />
-      </Svg>
-      <Sam pose="surprised" t={t} head={HEAD_FUTURE} />
-      {t >= r0 && t < r1 + 0.1 && (
-        <Svg>
-          <WorryBlob x={blobX} y={1880} t={t} s={1.15} run={2.6} face={1} />
-        </Svg>
-      )}
-    </AbsoluteFill>
-  );
-};
-
-/** FUTURE as seen in the meeting grid: the anxiety at the gate, panicking, in fast-forward. */
-const GateScene: React.FC<{ t: number }> = ({ t }) => (
+/**
+ * FUTURE (rev 2): the room gone cold and dim, Sam stressed (`focusStrain`) under a
+ * little rain cloud, and the anxiety (the worry blob) trembling at Sam's side,
+ * staring ahead. Serious, no jokes. The same scene plays in the grid and shot 08.
+ */
+const FutureScene: React.FC<{ t: number; frame: number }> = ({ t, frame }) => (
   <AbsoluteFill>
-    <Terminal t={t * 2} />
+    <AbsoluteFill style={{ filter: COLD }}>
+      <Room frame={frame} />
+    </AbsoluteFill>
+    <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 55%, rgba(20,24,50,0) 40%, rgba(20,24,50,0.55) 100%)" }} />
+    <Worries t={t} />
+    <AbsoluteFill style={{ filter: "saturate(0.8) brightness(0.92)" }}>
+      <Sam pose="focusStrain" t={t} />
+    </AbsoluteFill>
     <Svg>
-      <DepartureBoard x={60} y={700} w={960} t={t + 100} flipAt={0} rows={BOARD_ROWS} />
-      <WorryBlob x={560 + Math.sin(t * 9) * 60} y={1720} t={t * 2} s={1.6} run={0} face={Math.sin(t * 9) > 0 ? 1 : -1} />
+      <RainCloud x={600} y={600} t={t} s={1.05} flash={cloudFlash(t)} rainLength={760} />
+      <WorryBlob x={215} y={1700} t={t} s={0.95} run={0} face={1} panic={1} luggage={false} />
     </Svg>
   </AbsoluteFill>
 );
@@ -288,8 +267,8 @@ const MeetingGrid: React.FC<{ t: number; frame: number; nowPose: LeadEmotion; he
       <Panel {...GRID.past} k={0.5} fx={640} fy={1060} label="PAST" color={TAG_COLORS.past} badge="↺ 2025">
         <PastScene t={t - glitch * 0.4} frame={frame} glitch={glitch} labelY={-200} />
       </Panel>
-      <Panel {...GRID.future} k={0.46} fx={560} fy={1250} label="FUTURE" color={TAG_COLORS.future} badge="⏩ 2x">
-        <GateScene t={t} />
+      <Panel {...GRID.future} k={0.5} fx={560} fy={1120} label="FUTURE" color={TAG_COLORS.future} badge="⏩ 20XX">
+        <FutureScene t={t} frame={frame} />
       </Panel>
       <Panel {...GRID.now} k={0.95} fx={540} fy={1090} label="NOW (you)" color={TAG_COLORS.now} bounce={hello}>
         <NowScene t={t} frame={frame} pose={nowPose} />
@@ -300,7 +279,7 @@ const MeetingGrid: React.FC<{ t: number; frame: number; nowPose: LeadEmotion; he
 
 // ---------------------------------------------------------------- shots
 
-/** Shot 01: NOW tag pops; the mind drifts off left, the anxiety rolls off right. */
+/** Shot 01: NOW tag pops; the mind drifts off left, the anxiety (worry blob) scurries off right. */
 const Shot01: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
   const g = lerp(t, MOMENTS.ghost, SHOTS[1] + 0.1, 0, 1, Easing.bezier(0.5, 0, 0.75, 0.6));
   const ghost = (
@@ -308,7 +287,7 @@ const Shot01: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
       <Sam pose="pointSmile" t={t} dx={-g * 820} dy={-g * 120 + Math.sin(t * 4) * 12} rot={-g * 8} />
     </AbsoluteFill>
   );
-  const s = lerp(t, MOMENTS.suitcase, SHOTS[1], 0, 1, Easing.bezier(0.55, 0, 0.9, 0.7));
+  const s = lerp(t, MOMENTS.anxietyLeaves, SHOTS[1], 0, 1, Easing.bezier(0.55, 0, 0.9, 0.7));
   const tag = lerp(t, MOMENTS.nowTag, MOMENTS.nowTag + 0.3, 0, 1, Easing.linear);
   return (
     <AbsoluteFill>
@@ -316,10 +295,7 @@ const Shot01: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
       <Svg>
         {s > 0 && (
           <>
-            <Suitcase x={560 + s * 760} y={1880} s={1.1} rot={Math.sin(t * 30) * 4} />
-            {[0, 1, 2].map((i) => (
-              <line key={i} x1={480 + s * 760 - 60 - i * 30} y1={1800 + i * 28} x2={480 + s * 760 - 160 - i * 30} y2={1800 + i * 28} stroke="#3A221C" strokeWidth={6} strokeLinecap="round" opacity={0.5} />
-            ))}
+            <WorryBlob x={600 + s * 760} y={1900} t={t} s={0.7} run={3} face={1} luggage={false} />
           </>
         )}
         <TimeTag x={560} y={1560} text="NOW" color={TAG_COLORS.now} pop={tag} size={84} />
@@ -350,12 +326,15 @@ const Shot02: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
   );
 };
 
-/** Shot 03: the airport. */
-const Shot03: React.FC<{ t: number }> = ({ t }) => {
-  const tag = lerp(t, MOMENTS.boardFlip + 0.45, MOMENTS.boardFlip + 0.75, 0, 1, Easing.linear);
+/** Shot 03: the anxiety fearing the future. */
+const Shot03: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
+  const tag = lerp(t, MOMENTS.futureTag, MOMENTS.futureTag + 0.3, 0, 1, Easing.linear);
   return (
     <AbsoluteFill>
-      <FutureScene t={t} />
+      {/* slow, uneasy push-in on Sam while the line plays */}
+      <AbsoluteFill style={{ transform: `scale(${lerp(t, SHOTS[2], SHOTS[3], 1.0, 1.1, Easing.linear)})`, transformOrigin: "560px 1000px" }}>
+        <FutureScene t={t} frame={frame} />
+      </AbsoluteFill>
       <Svg>
         <TimeTag x={830} y={1580} text="FUTURE" color={TAG_COLORS.future} pop={tag} size={72} rot={-6} />
       </Svg>
@@ -526,7 +505,7 @@ const Shot08: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
         <SlapAftermath t={t} frame={frame} />
       </AbsoluteFill>
       {card(MOMENTS.snapPast, -1, "PAST", TAG_COLORS.past, <PastScene t={t} frame={frame} labelY={-200} />)}
-      {card(MOMENTS.snapFuture, 1, "FUTURE", TAG_COLORS.future, <GateScene t={t} />)}
+      {card(MOMENTS.snapFuture, 1, "FUTURE", TAG_COLORS.future, <FutureScene t={t} frame={frame} />)}
       {flash(MOMENTS.snapPast, "#E6C79C")}
       {flash(MOMENTS.snapFuture, "#A9D4F5")}
       <Svg>
@@ -542,7 +521,7 @@ const ShotAt: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
   const s = shotOf(t);
   if (s === 1) return <Shot01 t={t} frame={frame} />;
   if (s === 2) return <Shot02 t={t} frame={frame} />;
-  if (s === 3) return <Shot03 t={t} />;
+  if (s === 3) return <Shot03 t={t} frame={frame} />;
   if (s === 4) {
     const h = t >= MOMENTS.hello && t < MOMENTS.hello + 0.35 ? Math.sin(((t - MOMENTS.hello) / 0.35) * Math.PI) : 0;
     return <MeetingGrid t={t} frame={frame} nowPose="determined" hello={h} />;

@@ -32,16 +32,14 @@ export const SHOTS = [0, 2.4, 5.0, 8.6, 12.0, 38.8, 41.0, 45.7] as const;
 
 /** Sync points used by the picture. */
 export const MOMENTS = {
-  /** shot 01: the mind (ghost) peels off left, the anxiety (suitcase) rolls off right */
+  /** shot 01: the mind (ghost) peels off left, the anxiety (worry blob) scurries off right */
   ghost: 0.7,
-  suitcase: 1.0,
+  anxietyLeaves: 1.0,
   nowTag: 1.6,
   /** shot 02: VHS rewind-and-replay on "regrets" */
   cringe: [3.7, 4.3],
-  /** shot 03 */
-  boardFlip: 5.2,
-  blobRun: [5.7, 7.9] as [number, number],
-  plane: 7.6,
+  /** shot 03 (rev 2): the FUTURE tag pops once the line starts */
+  futureTag: 5.65,
   /** shot 04 */
   hello: 8.85,
   /** shot 05: start of each deep breath (BREATH s: half in, half out) */
