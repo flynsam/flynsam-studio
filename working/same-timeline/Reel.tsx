@@ -125,7 +125,7 @@ const PastScene: React.FC<{ t: number; frame: number; glitch?: number; labelY?: 
       <Room frame={frame} />
       <Sam pose="teary" t={t} />
     </AbsoluteFill>
-    <VhsOverlay t={t} glitch={glitch} labelY={labelY} />
+    <VhsOverlay t={t} glitch={glitch} labelY={labelY} date="2025" />
   </AbsoluteFill>
 );
 
@@ -285,7 +285,7 @@ const MeetingGrid: React.FC<{ t: number; frame: number; nowPose: LeadEmotion; he
           <circle key={i} cx={(i * 173) % 1080} cy={(i * 311) % 1920} r={8} fill="#F3C6CC" />
         ))}
       </Svg>
-      <Panel {...GRID.past} k={0.5} fx={640} fy={1060} label="PAST" color={TAG_COLORS.past} badge="↺ 2015">
+      <Panel {...GRID.past} k={0.5} fx={640} fy={1060} label="PAST" color={TAG_COLORS.past} badge="↺ 2025">
         <PastScene t={t - glitch * 0.4} frame={frame} glitch={glitch} labelY={-200} />
       </Panel>
       <Panel {...GRID.future} k={0.46} fx={560} fy={1250} label="FUTURE" color={TAG_COLORS.future} badge="⏩ 2x">
@@ -352,7 +352,7 @@ const Shot02: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
 
 /** Shot 03: the airport. */
 const Shot03: React.FC<{ t: number }> = ({ t }) => {
-  const tag = lerp(t, 6.9, 7.2, 0, 1, Easing.linear);
+  const tag = lerp(t, MOMENTS.boardFlip + 0.45, MOMENTS.boardFlip + 0.75, 0, 1, Easing.linear);
   return (
     <AbsoluteFill>
       <FutureScene t={t} />
@@ -371,29 +371,65 @@ const Shot05: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
   MOMENTS.breaths.forEach((b, i) => {
     if (t >= b) count = i + 1;
   });
-  const push = lerp(t, SHOTS[4], SHOTS[5], 1.0, 1.1, Easing.linear);
+  const push = lerp(t, SHOTS[4], SHOTS[5], 1.0, 1.14, Easing.linear);
   const ring = (
     <Svg opacity={ringIn}>
       <BreathRing cx={600} cy={1180} level={lv} count={count} minR={420} maxR={560} />
     </Svg>
   );
   return (
-    <AbsoluteFill style={{ transform: `scale(${push})`, transformOrigin: `${PANDA_SAFE.x}px ${PANDA_SAFE.y}px` }}>
-      <NowScene t={t} frame={frame} pose="breathing" behind={ring} samDy={-lv * 14} samScale={1 + lv * 0.02} />
-      <AbsoluteFill style={{ backgroundColor: "rgba(185,160,230,0.22)", opacity: ringIn, mixBlendMode: "multiply" }} />
+    <AbsoluteFill>
+      <AbsoluteFill style={{ transform: `scale(${push})`, transformOrigin: `${PANDA_SAFE.x}px ${PANDA_SAFE.y}px` }}>
+        <NowScene t={t} frame={frame} pose="breathing" behind={ring} samDy={-lv * 26} samScale={1 + lv * 0.03} />
+        <AbsoluteFill style={{ backgroundColor: "rgba(185,160,230,0.22)", opacity: ringIn, mixBlendMode: "multiply" }} />
+      </AbsoluteFill>
+      {/* the guide stays put in screen space while the camera pushes in */}
+      <BreathWord t={t} />
     </AbsoluteFill>
   );
+};
+
+/** "Breathe in" / "Breathe out" guide at the top while the ring moves (no subtitles then). */
+const BreathWord: React.FC<{ t: number }> = ({ t }) => {
+  for (const b of MOMENTS.breaths) {
+    if (t >= b && t < b + BREATH) {
+      const half = BREATH / 2;
+      const inhale = t < b + half;
+      const p0 = inhale ? b : b + half;
+      const op = Math.min(lerp(t, p0, p0 + 0.5, 0, 1), lerp(t, p0 + half - 0.5, p0 + half, 1, 0));
+      return (
+        <Svg opacity={op}>
+          <text
+            x={540}
+            y={430}
+            textAnchor="middle"
+            fontFamily="'Arial Rounded MT Bold', 'Nunito', sans-serif"
+            fontWeight={900}
+            fontSize={78}
+            letterSpacing={8}
+            fill="#FFF7F2"
+            stroke="#6E54A8"
+            strokeWidth={10}
+            paintOrder="stroke"
+          >
+            {inhale ? "BREATHE IN" : "BREATHE OUT"}
+          </text>
+        </Svg>
+      );
+    }
+  }
+  return null;
 };
 
 /** Shot 07: the line, the paw winds up, the slap. */
 const Shot07: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
   const slap = MOMENTS.slap;
   const hit = t >= slap;
-  const lean = lerp(t, SHOTS[6], 25.0, 1.0, 1.06, Easing.linear);
+  const lean = lerp(t, SHOTS[6], MOMENTS.slap - 0.7, 1.0, 1.06, Easing.linear);
   // the paw: rises from behind the panda, cocks back and trembles, then swings left
   const up = lerp(t, MOMENTS.pawUp, MOMENTS.pawUp + 0.35, 0, 1, ease);
-  const cock = lerp(t, 24.6, 25.45, 0, 1);
-  const tremble = t > 24.9 && !hit ? Math.sin(t * 80) * 2.5 : 0;
+  const cock = lerp(t, slap - 1.1, slap - 0.25, 0, 1);
+  const tremble = t > slap - 0.8 && !hit ? Math.sin(t * 80) * 2.5 : 0;
   const swing = lerp(t, slap - 0.12, slap, 0, 1, Easing.bezier(0.6, 0, 1, 1));
   const pawRot = -6 + cock * 18 - swing * 70 + tremble;
   const pawProps = { x: 915, y: 1440 - up * 250, rot: pawRot, s: 0.86 };
@@ -556,7 +592,7 @@ export const SameTimelineReel: React.FC<LayerProps> = ({ showCaptions, stem = "m
   return (
     <AbsoluteFill style={{ backgroundColor: "#F7D9D6", overflow: "hidden" }}>
       <Picture t={t} frame={frame} />
-      {showCaptions && <Captions t={t} lang="both" />}
+      {showCaptions && <Captions t={t} lang="en" />}
       <Sound stem={stem} />
     </AbsoluteFill>
   );

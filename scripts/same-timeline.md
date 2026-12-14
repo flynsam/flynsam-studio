@@ -1,10 +1,26 @@
 # "Same Timeline" (script, draft v1)
 
-- **Status:** **Approved: option C** (Sam, 2026-12-14). Running the full pipeline.
+- **Status:** **Approved: option C**, then **revision 1** (Sam, 2026-12-14): Sam's own English wording for lines 1 to 5, lines 6 and 7 unchanged. See "Final script (rev 1)" below.
 - **Source:** Sam's idea (body in the present, mind in the past, anxiety booked tickets to the future; three deep breaths; slap punchline in Telugu).
 - **Length:** about 25 to 30 s.
 - **Format:** vertical 9:16, 1080x1920, 30 fps, Sam's pink room.
 - **Cast:** Sam (half body, red panda on shoulder). Sam records the voice after the script is locked.
+
+## Final script (rev 1, Sam, 2026-12-14)
+
+Spoken in English for lines 1 to 5 and Tenglish for 6 and 7. **English subtitles only.**
+
+| # | Spoken | English subtitle |
+|---|---|---|
+| 1 | My body is in the present. | My body is in the present. |
+| 2 | My mind is in the regrets of the past. | My mind is in the regrets of the past. |
+| 3 | And my anxiety is fearing the future. | And my anxiety is fearing the future. |
+| 4 | Hello? Please, can we all just stay in the present? | Hello? Please, can we all just stay in the present? |
+| 5 | Come on, take deep breaths with me. *(three real deep breaths: 4 s in, 4 s out)* | Come on, take deep breaths with me. |
+| 6 | Work avvaleda? | Didn't work? |
+| 7 | Ninnu nuvvu okka saari laagi gattiga okati ichuko, full present aypothav! | Give yourself one good slap. Fully present, instantly. |
+
+Tone: serious and calm until the slap (no comedy sounds before it). The PAST flashback is dated 2025.
 
 ## Core concept
 

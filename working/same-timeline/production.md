@@ -8,13 +8,13 @@
 | Concept | Your body is in the present, your mind is stuck in a 2015 cringe replay, and your anxiety has already boarded a flight to the future. Sam calls a "team meeting" to get everyone on one timeline, tries three deep breaths, it fails, and the real fix is a slap: the panda delivers it and every timeline snaps into one. |
 | Platform | Instagram Reels, YouTube Shorts |
 | Aspect | 9:16, 1080x1920, 30 fps |
-| Target duration | 28.5 s on script timing (re-timed to Sam's recording) |
+| Target duration | 47.9 s on script timing (three 8 s breaths); re-timed to Sam's recording |
 | Art direction | Flat 2D vector, clean warm-brown outlines, Sam's half-body art, pink room. PAST is sepia with VHS lines, FUTURE is airport blue-grey, NOW is the normal pink room. |
 | Tone | Soft wellness-guru calm for two thirds, then slapstick |
-| Language | Tenglish voice (Sam records). Subtitles English, plus an optional Tenglish layer. |
+| Language | Lines 1 to 5 English, lines 6 and 7 Tenglish (Sam records). **English subtitles only** (rev 1). Whisper: mixed English/Telugu, check with Sam. |
 | Script | `scripts/same-timeline.md`, **option C, approved** 2026-12-14 |
 | Composition | `SameTimeline` (code in `working/same-timeline/`) |
-| Status | All 8 shots built in one go on the **script's target timings** (Sam, 2026-12-14: "run and render everything"). Preview v3 and provisional layers-v1 rendered 2026-12-14. **Waiting on Sam's voice recording**, then re-time to it and export the final layers. |
+| Status | Revision 1 built (Sam, 2026-12-14): new English lines 1 to 5, 4 s in / 4 s out breaths, 2025, English-only subs, serious sound until the slap. Preview v4 and provisional layers-v2 (no voice). **Waiting on Sam's voice recording**, then re-time and export the final layers. |
 
 ## B/C. Characters and assets
 
@@ -29,7 +29,7 @@
 **New shared assets to draw in code** (cute, round, pastel, warm-brown outline)
 - `src/props/DepartureBoard.tsx`: split-flap board, rows flip in; "FUTURE  BOARDING  GATE ∞".
 - `src/characters/WorryBlob.tsx`: Sam's anxiety, a small lilac scribble-cloud with worried eyes, a suitcase and a ticket. Reusable for any future "anxiety" gag.
-- `src/effects/VhsOverlay.tsx`: sepia tint, scan lines, "▶ REPLAY" and a "2015" date stamp.
+- `src/effects/VhsOverlay.tsx`: sepia tint, scan lines, "▶ REPLAY" and a "2025" date stamp.
 - `src/effects/TimeTag.tsx`: pastel label sticker (NOW, PAST, FUTURE, ALL PRESENT ✓) that pops on.
 - `src/effects/BreathRing.tsx`: a soft ring that inflates and deflates, with a 1/2/3 counter.
 - `src/props/PandaPaw.tsx`: big chibi red-panda paw (rust fur, dark round pads) for the slap; it swings in from the panda's side so it reads as the panda's.
@@ -42,26 +42,26 @@ Times are script targets; they move to the real recording before animation.
 
 | Shot | Time | Dur | Line | Description |
 |---|---|---|---|---|
-| 01 | 0.0 to 2.6 | 2.6 | 1 | **Hook, the split.** Medium shot, Sam centred in the pink room, `pointSmile`, pointing at camera. On "present" a **NOW** tag pops on Sam's chest. At the same time a sepia, see-through ghost of Sam peels off and drifts out frame-left (the mind), and a tiny suitcase rolls out frame-right (the anxiety). Slow push-in. |
-| 02 | 2.6 to 6.2 | 3.6 | 2 | **PAST.** Quick whip-pan left into a sepia flashback: Sam in `teary`, VHS lines, "▶ REPLAY" top-left, "2015" date stamp bottom-right, a **PAST** tag. On "cringe moment" the image rewinds a step and replays (VHS stutter twice). Handheld wobble. |
-| 03 | 6.2 to 10.2 | 4.0 | 3 | **FUTURE.** Whip-pan right through pink into airport blue-grey. The departure board flips in at the top: FUTURE, BOARDING, GATE ∞. The WorryBlob with suitcase and ticket hurries across, panicking. Sam in `surprised` (shrug) lower in frame, watching it go. **FUTURE** tag. A tiny plane takes off over the board on "boarding lo undi". |
-| 04 | 10.2 to 13.2 | 3.0 | 4 | **The team meeting.** Cut to a three-window video-call grid: PAST (sepia Sam, still replaying) top-left, FUTURE (WorryBlob at the gate) top-right, NOW (Sam `determined`) big in the bottom half. "Hello!" makes the NOW window bounce. The windows are out of sync: PAST stutters, FUTURE runs fast-forward. |
-| 05 | 13.2 to 19.4 | 6.2 | 5 | **Three breaths.** Back to full-frame Sam in the room, `breathing`. A BreathRing around Sam inflates on each inhale and deflates on each exhale, counter 1, 2, 3; Sam's body rises and falls with it, the room softens to lavender. Slow push-in across all three breaths. |
-| 06 | 19.4 to 21.6 | 2.2 | 6 | **Didn't work.** Cut back to the three-window grid: nothing has changed (PAST still replaying, FUTURE still boarding). Silent hold about 1 s. On "Work avvaleda?" punch-in on the NOW window to Sam in `blank`, deadpan. |
-| 07 | 21.6 to 26.3 | 4.7 | 7 | **The fix.** Full-frame Sam, `smug`, delivering the line to camera with a slight lean-in. During "okati ichuko" the PandaPaw winds up behind Sam's head on the panda's side (viewer's right). Right after "full present aypothav!" the **slap**: one white impact frame, "SLAP!" Impact word, camera shake, cut to `slapped`, stars circle Sam's head. |
-| 08 | 26.3 to 28.5 | 2.2 | none | **All present.** The PAST and FUTURE windows fly in from the edges and snap onto Sam (sepia and blue flash off), the **ALL PRESENT ✓** tag stamps on. Sam dazed, panda smug. Hold about 1 s so the reel loops. |
+| 01 | 0.0 to 2.4 | 2.4 | 1 | **Hook, the split.** Medium shot, Sam centred in the pink room, `pointSmile`, pointing at camera. On "present" a **NOW** tag pops on Sam's chest. At the same time a sepia, see-through ghost of Sam peels off and drifts out frame-left (the mind), and a tiny suitcase rolls out frame-right (the anxiety). Slow push-in. |
+| 02 | 2.4 to 5.0 | 2.6 | 2 | **PAST.** Quick whip-pan left into a sepia flashback: Sam in `teary`, VHS lines, "▶ REPLAY" top-left, "2025" date stamp bottom-right, a **PAST** tag. On "regrets" the image rewinds a step and replays (VHS stutter twice). Handheld wobble. |
+| 03 | 5.0 to 8.6 | 3.6 | 3 | **FUTURE.** Whip-pan right through pink into airport blue-grey. The departure board flips in at the top: FUTURE, BOARDING, GATE ∞. The WorryBlob with suitcase and ticket hurries across, panicking. Sam in `surprised` (shrug) lower in frame, watching it go. **FUTURE** tag. A tiny plane takes off over the board on "boarding lo undi". |
+| 04 | 8.6 to 12.0 | 3.4 | 4 | **The team meeting.** Cut to a three-window video-call grid: PAST (sepia Sam, still replaying) top-left, FUTURE (WorryBlob at the gate) top-right, NOW (Sam `determined`) big in the bottom half. "Hello!" makes the NOW window bounce. The windows are out of sync: PAST stutters, FUTURE runs fast-forward. |
+| 05 | 12.0 to 38.8 | 26.8 | 5 | **Three breaths.** Back to full-frame Sam in the room, `breathing`. Three real deep breaths (rev 1): 4 s in, 4 s out each. A BreathRing around Sam inflates on each inhale and deflates on each exhale, counter 1, 2, 3, a "BREATHE IN" / "BREATHE OUT" guide at the top; Sam's body rises and falls with it, the room softens to lavender. Slow push-in across all three breaths. |
+| 06 | 38.8 to 41.0 | 2.2 | 6 | **Didn't work.** Cut back to the three-window grid: nothing has changed (PAST still replaying, FUTURE still boarding). Silent hold about 1 s. On "Work avvaleda?" punch-in on the NOW window to Sam in `blank`, deadpan. |
+| 07 | 41.0 to 45.7 | 4.7 | 7 | **The fix.** Full-frame Sam, `smug`, delivering the line to camera with a slight lean-in. During "okati ichuko" the PandaPaw winds up behind Sam's head on the panda's side (viewer's right). Right after "full present aypothav!" the **slap**: one white impact frame, "SLAP!" Impact word, camera shake, cut to `slapped`, stars circle Sam's head. |
+| 08 | 45.7 to 47.9 | 2.2 | none | **All present.** The PAST and FUTURE windows fly in from the edges and snap onto Sam (sepia and blue flash off), the **ALL PRESENT ✓** tag stamps on. Sam dazed, panda smug. Hold about 1 s so the reel loops. |
 
 ## AV script
 
 | Shot | AUDIO | VISUAL |
 |---|---|---|
-| 01 | Sam (soft guru voice): "Nee body... present lo undi." Calm BGM fades in. | Sam pointing, NOW tag pops, ghost drifts left, suitcase rolls right. |
-| 02 | Sam: "Nee mind? Inka 2015 lo, aa cringe moment daggare undi." Whip whoosh, VHS rewind on "cringe". | Sepia flashback, teary Sam, REPLAY and 2015 stamps, stutter replay. |
-| 03 | Sam: "Inka nee anxiety? Future ki flight ticket book chesi, boarding lo undi." Whip whoosh, flip-board clatter, airport chime. | Departure board, WorryBlob running with a suitcase, surprised Sam, plane takes off. |
-| 04 | Sam: "Hello! Andaru okka timeline ki raandi, please!" Video-call join sound. | Three-window grid, out of sync, NOW window bounces on "Hello". |
-| 05 | Sam: "Three deep breaths. Come on. Inhale... exhale..." BGM drops to a soft pad. | Calm Sam, breath ring 1/2/3, body rises and falls, lavender room. |
-| 06 | Silence (crickets), then Sam (real voice): "Work avvaleda?" BGM out. | Grid unchanged, hold, punch-in on deadpan Sam. |
-| 07 | Sam: "Ninnu nuvvu okka saari laagi gattiga okati ichuko, full present aypothav!" Wind-up whoosh, then a big slap hit. | Smug Sam, paw winds up, slap: impact frame, shake, dazed pose, stars. |
+| 01 | Sam (calm): "My body is in the present." Calm BGM fades in. | Sam pointing, NOW tag pops, ghost drifts left, suitcase rolls right. |
+| 02 | Sam: "My mind is in the regrets of the past." Soft whip whoosh. | Sepia flashback, teary Sam, REPLAY and 2015 stamps, stutter replay. |
+| 03 | Sam: "And my anxiety is fearing the future." Soft whip whoosh. | Departure board, WorryBlob running with a suitcase, surprised Sam, plane takes off. |
+| 04 | Sam: "Hello? Please, can we all just stay in the present?" BGM only. | Three-window grid, out of sync, NOW window bounces on "Hello". |
+| 05 | Sam: "Come on, take deep breaths with me." Then three 8 s breaths, BGM softer. | Calm Sam, breath ring 1/2/3, body rises and falls, lavender room. |
+| 06 | Silence, then Sam: "Work avvaleda?" BGM out. No SFX. | Grid unchanged, hold, punch-in on deadpan Sam. |
+| 07 | Sam: "Ninnu nuvvu okka saari laagi gattiga okati ichuko, full present aypothav!" A riser into a big slap hit (the first comedy sound in the reel). | Smug Sam, paw winds up, slap: impact frame, shake, dazed pose, stars. |
 | 08 | Snap and ding, tweety-bird stars, silence for the loop. | Windows snap together, ALL PRESENT ✓, dazed Sam, smug panda. |
 
 Exact SFX IDs: section E.
@@ -82,35 +82,22 @@ Exact SFX IDs: section E.
 
 Times are reel seconds on the script timing (re-time to the recording). Volume relative (voice = 1.0). Source of truth: `timeline.ts` (`sfx`, `music`). All SFX from the shared library. I can't listen, so levels need Sam's ears.
 
-**Voice:** Sam's recording, not in yet (`VOICE = null`). Natural voice, no pitch shift; soft guru voice for lines 1 to 5, real voice from "Work avvaleda?".
+**Rev 1 (Sam): serious until the slap.** No comedy sounds before it; only soft whooshes on the two whip-pans.
 
-**Music:** `chill-warm-mellow-118bpm-50s.mp3` (Sam's "Time pass"), 0 to 13.3 at 0.07 (the track is loud, -11.6 LUFS), then 13.3 to 19.4 at 0.045 under the breaths, hard out at 19.4 for the silent hold. No music after that, so the slap and the loop land dry.
+**Voice:** Sam's recording, not in yet (`VOICE = null`). Natural voice, no pitch shift.
+
+**Music:** `chill-warm-mellow-118bpm-50s.mp3` (Sam's "Time pass"), 0 to 12.0 at 0.07 (the track is loud, -11.6 LUFS), then 12.0 to 38.8 at 0.05 under the breaths, fading out for the silent "didn't work" hold. No music after that, so the slap and the loop land dry.
 
 | Cue | Sound | Start | Vol | Sync |
 |---|---|---|---|---|
-| S01 | `special/g-whoosh` | 0.95 | 0.3 | Ghost peels off left |
-| S02 | `meme/cartoon-run` (1.2 s) | 1.25 | 0.28 | Suitcase rolls off right |
-| S03 | `special/pop` (0.6 s) | 1.9 | 0.45 | NOW tag |
-| S04 | `special/large-whoosh` | 2.5 | 0.55 | Whip-pan to PAST |
-| S05 | `special/pop` | 2.75 | 0.35 | PAST tag |
-| S06 | `meme/record-cratch-rewind` | 4.6 | 0.45 | VHS rewind on "cringe" |
-| S07 | `special/large-whoosh-2` | 6.1 | 0.55 | Whip-pan to FUTURE |
-| S08 | `meme/cartoon-clock` | 6.45 | 0.35 | Board flaps flipping |
-| S09 | `special/pop` | 6.9 | 0.35 | FUTURE tag |
-| S10 | `meme/cartoon-run` (2.2 s) | 7.0 | 0.4 | Worry blob runs for the gate |
-| S11 | `special/spaceship` | 9.0 | 0.35 | Plane takes off |
-| S12 | `special/game-menu-select` (1 s) | 10.2 | 0.4 | Joining the call |
-| S13 | `meme/cartoon-boing` | 10.45 | 0.3 | NOW window bounces on "Hello!" |
-| S14 | `special/anime-shine-2` (1.5 s) | 13.2 | 0.25 | Calm settles |
-| S15 | `special/plus-point` | 14.9, 16.4, 17.9 | 0.25 | Breath counter 1, 2, 3 |
-| S16 | `meme/crickets` (1.1 s) | 19.4 | 0.35 | Nothing changed |
-| S17 | `meme/vine-boom` (1.6 s) | 20.45 | 0.55 | Deadpan punch-in, "Work avvaleda?" |
-| S18 | `special/swoosh-4` | 23.6 | 0.35 | Paw rises behind Sam |
-| S19 | `special/riser-whoosh` | 24.95 | 0.4 | Wind-up |
-| S20 | `special/hit-impact` + `special/low-impact` | 25.7 | 0.9, 0.7 | THE SLAP |
-| S21 | `special/star-point` | 25.95, 26.3 | 0.3, 0.25 | Dizzy stars |
-| S22 | `special/drop-impact` | 26.55, 26.8 | 0.45 | PAST, then FUTURE snap into Sam |
-| S23 | `meme/done-bell` (1.4 s) | 27.05 | 0.4 | ALL PRESENT ✓ stamp |
+| S01 | `special/g-whoosh` | 0.7 | 0.2 | Ghost peels off left |
+| S02 | `special/large-whoosh` | 2.3 | 0.35 | Whip-pan to PAST |
+| S03 | `special/large-whoosh-2` | 4.9 | 0.35 | Whip-pan to FUTURE |
+| S04 | `special/riser-whoosh` | 44.37 | 0.4 | Wind-up, lands on the slap |
+| S05 | `special/hit-impact` + `special/low-impact` | 45.1 | 0.75, 0.55 | THE SLAP (lowered from 0.9/0.7, which peaked at 0 dB) |
+| S06 | `special/star-point` | 45.35, 45.7 | 0.3, 0.25 | Dizzy stars |
+| S07 | `special/drop-impact` | 45.95, 46.2 | 0.45 | PAST, then FUTURE snap into Sam |
+| S08 | `meme/done-bell` (1.4 s) | 46.45 | 0.4 | ALL PRESENT ✓ stamp |
 
 ## F. Shot tracker
 
@@ -129,6 +116,7 @@ Times are reel seconds on the script timing (re-time to the recording). Volume r
 
 | Date | Asked for | Shot | Change |
 |---|---|---|---|
+| 2026-12-14 | "Breathe in, breathe out timings should be for deep breathing, like 4 secs in and 4 secs out. For past use 2025 instead of 2015. Use only English subs. Use this script: 'My body is in present, my mind is in regrets of past and my anxiety is fearing the future. Hello please can we all just stay in the present. Come on, take deep breaths with me.' Rest of script is good. Remove the funny SFX till the end, serious video till the slap." | all | Lines 1 to 5 replaced with Sam's English; lines 6 and 7 kept. Shot 05 now three 8 s breaths (4 in, 4 out) with a BREATHE IN / OUT guide; reel 28.5 s to 47.9 s, everything after shot 05 shifted. VHS stamp and grid badge say 2025. Previews and export English subtitles only. All comedy SFX before the slap removed (pops, runs, rewind, clock, plane, call join, boing, counter dings, crickets, vine boom); slap hits lowered. Preview v4, layers-v2. |
 | 2026-12-14 | "Yeah run and render everything" | all | Stage 3 cue sheet; new shared assets (`TimeTag`, `VhsOverlay`, `BreathRing` in src/effects; `WorryBlob` in src/characters; `DepartureBoard`, `PandaPaw` in src/props); all 8 shots built on the script timing. My calls: English subtitles trimmed for lines 2 and 3 to fit the top; departure board row 2 reads PRESENT CANCELLED; the paw rises from behind Sam's head on the panda's side, swings in front for the slap. Preview v3 (v1, v2 were paw placement fixes), provisional layers-v1 with no voice. |
 | 2026-12-14 | "Here are the new poses, add it to the folders" (two images) | 05, 07, 08 | Added to the shared library as `breathing` and `slapped` (cut-outs, rig layers, landmarks, headband metrics, `lead.ts`, character.json, README). Code fallbacks dropped. |
 | 2026-12-14 | "Go with option C and run full pipeline" | all | Script option C approved; shot list, AV script and continuity written (stage 2). |
