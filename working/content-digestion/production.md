@@ -14,7 +14,7 @@
 | Language | Tenglish (Telugu in Roman script), Sam records. Assumed until Sam says otherwise: **English subtitles only**, Whisper language Telugu with a manual check. |
 | Script | `scripts/content-digestion.md`, **option B, approved** 2026-12-14 |
 | Composition | `ContentDigestion` and `ContentDigestionCaptions` (code in `working/content-digestion/`) |
-| Status | Stages 1 to 3 approved. All shots built on script timing; preview v3 (`renders/preview-v3.mp4`, 540x960, no voice yet) ready for Sam's review |
+| Status | Stages 1 to 3 approved. All shots built on script timing; preview v3 (`renders/preview-v3.mp4`, 540x960; `renders/preview-v3-1080p.mp4` full size) and **provisional layers-v1** (`renders/layers-v1/`, voice layer silent until Sam records). Next: Sam's voice, re-time, layers-v2. |
 
 ## B/C. Characters and assets
 
@@ -123,6 +123,7 @@ Rules for this reel: SFX never sit on top of a spoken word except the vine boom,
 
 | Date | Sam asked | Shot | Change |
 | --- | --- | --- | --- |
+| 2026-12-14 | "make the renders for layers and renders for this before pushing" | all | Exported provisional layers-v1 (clean video, voice (silent, no recording yet), BGM, SFX, English subtitles .mov + .srt) and a full-size preview v3. Pushed to main. |
 | 2026-12-14 | "change its not the content to its not the grass and add at the end after its your digestion and yes you are all cows" | 06 | English subtitle for "Content problem kaadu..." now "It's not the grass..." (spoken Tenglish unchanged). New closing line 7, "And yes, you are all cows." (21.7 to 23.4). My call: on that line three cows pop up chewing instead of goat, cow and horse. Reel 23.0 s to 24.5 s; music tail and end chomps moved. Preview v3. |
 | 2026-12-14 | "no mouth movement" | 03 to 06 | Talking mouth removed; Sam is still art with each pose's own drawn mouth. Preview v2. |
 | 2026-12-14 | "yes" (sound approved) | all | Built all 7 shots on script timing with the new shared assets (`Meadow`, `FarmAnimals`, `GrassPile`, `Droppings`, `ContentIcons`, `ReelFrame`). Talking mouth with a smile base. My calls: meter labels shortened to CONTENT and LIFE so they fit; the sum in 03 is grass = grass = grass → "?". Preview v1. |
