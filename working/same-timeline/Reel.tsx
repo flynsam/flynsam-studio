@@ -21,7 +21,7 @@ import { SEPIA, VhsOverlay } from "../../src/effects/VhsOverlay";
 import { LayerProps, Stem, plays } from "../../src/lib/layers";
 import { sfx as sfxFile } from "../../src/lib/sfx-library";
 import { PandaPaw } from "../../src/props/PandaPaw";
-import { BREATH, MOMENTS, REEL_SECONDS, SHOTS, VOICE, lineAt, music, sfx } from "./timeline";
+import { MOMENTS, REEL_SECONDS, SHOTS, VOICE, lineAt, music, sfx } from "./timeline";
 
 /**
  * Same Timeline. Script: scripts/same-timeline.md (option C). Shot list, continuity
@@ -57,13 +57,12 @@ const shake = (t: number, at: number, dur: number, amp: number) => {
   return { x: Math.sin((t - at) * 70) * amp * k, y: Math.cos((t - at) * 55) * amp * 0.5 * k };
 };
 
-/** 0..1 breath level in shot 05 (in over half a breath, out over the other half). */
+/** 0..1 breath level in shot 05, following Sam's real inhale and exhale on the recording. */
 const breathLevel = (t: number) => {
-  for (const b of MOMENTS.breaths) {
-    if (t >= b && t < b + BREATH) {
-      const p = (t - b) / BREATH;
-      return p < 0.5 ? Easing.bezier(0.45, 0, 0.55, 1)(p / 0.5) : Easing.bezier(0.45, 0, 0.55, 1)(1 - (p - 0.5) / 0.5);
-    }
+  const sine = Easing.bezier(0.45, 0, 0.55, 1);
+  for (const [a, b, c] of MOMENTS.breaths) {
+    if (t >= a && t < b) return sine((t - a) / (b - a));
+    if (t >= b && t < c) return sine(1 - (t - b) / (c - b));
   }
   return 0;
 };
@@ -342,13 +341,14 @@ const Shot03: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
   );
 };
 
-/** Shot 05: three deep breaths. */
+/** Shot 05: the deep breath, synced to Sam breathing on the recording. */
 const Shot05: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
   const lv = breathLevel(t);
   const ringIn = lerp(t, SHOTS[4], SHOTS[4] + 0.8, 0, 1);
+  // one breath on the recording: no counter; with several, number them
   let count: number | undefined;
-  MOMENTS.breaths.forEach((b, i) => {
-    if (t >= b) count = i + 1;
+  if (MOMENTS.breaths.length > 1) MOMENTS.breaths.forEach(([a], i) => {
+    if (t >= a) count = i + 1;
   });
   const push = lerp(t, SHOTS[4], SHOTS[5], 1.0, 1.14, Easing.linear);
   const ring = (
@@ -370,17 +370,17 @@ const Shot05: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
 
 /** "Breathe in" / "Breathe out" guide at the top while the ring moves (no subtitles then). */
 const BreathWord: React.FC<{ t: number }> = ({ t }) => {
-  for (const b of MOMENTS.breaths) {
-    if (t >= b && t < b + BREATH) {
-      const half = BREATH / 2;
-      const inhale = t < b + half;
-      const p0 = inhale ? b : b + half;
-      const op = Math.min(lerp(t, p0, p0 + 0.5, 0, 1), lerp(t, p0 + half - 0.5, p0 + half, 1, 0));
+  for (const [a, b, c] of MOMENTS.breaths) {
+    if (t >= a && t < c) {
+      const inhale = t < b;
+      const p0 = inhale ? a : b;
+      const p1 = inhale ? b : c;
+      const op = Math.min(lerp(t, p0, p0 + 0.4, 0, 1), lerp(t, p1 - 0.4, p1, 1, 0));
       return (
         <Svg opacity={op}>
           <text
             x={540}
-            y={430}
+            y={540}
             textAnchor="middle"
             fontFamily="'Arial Rounded MT Bold', 'Nunito', sans-serif"
             fontWeight={900}

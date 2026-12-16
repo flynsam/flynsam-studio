@@ -6,6 +6,25 @@
 - **Format:** vertical 9:16, 1080x1920, 30 fps, Sam's pink room.
 - **Cast:** Sam (half body, red panda on shoulder). Sam records the voice after the script is locked.
 
+## As recorded (Sam, 2026-12-16)
+
+Sam recorded in Tenglish and reworded the lines. This is what the reel uses (English subtitles only):
+
+| # | Spoken | English subtitle |
+|---|---|---|
+| 1 | Body emo present lo undi. | My body is in the present. |
+| 2 | Mind emo past lo jarigina regrets lo edustundi. | My mind is crying over regrets from the past. |
+| 3 | Anxiety emo future lo jaragani vaati gurinchi bhayapadtundi. | And my anxiety is scared of future things that haven't even happened. |
+| 4 | Anni okka timeline lo unte entha baguntundi kada? *(unsure)* | Wouldn't it be nice if everything was on one timeline? |
+| 5 | Try cheddama? *(unsure)* | Shall we try? |
+| 6 | Breathe in with me... *(one long inhale)* | Breathe in with me... |
+| 7 | ...and breathe out. *(long exhale)* | ...and breathe out. |
+| 8 | Anni present timeline ki vachaya? | Is everyone in the present timeline now? |
+| 9 | Ayyo, raleda? | Oh no... they didn't come? |
+| 10 | Ayithe okkate solution. | Then there's only one solution. |
+| 11 | Laagi okkati ichukondi... *(SLAP)* | Give yourself one good slap... |
+| 12 | ...dabbuna anni vachestayi! *(unsure)* | ...and everything snaps right back! |
+
 ## Final script (rev 1, Sam, 2026-12-14)
 
 Spoken in English for lines 1 to 5 and Tenglish for 6 and 7. **English subtitles only.**
