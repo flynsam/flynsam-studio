@@ -8,13 +8,13 @@
 | Concept | Sam roasts a friend for using a cringe app. Deadpan: "It's your phone." Sam freezes, forces a smile, says "Anyway..." and flees so fast the red panda is left floating in mid-air, where it judges us and then falls. |
 | Platform | Instagram Reels, YouTube Shorts |
 | Aspect | 9:16, 1080x1920, 30 fps |
-| Target duration | 17.8 s on script timing (rev 1); re-timed to Sam's recording |
+| Target duration | 21.8 s, timed to Sam's recording (rev 4) |
 | Art direction | Flat 2D vector, warm-brown outlines, Sam's half-body art, pink room (`Room.tsx`). Phone insert is a clean close-up on a soft pink blur. |
 | Tone | Relatable cringe comedy, snappy cuts, one hard freeze |
-| Language | Tenglish lines (coordinator default, Sam didn't pick), Sam records. English subtitles only, at the top of the frame. The friend's lines ("Here.", "It's your phone.") are English-only speech bubbles in the picture (rev 1), so they have no voice and no subtitle (removed from the .srt too). |
+| Language | Sam's recording: Tenglish and English mix ("Idigo", "Bro, asli app evaranna use chestara? That's so embarrassing!", "Idi nee phone", "Hehe", "Anyways"). Sam voiced the friend too. English subtitles only, at the top; the friend's lines are English bubbles in the picture and are not in the subtitle layer. |
 | Script | `scripts/awkward-reveal.md`, draft 1. Sam: "go ahead and make the reel" (2026-12-14) with the recommended ending and friend. |
 | Composition | `AwkwardReveal` and `AwkwardRevealCaptions` (code in `working/awkward-reveal/`) |
-| Status | Rev 1 done (wait + "Here." bubble, English-only bubbles); rev 2 desk in front of Sam; rev 3 lock screen shows time only; preview v4 and layers-v3 exported (voice layer silent until Sam records). All 5 shots built in one go (Sam's preference) on script timing. Preview v1 (720p, SFX and music, no voice yet). **Waiting on Sam's review and voice recording**, then re-time and export layers. |
+| Status | Rev 4 (2026-12-16): synced to Sam's voice recording, cleaned. Preview v5 and layers-v4 exported with the real voice. Waiting on Sam's review and "push it". |
 
 ## B/C. Characters and assets
 
@@ -89,3 +89,4 @@
 | 2026-12-14 | "add a wait at the starting before laughing, maybe a dialogue bubble 'here' from friend; only english subtitles in the reel; render layers" | 01, all | +1.5 s at the start: phone in, "Here." bubble, Sam leans in curious, then the laugh; everything after shifted 1.5 s (17.8 s). Bubbles English only. Layers-v1 exported with --subs en |
 | 2026-12-14 | "character is floating in first scene can you add something there" | all room shots | Desk in front of Sam (shared `Desk` prop) in shots 01 to 05; preview v3, layers-v2 |
 | 2026-12-14 | "remove the date from phone screenshot just the time" | 02 | Date removed from the lock screen (`Phone.tsx`); preview v4, layers-v3 |
+| 2026-12-16 | "this is the audio for awkward reel. remove unnessary noise and syn with the animation" | all | Voice cleaned (`voice/clean.sh`: trim, high-pass, FFT denoise, gate, EQ, 2:1 comp, -16 LUFS, click muted); reel time = raw - 1.9 s. All shots re-timed to the take (21.8 s): long laugh in 01, scratch at 8.6, "Idi nee phone" bubble on Sam's line, hehe close-up, anyway walk, zip 16.95, panda 18.0. Subtitles split into Sam's real lines. Cartoon-laugh SFX dropped (Sam's own laugh), crickets lowered. Preview v5, layers-v4 |

@@ -23,7 +23,6 @@ import { Line, MOMENTS, REEL_SECONDS, SHOTS, VOICE, lineAt, lines, music, sfx } 
 
 const lineWith = (en: string) => lines.find((l) => l.en === en) as Line;
 const HERE = lineWith("Here.");
-const ROAST = lines.find((l) => l.who === "SAM") as Line;
 const YOUR_PHONE = lineWith("It's your phone.");
 const HEHE = lineWith("hehe...");
 
@@ -239,7 +238,7 @@ const Shot01: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
       <Sam pose={laughing ? "laughPoint" : "surprised"} t={t} dx={lean} dy={dy} rot={rot} scale={pop} />
       <FrontDesk />
       <HeldPhone dx={handIn} />
-      <LaughMarks t={t} from={MOMENTS.laugh + 0.1} to={ROAST.to} />
+      <LaughMarks t={t} from={MOMENTS.laugh + 0.1} to={SHOTS[1] - 0.2} />
       <Bubble t={t} line={HERE} />
     </Cam>
   );
@@ -343,7 +342,7 @@ const Shot04: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
       <FrontDesk />
       {t >= MOMENTS.zip && <FloatingPanda t={t} x={panda.x} y={panda.y} />}
       <Svg>
-        <DustPuff f={zipFrame} cx={panda.x + 40} cy={panda.y + 120} dir={1} s={1.3} />
+        {t >= MOMENTS.zip && <DustPuff f={zipFrame} cx={panda.x + 40} cy={panda.y + 120} dir={1} s={1.3} />}
       </Svg>
       <HeldPhone dx={handOut} empty={snatch > 0} curl={curl} />
       {snatch > 0 && !turned && (
