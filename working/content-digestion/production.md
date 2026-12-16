@@ -14,7 +14,7 @@
 | Language | Tenglish (Telugu in Roman script), Sam records. Assumed until Sam says otherwise: **English subtitles only**, Whisper language Telugu with a manual check. |
 | Script | `scripts/content-digestion.md`, **option B, approved** 2026-12-14 |
 | Composition | `ContentDigestion` and `ContentDigestionCaptions` (code in `working/content-digestion/`) |
-| Status | Stages 1 to 3 approved. All shots built on script timing; preview v3 (`renders/preview-v3.mp4`, 540x960; `renders/preview-v3-1080p.mp4` full size) and **provisional layers-v1** (`renders/layers-v1/`, voice layer silent until Sam records). Next: Sam's voice, re-time, layers-v2. |
+| Status | Rev 3: re-timed to Sam's recording (36.0 s). Preview v4 and layers-v2 ready for Sam's review. |
 
 ## B/C. Characters and assets
 
@@ -33,6 +33,22 @@
 **Existing shared assets:** `Room`, `LeadRig`, `TimeTag` (labels), `FocusMeter` (meters), `Sparkles`, `Impact`, `SpeedLines`.
 
 ## Shot list
+
+**Rev 3 (2026-12-16), on Sam's recording.** Sam's wording changed from the script, so the shots follow what was said (times in `timeline.ts`):
+
+| Shot | Time | What is said | Picture |
+|---|---|---|---|
+| 01 | 0.0 to 6.75 | "Ree, ni kosam. Oka goat, oka cow, oka horse... moodu same grass tintayi." | Empty meadow with a FOR YOU tag on the opener, then the animals hop in on their names, graze, SAME GRASS tag. |
+| 02 | 6.75 to 13.45 | "Kaani goat emo pellets chestadi, cow emo patties chestadi, horse emo muffins chestadi." | Camera visits goat, cow, horse; each output drops on its word; horse looks at camera before the muffin. |
+| 03 | 13.45 to 16.05 | "Enduku? Grass okate kada?" | Pink room, Sam shrugs, grass sum and "?". |
+| 03b | 16.05 to 17.95 | "Inko example ivvana?" (new) | Sam `pointSmile`, EXAMPLE #2 tag. |
+| 04 | 17.95 to 24.3 | "Chala mandi rojantha koochuni podcasts vintaru, books chaduvutaru, motivational reels choostaru." | Binge: icons land on their words, CONTENT meter fills. |
+| 05 | 24.3 to 28.75 | "Kaani chala takkuva mandi life maarutundi." "Yup." (new) | Deadpan Sam, LIFE meter at 0 on "life", crickets, small punch-in on "Yup." |
+| 06 | 28.75 to 36.0 | "Content problem kaadu... ni digestion e problem." | Smug close-up, vine boom on "digestion"; "And yes, you are all cows." as on-screen text only (not recorded) with three cows popping up. |
+
+The "...ippudu ee reel kooda choostunnav" meta line was not recorded, so shot 04b (the reel-screen gag) is gone; `ReelFrame` stays in the shared library.
+
+### Script-timing shot list (rev 2, superseded)
 
 Times are script targets; they move to the real recording before animation.
 
@@ -111,6 +127,7 @@ Rules for this reel: SFX never sit on top of a spoken word except the vine boom,
 
 | Shot | Script | Direction | Audio | Animation | Approval |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-16 | "here is the voice for content digestion reel. script is changes a bit adjust and animate according to voice." | all | Voice cleaned and cut (`voice/cut.py`, raw.mp3 → voice-cut-v1.wav, 44.3 s → 32.3 s: only the 3 s pause after "muffins", the 2 s pause before "Inko example" and the 1.5 s before "Yup" were tightened). Subtitles follow the recording. New beats for "Ree, ni kosam" (FOR YOU tag), "Inko example ivvana?" (shot 03b) and "Yup." (punch-in). Meta reel shot dropped (line not said). Cows line kept as text only. Reel 24.5 s to 36.0 s. Preview v4, layers-v2. |
 | 01 | Approved | Approved | Approved | Ready for Review | Pending |
 | 02 | Approved | Approved | Approved | Ready for Review | Pending |
 | 03 | Approved | Approved | Approved | Ready for Review | Pending |

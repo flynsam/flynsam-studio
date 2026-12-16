@@ -16,7 +16,6 @@ import { LeadRig } from "../../src/characters/LeadRig";
 import { LeadEmotion } from "../../src/characters/lead";
 import { Sparkles, Star4 } from "../../src/effects";
 import { FocusMeter } from "../../src/effects/FocusMeter";
-import { ReelFrame } from "../../src/effects/ReelFrame";
 import { TAG_COLORS, TimeTag } from "../../src/effects/TimeTag";
 import { LayerProps, Stem, plays } from "../../src/lib/layers";
 import { sfx as sfxFile } from "../../src/lib/sfx-library";
@@ -53,7 +52,7 @@ const PANDA_SAFE = { x: 760, y: 1080 };
 const shotOf = (t: number) => {
   let i = 0;
   while (i + 1 < SHOTS.length && t >= SHOTS[i + 1]) i++;
-  return i; // 0-based: 0=01, 1=02, 2=03, 3=04a, 4=04b, 5=05, 6=06
+  return i; // 0-based: 0=01, 1=02, 2=03, 3=03b, 4=04, 5=05, 6=06
 };
 
 const Svg: React.FC<{ children: React.ReactNode; opacity?: number }> = ({ children, opacity = 1 }) => (
@@ -88,15 +87,15 @@ const hopIn = (t: number, at: number) => {
 /** Meadow camera: [time, focus x, focus y, zoom]. The focus point sits at screen (540, 1150). */
 const CAM: [number, number, number, number][] = [
   [0, 540, 1450, 1.22],
-  [3.0, 540, 1450, 1.32],
-  [3.4, 190, 1520, 1.55],
-  [4.6, 200, 1520, 1.6],
-  [4.95, 470, 1340, 1.5],
-  [5.55, 480, 1340, 1.55],
-  [5.9, 900, 1480, 1.55],
-  [6.6, 900, 1470, 1.68],
-  [7.05, 560, 1460, 1.05],
-  [7.6, 560, 1460, 1.06],
+  [6.75, 540, 1450, 1.36],
+  [7.2, 190, 1520, 1.55],
+  [9.2, 200, 1520, 1.62],
+  [9.6, 470, 1340, 1.5],
+  [10.75, 480, 1340, 1.56],
+  [11.1, 900, 1480, 1.55],
+  [12.2, 900, 1470, 1.68],
+  [12.6, 560, 1460, 1.05],
+  [13.45, 560, 1460, 1.07],
 ];
 
 const camAt = (t: number) => {
@@ -141,6 +140,9 @@ const MeadowShots: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
   const pileLeft = lerp(t, MOMENTS.graze, SHOTS[2], 1, 0.75, Easing.linear);
   const sameTag = tagPop(MOMENTS.sameTag);
   const sameTagOut = lerp(t, SHOTS[1] - 0.2, SHOTS[1], 1, 0);
+  // rev 3: "Ree, ni kosam" over the empty meadow
+  const forYou = tagPop(MOMENTS.forYouTag);
+  const forYouOut = lerp(t, MOMENTS.goatIn - 0.25, MOMENTS.goatIn, 1, 0);
   return (
     <AbsoluteFill>
       <AbsoluteFill style={{ transform: camTransform(camAt(t)), transformOrigin: "0 0" }}>
@@ -165,6 +167,9 @@ const MeadowShots: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
         </Svg>
       </AbsoluteFill>
       {/* screen-space tag for shot 01 */}
+      <Svg opacity={forYouOut}>
+        <TimeTag x={540} y={640} text="FOR YOU" color={TAG_COLORS.now} pop={forYou} size={72} rot={3} />
+      </Svg>
       <Svg opacity={sameTagOut}>
         <TimeTag x={540} y={640} text="SAME GRASS" color={TAG_COLORS.done} pop={sameTag} size={72} rot={-3} />
       </Svg>
@@ -275,9 +280,9 @@ const Shot03: React.FC<{ t: number; frame: number }> = ({ t, frame }) => (
   </RoomShot>
 );
 
-/** Shot 04a: the binge, with a quickening push-in. */
+/** Shot 04: the binge, with a quickening push-in. */
 const Shot04a: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
-  const zoom = lerp(t, SHOTS[3], SHOTS[4], 1.0, 1.12, Easing.bezier(0.5, 0, 0.9, 0.6));
+  const zoom = lerp(t, SHOTS[4], SHOTS[5], 1.0, 1.12, Easing.bezier(0.5, 0, 0.9, 0.6));
   return (
     <AbsoluteFill>
       <RoomShot t={t} frame={frame} pose="focusStrain" zoom={zoom} stack />
@@ -288,22 +293,27 @@ const Shot04a: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
   );
 };
 
-/** Shot 04b: the reel inside the reel. */
-const Shot04b: React.FC<{ t: number; frame: number }> = ({ t, frame }) => (
-  <AbsoluteFill>
-    <RoomShot t={t} frame={frame} pose="pointSmile" zoom={1.12} stack />
-    <ReelFrame on={1} t={t - SHOTS[4]} />
-    {/* the snap cut: two white frames */}
-    {t < SHOTS[4] + 0.07 && <AbsoluteFill style={{ backgroundColor: "#FFFFFF" }} />}
-  </AbsoluteFill>
-);
+/** Shot 03b (rev 3): "Inko example ivvana?" Sam offers a second example. */
+const Shot03b: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
+  const zoom = lerp(t, SHOTS[3], SHOTS[4], 1.0, 1.05, Easing.linear);
+  const tag = lerp(t, SHOTS[3] + 0.35, SHOTS[3] + 0.65, 0, 1, Easing.linear);
+  return (
+    <AbsoluteFill>
+      <RoomShot t={t} frame={frame} pose="pointSmile" zoom={zoom} />
+      <Svg>
+        <TimeTag x={330} y={600} text="EXAMPLE #2" color={TAG_COLORS.future} pop={tag} size={56} rot={-5} />
+      </Svg>
+    </AbsoluteFill>
+  );
+};
 
 /** Shot 05: intake full, life progress zero. */
 const Shot05: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
   const life = lerp(t, MOMENTS.lifeMeter, MOMENTS.lifeMeter + 0.3, 0, 1, Easing.linear);
   return (
     <AbsoluteFill>
-      <RoomShot t={t} frame={frame} pose="blank" stack />
+      {/* rev 3: a small deadpan punch-in on "Yup." */}
+      <RoomShot t={t} frame={frame} pose="blank" stack zoom={1 + lerp(t, MOMENTS.yup - 0.03, MOMENTS.yup + 0.1, 0, 0.08, ease)} />
       <Svg>
         <FocusMeter x={36} y={500} level={1} t={t} label="CONTENT" scale={0.85} />
         {life > 0 && (
@@ -357,8 +367,8 @@ const ShotAt: React.FC<{ t: number; frame: number }> = ({ t, frame }) => {
   const s = shotOf(t);
   if (s <= 1) return <MeadowShots t={t} frame={frame} />;
   if (s === 2) return <Shot03 t={t} frame={frame} />;
-  if (s === 3) return <Shot04a t={t} frame={frame} />;
-  if (s === 4) return <Shot04b t={t} frame={frame} />;
+  if (s === 3) return <Shot03b t={t} frame={frame} />;
+  if (s === 4) return <Shot04a t={t} frame={frame} />;
   if (s === 5) return <Shot05 t={t} frame={frame} />;
   return <Shot06 t={t} frame={frame} />;
 };
